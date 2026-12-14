@@ -1,8 +1,9 @@
 {
   "metadata": {
     "description": "Compare which episodes two characters from the Rick and Morty multiverse share.",
-    "ogAlt": "Epimultiverse",
-    "compareTitle": "Compare characters"
+    "ogAlt": "Epimultiverse: compare which episodes two Rick and Morty characters share",
+    "compareTitle": "Compare characters",
+    "compareDescription": "Pick two Rick and Morty characters and see which episodes they share and which ones each appears in alone."
   },
   "common": {
     "appName": "Epimultiverse",

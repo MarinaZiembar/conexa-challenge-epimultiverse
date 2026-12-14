@@ -1,8 +1,9 @@
 {
   "metadata": {
     "description": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty.",
-    "ogAlt": "Epimultiverse",
-    "compareTitle": "Comparar personajes"
+    "ogAlt": "Epimultiverse: compará en qué episodios coinciden dos personajes de Rick and Morty",
+    "compareTitle": "Comparar personajes",
+    "compareDescription": "Elegí dos personajes de Rick and Morty y mirá en qué episodios coinciden y en cuáles aparece cada uno solo."
   },
   "common": {
     "appName": "Epimultiverse",

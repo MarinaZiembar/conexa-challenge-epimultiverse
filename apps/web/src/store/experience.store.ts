@@ -28,10 +28,10 @@ type ExperienceState = {
 };
 
 export const TRANSITION = {
-  fadeText: 300,
-  zoom: 1200,
-  reveal: 400,
-  fade: 200,
+  fadeText: 400,
+  zoom: 1800,
+  reveal: 700,
+  fade: 500,
 } as const;
 
 const isBusy = (phase: ExperiencePhase) => phase === 'entering' || phase === 'leaving';

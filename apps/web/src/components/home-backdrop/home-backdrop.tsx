@@ -11,7 +11,7 @@ import './home-backdrop.styles.css';
 
 const HomeScene = dynamic(() => import('../home-scene/home-scene'), { ssr: false });
 
-export const SCENE_TIMEOUT = 5000;
+export const SCENE_TIMEOUT = 6000;
 
 const experience = () => useExperienceStore.getState();
 

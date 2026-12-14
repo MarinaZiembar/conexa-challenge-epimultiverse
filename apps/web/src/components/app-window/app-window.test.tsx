@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import { AppWindow } from './app-window';
-import { useExperienceStore } from '@/store/experience.store';
+import { TRANSITION, useExperienceStore } from '@/store/experience.store';
 
 jest.mock('@/shared/providers/preferences-provider', () => ({
   usePreferences: () => ({ reducedMotion: false }),
@@ -25,7 +25,7 @@ describe('AppWindow', () => {
     useExperienceStore.setState({ phase: 'entering', cover: 'full' });
     render(<AppWindow>contenido</AppWindow>);
     expect(useExperienceStore.getState().cover).toBe('window');
-    act(() => jest.advanceTimersByTime(450));
+    act(() => jest.advanceTimersByTime(TRANSITION.reveal + 50));
     expect(useExperienceStore.getState()).toMatchObject({ phase: 'app', cover: 'fading' });
   });
 });

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { AppHeader } from './app-header';
-import { useExperienceStore } from '@/store/experience.store';
+import { TRANSITION, useExperienceStore } from '@/store/experience.store';
 
 let mockPathname = '/compare';
 let mockReducedMotion = false;
@@ -72,7 +72,7 @@ describe('AppHeader', () => {
       render(<AppHeader />);
       await user.click(screen.getByRole('link', { name: 'Epimultiverse, ir al inicio' }));
       expect(useExperienceStore.getState()).toMatchObject({ phase: 'leaving', cover: 'window' });
-      act(() => jest.advanceTimersByTime(400));
+      act(() => jest.advanceTimersByTime(TRANSITION.reveal));
       expect(useExperienceStore.getState().cover).toBe('full');
       expect(mockPush).toHaveBeenCalledWith('/');
       jest.useRealTimers();

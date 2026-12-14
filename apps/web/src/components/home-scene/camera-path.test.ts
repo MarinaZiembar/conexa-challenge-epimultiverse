@@ -1,6 +1,7 @@
 import { Vector3 } from 'three';
 import { easeInOutCubic, insidePortal, progressAt } from './camera-path';
 import { travelProgress } from './camera-rig';
+import { TRANSITION } from '@/store/experience.store';
 
 jest.mock('@react-three/fiber', () => ({ useFrame: jest.fn(), useThree: jest.fn() }));
 
@@ -19,10 +20,13 @@ describe('camera path', () => {
   });
 
   it('waits for the text fade before zooming in and zooms out right away', () => {
-    expect(travelProgress('entering', 300).raw).toBe(0);
-    expect(travelProgress('entering', 1500)).toEqual({ raw: 1, eased: 1 });
+    expect(travelProgress('entering', TRANSITION.fadeText).raw).toBe(0);
+    expect(travelProgress('entering', TRANSITION.fadeText + TRANSITION.zoom)).toEqual({
+      raw: 1,
+      eased: 1,
+    });
     expect(travelProgress('leaving', 0)).toEqual({ raw: 0, eased: 1 });
-    expect(travelProgress('leaving', 1200)).toEqual({ raw: 1, eased: 0 });
+    expect(travelProgress('leaving', TRANSITION.zoom)).toEqual({ raw: 1, eased: 0 });
   });
 
   it('places the camera inside the chamber looking down', () => {

@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import { ExperienceOverlay, FULL_CLIP, windowClip } from './experience-overlay';
-import { useExperienceStore } from '@/store/experience.store';
+import { TRANSITION, useExperienceStore } from '@/store/experience.store';
 
 jest.mock('@/shared/providers/preferences-provider', () => ({
   usePreferences: () => ({ reducedMotion: false }),
@@ -36,7 +36,7 @@ describe('ExperienceOverlay', () => {
     expect(overlay).toHaveAttribute('data-cover', 'full');
 
     act(() => useExperienceStore.getState().fadeCover());
-    act(() => jest.advanceTimersByTime(200));
+    act(() => jest.advanceTimersByTime(TRANSITION.fade));
     expect(useExperienceStore.getState().cover).toBe('hidden');
     expect(screen.queryByTestId('experience-overlay')).not.toBeInTheDocument();
   });

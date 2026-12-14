@@ -57,7 +57,7 @@ html[data-experience='leaving'] body {
 }
 
 .experience-fade {
-  transition: opacity 300ms ease;
+  transition: opacity 400ms ease;
 }
 
 html[data-experience='entering'] .experience-fade,
@@ -67,7 +67,7 @@ html[data-experience='leaving'] .experience-fade {
 
 .app-header,
 .app-footer {
-  transition: opacity 400ms ease;
+  transition: opacity 500ms ease;
 }
 
 html[data-experience='entering'] .app-header,

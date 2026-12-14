@@ -14,7 +14,7 @@
   text-transform: uppercase;
   transition:
     box-shadow 150ms ease,
-    opacity 300ms ease;
+    opacity 400ms ease;
 }
 
 .home-cta:hover {

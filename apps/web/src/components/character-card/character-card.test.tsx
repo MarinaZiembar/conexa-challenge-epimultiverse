@@ -20,7 +20,7 @@ describe('CharacterCard', () => {
     const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Humano' });
     expect(card).not.toBeChecked();
     expect(screen.getByText('Vivo')).toBeInTheDocument();
-    expect(screen.getByText('Humano')).toBeInTheDocument();
+    expect(screen.queryByText('Humano')).not.toBeInTheDocument();
   });
 
   it('shows the character image as decorative', () => {
@@ -91,5 +91,13 @@ describe('CharacterCard', () => {
       </div>,
     );
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('marks the current character with a visible label that is part of its name', () => {
+    render(
+      <CharacterCard character={character} checked checkedLabel="Actual" onSelect={jest.fn()} />,
+    );
+    expect(screen.getByRole('radio', { name: 'Character 1, Vivo, Humano, Actual' })).toBeChecked();
+    expect(screen.getByText('Actual')).toBeInTheDocument();
   });
 });

@@ -10,6 +10,7 @@ export type CharacterCardProps = {
   checked?: boolean;
   disabled?: boolean;
   disabledReason?: string;
+  checkedLabel?: string;
   tabIndex?: number;
   buttonRef?: Ref<HTMLButtonElement>;
   onSelect: (character: Character) => void;
@@ -21,6 +22,7 @@ export function CharacterCard({
   checked = false,
   disabled = false,
   disabledReason,
+  checkedLabel,
   tabIndex,
   buttonRef,
   onSelect,
@@ -29,7 +31,13 @@ export function CharacterCard({
   const labels = useCharacterLabels();
   const status = labels.status(character.status);
   const species = labels.species(character.species);
-  const label = [character.name, status, species, disabled ? disabledReason : null]
+  const label = [
+    character.name,
+    status,
+    species,
+    disabled ? disabledReason : null,
+    checked ? checkedLabel : null,
+  ]
     .filter(Boolean)
     .join(', ');
 
@@ -54,7 +62,6 @@ export function CharacterCard({
       </span>
       <span className="character-card__badges" aria-hidden="true">
         <Badge status={character.status}>{status}</Badge>
-        <Badge>{species}</Badge>
       </span>
       {disabled && disabledReason && (
         <span className="character-card__lock" aria-hidden="true">
@@ -63,7 +70,7 @@ export function CharacterCard({
       )}
       {checked && (
         <span className="character-card__check" aria-hidden="true">
-          ✓
+          {checkedLabel ?? '✓'}
         </span>
       )}
     </button>

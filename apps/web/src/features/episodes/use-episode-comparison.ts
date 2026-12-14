@@ -7,12 +7,15 @@ import { useCharacter1, useCharacter2 } from '@/store/selection.store';
 export type ComparisonStatus = 'idle' | 'loading' | 'offline' | 'error' | 'success';
 
 export type EpisodeComparisonResult = EpisodeComparison<Episode> & {
+  allA: Episode[];
+  allB: Episode[];
+  bothSelected: boolean;
   status: ComparisonStatus;
   refetch: () => void;
 };
 
 type StatusInput = {
-  bothSelected: boolean;
+  hasCharacter: boolean;
   hasIds: boolean;
   isError: boolean;
   isPending: boolean;
@@ -20,13 +23,13 @@ type StatusInput = {
 };
 
 export function getComparisonStatus({
-  bothSelected,
+  hasCharacter,
   hasIds,
   isError,
   isPending,
   isPaused,
 }: StatusInput): ComparisonStatus {
-  if (!bothSelected) {
+  if (!hasCharacter) {
     return 'idle';
   }
   if (!hasIds) {
@@ -50,9 +53,9 @@ function pick(ids: number[], byId: Map<number, Episode>) {
 export function useEpisodeComparison(): EpisodeComparisonResult {
   const character1 = useCharacter1();
   const character2 = useCharacter2();
+  const episodesA = character1?.episodeIds ?? NO_EPISODES;
+  const episodesB = character2?.episodeIds ?? NO_EPISODES;
   const bothSelected = character1 !== null && character2 !== null;
-  const episodesA = bothSelected ? character1.episodeIds : NO_EPISODES;
-  const episodesB = bothSelected ? character2.episodeIds : NO_EPISODES;
 
   const ids = useMemo(() => compareEpisodes(episodesA, episodesB), [episodesA, episodesB]);
   const allIds = useMemo(() => unionIds(episodesA, episodesB), [episodesA, episodesB]);
@@ -61,19 +64,21 @@ export function useEpisodeComparison(): EpisodeComparisonResult {
   const lists = useMemo(() => {
     const byId = new Map((data ?? []).map((episode) => [episode.id, episode]));
     return {
+      allA: pick(unionIds(episodesA, []), byId),
+      allB: pick(unionIds(episodesB, []), byId),
       onlyA: pick(ids.onlyA, byId),
       shared: pick(ids.shared, byId),
       onlyB: pick(ids.onlyB, byId),
     };
-  }, [data, ids]);
+  }, [data, ids, episodesA, episodesB]);
 
   const status = getComparisonStatus({
-    bothSelected,
+    hasCharacter: character1 !== null || character2 !== null,
     hasIds: allIds.length > 0,
     isError,
     isPending,
     isPaused,
   });
 
-  return { ...lists, status, refetch: () => void refetch() };
+  return { ...lists, bothSelected, status, refetch: () => void refetch() };
 }

@@ -10,7 +10,7 @@ import './update-prompt.styles.css';
 export const SW_URL = '/serwist/sw.js';
 
 function createWorker(enabled: boolean) {
-  if (!enabled || typeof window === 'undefined' || !('serviceWorker' in navigator)) {
+  if (!enabled || typeof window === 'undefined' || !navigator.serviceWorker) {
     return null;
   }
 

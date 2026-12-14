@@ -24,7 +24,7 @@ afterEach(() => server.events.removeAllListeners());
 
 describe('getComparisonStatus', () => {
   const base = {
-    bothSelected: true,
+    hasCharacter: true,
     hasIds: true,
     isError: false,
     isPending: false,
@@ -32,7 +32,7 @@ describe('getComparisonStatus', () => {
   };
 
   it.each([
-    [{ ...base, bothSelected: false }, 'idle'],
+    [{ ...base, hasCharacter: false }, 'idle'],
     [{ ...base, hasIds: false, isPending: true }, 'success'],
     [{ ...base, isError: true }, 'error'],
     [{ ...base, isPending: true }, 'loading'],
@@ -45,15 +45,34 @@ describe('getComparisonStatus', () => {
 });
 
 describe('useEpisodeComparison', () => {
-  it('is idle and does not fetch while a character is missing', () => {
+  it('is idle and does not fetch without characters', () => {
     const handler = jest.fn();
     server.events.on('request:start', handler);
-    act(() => useSelectionStore.getState().select(1, makeCharacter(1, [1, 2])));
 
     const { result } = renderComparison();
 
-    expect(result.current).toMatchObject({ status: 'idle', onlyA: [], shared: [], onlyB: [] });
+    expect(result.current).toMatchObject({
+      status: 'idle',
+      bothSelected: false,
+      allA: [],
+      shared: [],
+    });
     expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('loads only the episodes of #1 while #2 is missing', async () => {
+    const requests: string[] = [];
+    server.events.on('request:start', ({ request }) => requests.push(request.url));
+    act(() => useSelectionStore.getState().select(1, makeCharacter(1, [2, 1])));
+
+    const { result } = renderComparison();
+
+    await waitFor(() => expect(result.current.status).toBe('success'));
+    expect(result.current.bothSelected).toBe(false);
+    expect(ids(result.current.allA)).toEqual([1, 2]);
+    expect(result.current.allB).toEqual([]);
+    expect(result.current.shared).toEqual([]);
+    expect(requests).toEqual(['https://rickandmortyapi.com/api/episode/1,2']);
   });
 
   it('returns the three lists with the episode data from a single request', async () => {
@@ -69,6 +88,9 @@ describe('useEpisodeComparison', () => {
     expect(ids(result.current.onlyA)).toEqual([1]);
     expect(ids(result.current.shared)).toEqual([2, 3]);
     expect(ids(result.current.onlyB)).toEqual([4]);
+    expect(ids(result.current.allA)).toEqual([1, 2, 3]);
+    expect(ids(result.current.allB)).toEqual([2, 3, 4]);
+    expect(result.current.bothSelected).toBe(true);
     expect(result.current.shared[0]).toEqual({
       id: 2,
       name: expect.any(String),

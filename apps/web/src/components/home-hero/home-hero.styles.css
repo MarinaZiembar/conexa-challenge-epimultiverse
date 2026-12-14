@@ -1,0 +1,115 @@
+.home-hero {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(12rem, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  min-height: 100dvh;
+  padding: 5.5rem 1rem 2.5rem;
+  overflow: hidden;
+  background: var(--color-space);
+  isolation: isolate;
+}
+
+.home-hero__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 78%, rgb(1 63 246 / 0.28), transparent 38%),
+    radial-gradient(circle at 92% 12%, rgb(63 181 31 / 0.22), transparent 34%),
+    radial-gradient(1.5px 1.5px at 8% 22%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 64%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 27% 38%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 86%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 12%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 53% 58%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 61% 30%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 69% 74%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 77% 44%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 90%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 91% 62%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 96% 32%, #ffffff 50%, transparent 51%);
+  opacity: 0.9;
+}
+
+.wordmark.home-hero__title {
+  width: 100%;
+  font-size: min(calc((100vw - 2rem) / 11.2), 9.5rem);
+  line-height: 0.9;
+  text-align: center;
+}
+
+.home-hero__stage {
+  display: grid;
+  place-items: center;
+  width: min(100%, 37.5rem);
+  aspect-ratio: 600 / 330;
+  align-self: center;
+}
+
+.home-hero__portal {
+  width: clamp(6rem, 22vw, 9rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-acid-green) 0 14%, transparent 15%),
+    conic-gradient(
+      from 40deg,
+      var(--color-forest),
+      var(--color-grass),
+      var(--color-acid-green),
+      var(--color-grass),
+      var(--color-forest),
+      var(--color-grass),
+      var(--color-acid-green),
+      var(--color-forest)
+    );
+  box-shadow:
+    0 0 1.5rem 0.5rem rgb(205 255 101 / 0.45),
+    0 0 5rem 1.5rem rgb(63 181 31 / 0.35);
+}
+
+.home-hero__subtitle {
+  max-width: 48rem;
+  margin: 0;
+  color: #ffffff;
+  width: 100%;
+  font-size: clamp(0.75rem, 1.6vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 2rem;
+  border-radius: 999px;
+  background: var(--color-acid-green);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: box-shadow 150ms ease;
+}
+
+.home-hero__cta:hover {
+  box-shadow: 0 0 1.5rem rgb(205 255 101 / 0.6);
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    min-height: 0;
+    height: 100dvh;
+    padding-top: 4.5rem;
+  }
+}

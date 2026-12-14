@@ -87,20 +87,22 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 
 - `features/episodes/domain/compare-episodes.ts`: función pura `compareEpisodes(a, b)` que devuelve `onlyA`, `shared` y `onlyB` usando `Set` (O(n + m)), sin duplicados y ordenadas por número de episodio.
 - `useEpisodeComparison()`: lee los dos personajes del store, pide la unión de sus episodios en un solo request y devuelve las tres listas con los datos de cada episodio (`S01E01`, nombre, fecha) más `status` (`idle` | `loading` | `error` | `success`) y `refetch`.
-- Queda en `idle` y no hace requests mientras falte alguno de los dos personajes.
+- Con un solo personaje pide y devuelve sus episodios (`allA` / `allB`); las listas Sólo / En común aparecen recién con los dos. Sin personajes queda en `idle` y no hace requests.
 
-### Secciones de episodios
+### Interfaz (diseño final de Figma)
 
-- `EpisodesBoard` muestra tres `EpisodeSection` con el mismo componente y distinta variante: `onlyA` ("Sólo #1"), `shared` (al centro y destacada) y `onlyB` ("Sólo #2"). En pantallas angostas quedan apiladas en ese orden.
-- Cada sección es una región con su título y contador, anuncia la cantidad con `aria-live` y tiene estados: esperando selección, cargando (skeletons), vacío con un mensaje propio y error con "Reintentar".
-- `EpisodeList` / `EpisodeItem`: código (`S01E01`), nombre y fecha de emisión. Las listas largas tienen scroll interno y el contenedor recibe foco para poder recorrerlo con teclado.
-- En `/compare`, el tablero ocupa el lugar del panel selector mientras está cerrado.
-
-### Validaciones de selección
-
-- Con 0 o 1 personaje elegido no se muestra ninguna lista ni se pide `/episode`: en su lugar aparece `SelectionGuide`, con el progreso (✓ elegido / ○ pendiente), un botón para abrir el selector del slot que falta y el mensaje de lo que falta anunciado con `aria-live`.
-- Un mismo personaje no puede quedar en los dos slots: el store lo ignora y en el selector la card aparece deshabilitada con "Ya seleccionado como #n".
-- Cada slot tiene un botón para quitar el personaje; al quitarlo, el tablero vuelve a la guía.
+- **Home** (`HomeHero`): título a todo el ancho, espacio para el modelo 3D con un portal estático en CSS como fallback (CCE-33 suma el 3D), subtítulo y "Comenzar →".
+- **Layout de la app**: header 72 px (logo que vuelve al inicio, "Reducir movimiento" y ES | EN), ventana verde y footer 56 px con créditos y link al repo. Desde 1024 px no hay scroll de página: sólo scrollean las listas y la grilla del selector.
+- **Pantalla de comparación** (`CompareScreen`):
+  - `Stepper` (1 · Personaje #1, 2 · Personaje #2, 3 · Episodios en común) con `aria-current="step"` y anuncio del paso actual.
+  - `ComparisonSummary`: "Rick ⟷ Morty: 12 sólo Rick · 39 juntos · 3 sólo Morty", con `role="status"`.
+  - Desktop (≥ 1024 px): tres columnas. `SlotColumn` #1 · `SharedColumn` · `SlotColumn` #2. El `CharacterPicker` se abre sobre la columna central y la derecha, como diálogo modal con foco atrapado; al cerrarlo, el foco vuelve a donde estaba.
+  - `SlotColumn`: vacío, bloqueado (#2 antes del #1), eligiendo, fijo (`SlotCard` con lápiz para cambiar y ✕ para quitar) y editando (lista en gris hasta confirmar). Debajo, `SlotEpisodes`: todos los episodios del personaje o, con los dos elegidos, "Sólo #n" con el filtro Sólo / Todos.
+  - `SharedColumn`: esperando, cargando, lista de episodios en común (verde ácido) o "Nunca coincidieron" con atajos para cambiar #1 o #2.
+  - Mobile y tablet (< 1024 px): `MiniSlots` (avatares con lápiz y ∩), `EpisodeTabs` (#1 · En común · #2, `role="tablist"` con flechas) y el selector a pantalla completa.
+- **Estados reutilizables**: `ErrorState` (mensaje traducido + Reintentar), `OfflineNotice`, `EmptyState` de `@epimultiverse/ui` y skeletons con el tamaño final de cards y filas (`EpisodeListSkeleton`), para no generar saltos de layout.
+- **Tipografía**: Unbounded self-hosted con `next/font/local` (`src/app/fonts`), `display: swap` y fallback ajustado.
+- **Métricas** (Lighthouse mobile): LCP 1,1 s y CLS 0 en `/es`; LCP 1,1 s y CLS 0,031 en `/es/compare`.
 
 ### Idiomas (next-intl)
 
@@ -152,14 +154,6 @@ Para probarlo: `pnpm build && pnpm start`, abrir `/es/compare`, elegir dos perso
   - `PreferencesProvider`: `reducedMotion` según `prefers-reduced-motion`, con override manual guardado en `localStorage`.
   - `NetworkStatusProvider`: `isOnline` a partir de los eventos `online` / `offline`.
   - `AppProviders` los compone junto con TanStack Query y se usa en el layout raíz.
-
-### Selección de personajes (`/compare`)
-
-- `CompareScreen` muestra los dos slots (`CharacterSlot`) y, al lado, el panel selector (`CharacterPicker`) que se abre en el mismo lugar para el #1 y después para el #2.
-- `CharacterPicker` es un `dialog` con la lista paginada (`CharacterGrid` + `Pagination`): skeletons mientras carga, error con "Reintentar", se cierra con el botón o con Escape. El personaje elegido en el otro slot aparece deshabilitado.
-- `CharacterGrid` es un `radiogroup` con un solo elemento en el orden de tabulación; se navega con flechas, Inicio y Fin y se elige con Enter o Espacio.
-- `CharacterCard` muestra imagen, nombre, estado y especie. La selección vive en el store, así que se mantiene al cambiar de página.
-- Cada slot elegido tiene un botón de lápiz para volver a abrir el panel y cambiar el personaje.
 
 ### @epimultiverse/ui
 

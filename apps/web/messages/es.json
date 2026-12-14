@@ -9,7 +9,8 @@
     "retry": "Reintentar"
   },
   "home": {
-    "start": "Comenzar"
+    "start": "Comenzar",
+    "subtitle": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty"
   },
   "language": {
     "label": "Idioma",
@@ -42,10 +43,12 @@
   },
   "picker": {
     "title": "Elegí el personaje #{slot}",
+    "changeTitle": "Cambiar personaje #{slot}",
     "close": "Cerrar selector",
     "list": "Personajes disponibles para el #{slot}",
     "pagination": "Paginación de personajes para el #{slot}",
-    "alreadySelected": "Ya seleccionado como #{slot}",
+    "alreadySelected": "Ya es el #{slot}",
+    "current": "Actual",
     "count": "{count, plural, one {# personaje} other {# personajes}}",
     "errorTitle": "No pudimos cargar los personajes",
     "errorDescription": "Revisá tu conexión e intentá de nuevo."
@@ -54,30 +57,24 @@
     "title": "Personaje #{slot}",
     "hint": "Elegí a quién querés comparar",
     "locked": "Se habilita cuando elijas el personaje #1",
+    "lockedButton": "Bloqueado",
     "choose": "Elegir personaje",
-    "choosing": "Eligiendo…",
+    "choosing": "Elegí en el panel",
+    "editing": "Elegí con quién reemplazarlo. Los resultados se recalculan al confirmar.",
     "change": "Cambiar personaje #{slot}",
-    "remove": "Quitar personaje #{slot}"
-  },
-  "guide": {
-    "title": "Elegí dos personajes para comparar",
-    "missingBoth": "Faltan elegir los personajes #1 y #2.",
-    "missingOne": "Falta elegir el personaje #{slot}.",
-    "done": "Personaje #{slot}: {name}",
-    "pending": "Elegí el personaje #{slot}",
-    "doneStatus": "(listo)",
-    "pendingStatus": "(pendiente)",
-    "choose": "Elegir el personaje #{slot}"
+    "remove": "Quitar personaje #{slot}",
+    "tag": "#{slot}"
   },
   "episodes": {
-    "onlyTitle": "Sólo {name}",
-    "sharedTitle": "{first} y {second}",
-    "onlyEmpty": "{name} no tiene episodios sin {other}",
-    "sharedEmpty": "Estos personajes nunca coincidieron en un episodio",
-    "count": "{count, plural, one {# episodio} other {# episodios}}",
-    "announcement": "{title}: {count, plural, one {# episodio} other {# episodios}}",
+    "all": "Episodios · {count}",
+    "only": "Sólo #{slot} · {count}",
+    "filterLabel": "Episodios de {name}",
+    "filterOnly": "Sólo",
+    "filterAll": "Todos",
+    "emptyOnly": "{name} no tiene episodios sin {other}",
     "listLabel": "Episodios: {title}",
-    "errorTitle": "No pudimos cargar los episodios"
+    "errorTitle": "No pudimos cargar los episodios",
+    "count": "{count, plural, one {# episodio} other {# episodios}}"
   },
   "a11y": {
     "skipToContent": "Saltar al contenido"
@@ -93,8 +90,9 @@
     "offline": "Estás sin conexión. Podés seguir viendo lo que ya cargaste."
   },
   "footer": {
-    "data": "Datos de <api>The Rick and Morty API</api>",
-    "challenge": "Challenge técnico para Cliente X"
+    "data": "Datos: <api>The Rick and Morty API</api>",
+    "author": "Diseño y desarrollo: Marina Ziembar · 2026",
+    "repo": "Código en GitHub"
   },
   "manifest": {
     "shortName": "Epimultiverse"
@@ -110,5 +108,31 @@
   "update": {
     "message": "Hay una nueva versión de Epimultiverse.",
     "reload": "Recargar"
+  },
+  "stepper": {
+    "label": "Pasos",
+    "step1": "Personaje #1",
+    "step2": "Personaje #2",
+    "step3": "Episodios en común",
+    "done": "(listo)",
+    "status": "Paso {current} de 3: {name}"
+  },
+  "summary": {
+    "text": "{first} ⟷ {second}: {onlyA} sólo {first} · {shared} juntos · {onlyB} sólo {second}"
+  },
+  "shared": {
+    "title": "Episodios en común · {count}",
+    "pair": "{first} ∩ {second}",
+    "waitingTitle": "Episodios en común",
+    "waitingDescription": "Aparecen cuando elijas a los dos personajes.",
+    "emptyCount": "0 episodios en común",
+    "emptyTitle": "Nunca coincidieron",
+    "emptyDescription": "{first} y {second} no comparten ningún episodio. Probá cambiar uno de los dos.",
+    "change": "Cambiar #{slot}"
+  },
+  "tabs": {
+    "label": "Episodios",
+    "character": "Personaje",
+    "shared": "En común"
   }
 }

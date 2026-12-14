@@ -1,14 +1,16 @@
 const config = {
   displayName: 'web',
-  testEnvironment: 'jsdom',
+  testEnvironment: 'jest-fixed-jsdom',
+  testEnvironmentOptions: { customExportConditions: [''] },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  transformIgnorePatterns: ['/node_modules/(?!.*until-async).+\\.c?js$'],
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
   moduleNameMapper: {
     '\\.css$': '<rootDir>/test/style-mock.js',
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   transform: {
-    '^.+\\.[jt]sx?$': ['babel-jest', { rootMode: 'upward' }],
+    '^.+\\.(m?js|jsx|tsx?)$': ['babel-jest', { rootMode: 'upward' }],
   },
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/index.ts', '!src/app/**'],
 };

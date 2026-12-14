@@ -5,6 +5,7 @@ import { AppWindow } from '@/components/app-window';
 import { CompareScreen } from '@/components/compare-screen';
 import { MAIN_ID } from '@/components/skip-link';
 import type { Locale } from '@/i18n/routing';
+import { sharingMetadata } from '@/shared/lib/seo';
 
 type ComparePageProps = {
   params: Promise<{ locale: Locale }>;
@@ -13,13 +14,19 @@ type ComparePageProps = {
 export async function generateMetadata({ params }: ComparePageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'metadata' });
+  const appName = (await getTranslations({ locale, namespace: 'common' }))('appName');
+  const title = t('compareTitle');
 
   return {
-    title: t('compareTitle'),
-    alternates: {
-      canonical: `/${locale}/compare`,
-      languages: { es: '/es/compare', en: '/en/compare', 'x-default': '/es/compare' },
-    },
+    title,
+    ...sharingMetadata({
+      locale,
+      path: '/compare',
+      title: `${title} · ${appName}`,
+      description: t('compareDescription'),
+      siteName: appName,
+      imageAlt: t('ogAlt'),
+    }),
   };
 }
 

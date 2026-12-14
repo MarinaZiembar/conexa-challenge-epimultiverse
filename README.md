@@ -150,6 +150,13 @@ Objetivo WCAG 2.2 AA. El detalle y el checklist están en [`docs/a11y-report.md`
 - Responsive: una columna por debajo de 1024 px, sin scroll horizontal a 320 px ni con zoom al 200 %.
 - Tests: cada componente (app y `@epimultiverse/ui`) tiene un test de `jest-axe` (`test/axe.ts`).
 
+### SEO y vista previa al compartir
+
+- Metadata por idioma con la Metadata API de Next (`src/shared/lib/seo.ts`): título con template, descripción, canonical, `hreflang` (es, en y x-default), OpenGraph y Twitter (`summary_large_image`) con `public/og-image.jpg` (1200×630).
+- Favicon SVG, `favicon.ico` (16 y 32 px) y `apple-touch-icon.png` (180 px) en `public/`.
+- `robots.txt` y `sitemap.xml` generados con `src/app/robots.ts` y `src/app/sitemap.ts`.
+- La URL absoluta sale de `NEXT_PUBLIC_SITE_URL`; si no está, en Vercel se usa `VERCEL_PROJECT_PRODUCTION_URL`.
+
 ### PWA y modo sin conexión
 
 - **Instalable**: un manifest por idioma (`/es/manifest.webmanifest`, `/en/manifest.webmanifest`), generado en `src/shared/lib/build-manifest.ts`. Incluye íconos 192/512, versiones maskable y capturas desktop y mobile (`public/screenshots`).

@@ -9,12 +9,9 @@ import { NetworkStatus } from '@/components/network-status';
 import { SkipLink } from '@/components/skip-link';
 import { UpdatePrompt } from '@/components/update-prompt';
 import { routing } from '@/i18n/routing';
+import { sharingMetadata, siteUrl } from '@/shared/lib/seo';
 import { AppProviders } from '@/shared/providers/app-providers';
 import '../globals.css';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-
-const OG_LOCALES = { es: 'es_AR', en: 'en_US' } as const;
 
 type LayoutProps = Readonly<{
   children: React.ReactNode;
@@ -39,39 +36,27 @@ export async function generateMetadata({
   const description = t('description');
 
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(siteUrl()),
     title: { default: appName, template: `%s · ${appName}` },
     description,
     applicationName: appName,
     manifest: `/${locale}/manifest.webmanifest`,
     appleWebApp: { capable: true, title: appName, statusBarStyle: 'black-translucent' },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { es: '/es', en: '/en', 'x-default': '/es' },
-    },
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: '32x32' },
+        { url: '/favicon.ico', sizes: '16x16 32x32' },
         { url: '/favicon.svg', type: 'image/svg+xml' },
       ],
-      apple: '/apple-touch-icon.png',
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
     },
-    openGraph: {
+    ...sharingMetadata({
+      locale,
+      path: '',
       title: appName,
       description,
-      type: 'website',
-      locale: OG_LOCALES[locale],
-      alternateLocale: routing.locales
-        .filter((other) => other !== locale)
-        .map((other) => OG_LOCALES[other]),
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: t('ogAlt') }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: appName,
-      description,
-      images: ['/og-image.jpg'],
-    },
+      siteName: appName,
+      imageAlt: t('ogAlt'),
+    }),
   };
 }
 

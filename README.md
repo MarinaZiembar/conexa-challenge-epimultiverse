@@ -79,6 +79,12 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - `QueryClient`: `staleTime` 24 h, `gcTime` 7 días, 2 reintentos (nunca en 404) y sin refetch al volver a la pestaña. Las Devtools sólo aparecen en desarrollo.
 - Tests de red con MSW (`apps/web/test/msw`).
 
+### Comparación de episodios
+
+- `features/episodes/domain/compare-episodes.ts`: función pura `compareEpisodes(a, b)` que devuelve `onlyA`, `shared` y `onlyB` usando `Set` (O(n + m)), sin duplicados y ordenadas por número de episodio.
+- `useEpisodeComparison()`: lee los dos personajes del store, pide la unión de sus episodios en un solo request y devuelve las tres listas con los datos de cada episodio (`S01E01`, nombre, fecha) más `status` (`idle` | `loading` | `error` | `success`) y `refetch`.
+- Queda en `idle` y no hace requests mientras falte alguno de los dos personajes.
+
 ### Estado
 
 - **Zustand** (`src/store/selection.store.ts`): personajes elegidos (`character1`, `character2`) y estado del panel selector (`activeSlot`, `isPanelOpen`). Acciones `select`, `clear`, `swap`, `open` y `close`. No permite el mismo personaje en los dos slots y, al elegir el #1, abre el panel para el #2.

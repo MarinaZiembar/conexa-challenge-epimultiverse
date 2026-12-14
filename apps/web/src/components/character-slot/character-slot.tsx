@@ -1,0 +1,65 @@
+'use client';
+
+import { Badge, Button } from '@epimultiverse/ui';
+import Image from 'next/image';
+import { STATUS_LABELS } from '@/features/characters/status-labels';
+import { useSelectionStore, type Slot } from '@/store/selection.store';
+import './character-slot.styles.css';
+
+export type CharacterSlotProps = {
+  slot: Slot;
+};
+
+export function CharacterSlot({ slot }: CharacterSlotProps) {
+  const character = useSelectionStore((state) =>
+    slot === 1 ? state.character1 : state.character2,
+  );
+  const isActive = useSelectionStore((state) => state.isPanelOpen && state.activeSlot === slot);
+  const isLocked = useSelectionStore((state) => slot === 2 && state.character1 === null);
+  const open = useSelectionStore((state) => state.open);
+  const title = `Personaje #${slot}`;
+
+  if (!character) {
+    return (
+      <section
+        className="character-slot character-slot--empty"
+        aria-label={title}
+        data-active={isActive}
+      >
+        <h2 className="character-slot__title">{title}</h2>
+        <p className="character-slot__hint">
+          {isLocked ? 'Se habilita cuando elijas el personaje #1' : 'Elegí a quién querés comparar'}
+        </p>
+        <Button variant="secondary" disabled={isLocked || isActive} onClick={() => open(slot)}>
+          {isActive ? 'Eligiendo…' : 'Elegir personaje'}
+        </Button>
+      </section>
+    );
+  }
+
+  return (
+    <section className="character-slot" aria-label={title} data-active={isActive}>
+      <div className="character-slot__card">
+        <span className="character-slot__avatar">
+          <Image src={character.image} alt="" fill sizes="120px" />
+        </span>
+        <div className="character-slot__info">
+          <span className="character-slot__tag">#{slot}</span>
+          <h2 className="character-slot__name">{character.name}</h2>
+          <span className="character-slot__badges">
+            <Badge status={character.status}>{STATUS_LABELS[character.status]}</Badge>
+            <Badge>{character.species}</Badge>
+          </span>
+        </div>
+        <Button
+          size="sm"
+          className="character-slot__edit"
+          onClick={() => open(slot)}
+          aria-label={`Cambiar personaje #${slot}`}
+        >
+          ✎
+        </Button>
+      </div>
+    </section>
+  );
+}

@@ -8,6 +8,7 @@ import { ErrorState } from '../error-state';
 import { OfflineNotice } from '../offline-notice';
 import { VennIcon } from '../venn-icon';
 import type { EpisodeComparisonResult } from '@/features/episodes';
+import { useAnimatedNumber } from '@/shared/hooks/use-animated-number';
 import { useCharacter1, useCharacter2, useSelectionStore } from '@/store/selection.store';
 import './shared-column.styles.css';
 
@@ -86,6 +87,7 @@ function Results({ comparison, view, first, second }: ResultsProps) {
   const tEpisodes = useTranslations('episodes');
   const titleId = useId();
   const title = t('title', { count: comparison.shared.length });
+  const displayedTitle = t('title', { count: useAnimatedNumber(comparison.shared.length) });
 
   return (
     <section
@@ -96,7 +98,7 @@ function Results({ comparison, view, first, second }: ResultsProps) {
     >
       <header className="shared-column__header">
         <h2 id={titleId} className="shared-column__title">
-          {title}
+          {displayedTitle}
         </h2>
         <p className="shared-column__pair">{t('pair', { first, second })}</p>
       </header>

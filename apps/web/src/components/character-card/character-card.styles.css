@@ -98,3 +98,38 @@
     transform: none;
   }
 }
+
+.character-card::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0.75rem 0.125rem rgb(205 255 101 / 0.55),
+    0 0 2rem 0.5rem rgb(63 181 31 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.character-card[aria-checked='true']::after {
+  opacity: 1;
+}
+
+.character-card[aria-checked='true'] {
+  animation: character-card-select 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes character-card-select {
+  0% {
+    transform: scale(0.96);
+  }
+
+  60% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

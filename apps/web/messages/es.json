@@ -10,7 +10,8 @@
   },
   "home": {
     "start": "Comenzar",
-    "subtitle": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty"
+    "subtitle": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty",
+    "sceneDescription": "Ilustración: una pistola de portales flota en el espacio con un líquido verde que se mueve dentro de su cápsula."
   },
   "language": {
     "label": "Idioma",

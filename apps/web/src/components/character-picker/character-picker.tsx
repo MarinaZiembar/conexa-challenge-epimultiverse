@@ -108,6 +108,7 @@ function PickerBody({ view, slot, characters = [], isSearch, onRetry, onClear }:
   }
   return (
     <CharacterGrid
+      key={characters[0]?.id}
       characters={characters}
       label={t('list', { slot })}
       selectedId={current?.id}

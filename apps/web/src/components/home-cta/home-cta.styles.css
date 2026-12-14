@@ -1,0 +1,22 @@
+.home-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 2rem;
+  border-radius: 999px;
+  background: var(--color-acid-green);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    box-shadow 150ms ease,
+    opacity 300ms ease;
+}
+
+.home-cta:hover {
+  box-shadow: 0 0 1.5rem rgb(205 255 101 / 0.6);
+}

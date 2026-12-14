@@ -2,9 +2,11 @@
 
 import { VisuallyHidden } from '@epimultiverse/ui';
 import { useLocale, useTranslations } from 'next-intl';
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
+import { finishLocaleTransition, withViewTransition } from './view-transition';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
+import { prefersReducedMotion } from '@/shared/hooks/use-animated-number';
 import './language-switch.styles.css';
 
 export function LanguageSwitch() {
@@ -13,10 +15,18 @@ export function LanguageSwitch() {
   const router = useRouter();
   const pathname = usePathname();
 
+  useEffect(() => finishLocaleTransition(), [locale]);
+
   const change = (next: Locale) => {
-    if (next !== locale) {
-      router.replace(pathname, { locale: next, scroll: false });
+    if (next === locale) {
+      return;
     }
+    const navigate = () => router.replace(pathname, { locale: next, scroll: false });
+    if (prefersReducedMotion()) {
+      navigate();
+      return;
+    }
+    withViewTransition(navigate);
   };
 
   return (

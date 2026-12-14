@@ -9,30 +9,13 @@
   min-height: 100dvh;
   padding: 5.5rem 1rem 2.5rem;
   overflow: hidden;
-  background: var(--color-space);
   isolation: isolate;
+  pointer-events: none;
 }
 
-.home-hero__sky {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 12% 78%, rgb(1 63 246 / 0.28), transparent 38%),
-    radial-gradient(circle at 92% 12%, rgb(63 181 31 / 0.22), transparent 34%),
-    radial-gradient(1.5px 1.5px at 8% 22%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 18% 64%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 27% 38%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 36% 86%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 44% 12%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 53% 58%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 61% 30%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 69% 74%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 77% 44%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 84% 90%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 91% 62%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 96% 32%, #ffffff 50%, transparent 51%);
-  opacity: 0.9;
+.home-hero > .home-hero__cta,
+.home-hero > .home-backdrop {
+  pointer-events: auto;
 }
 
 .wordmark.home-hero__title {
@@ -50,7 +33,13 @@
   align-self: center;
 }
 
+html:has(.home-backdrop[data-ready='true']) .home-hero__portal,
+html[data-experience='leaving'] .home-hero__portal {
+  opacity: 0;
+}
+
 .home-hero__portal {
+  transition: opacity 600ms ease;
   width: clamp(6rem, 22vw, 9rem);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -83,27 +72,6 @@
   line-height: 1.5;
   text-align: center;
   text-transform: uppercase;
-}
-
-.home-hero__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding: 0 2rem;
-  border-radius: 999px;
-  background: var(--color-acid-green);
-  color: var(--color-ink);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: box-shadow 150ms ease;
-}
-
-.home-hero__cta:hover {
-  box-shadow: 0 0 1.5rem rgb(205 255 101 / 0.6);
 }
 
 @media (min-width: 1024px) {

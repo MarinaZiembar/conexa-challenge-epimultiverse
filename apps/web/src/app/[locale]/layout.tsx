@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { unbounded } from '../fonts';
 import { AppHeader } from '@/components/app-header';
+import { ExperienceOverlay } from '@/components/experience-overlay';
 import { NetworkStatus } from '@/components/network-status';
 import { SkipLink } from '@/components/skip-link';
 import { UpdatePrompt } from '@/components/update-prompt';
@@ -96,6 +97,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             {children}
             <NetworkStatus />
             <UpdatePrompt />
+            <ExperienceOverlay />
           </AppProviders>
         </NextIntlClientProvider>
       </body>

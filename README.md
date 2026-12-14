@@ -35,6 +35,7 @@ Challenge técnico Front-end (Next.js + TypeScript) construido con datos de [The
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict)
 - **Tailwind CSS 4** con los tokens del diseño en `apps/web/src/app/globals.css`
 - **Unbounded** como tipografía, servida localmente con Fontsource (funciona offline)
+- **Three.js** con **React Three Fiber**, **drei** y **postprocessing** para la escena 3D de la home
 - **Jest + React Testing Library**, con **Babel** como transformador de los tests
 - **ESLint + Prettier**, con complejidad máxima de 10 por función
 - **Husky + lint-staged + commitlint** en los git hooks
@@ -103,6 +104,16 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - **Estados reutilizables**: `ErrorState` (mensaje traducido + Reintentar), `OfflineNotice`, `EmptyState` de `@epimultiverse/ui` y skeletons con el tamaño final de cards y filas (`EpisodeListSkeleton`), para no generar saltos de layout.
 - **Tipografía**: Unbounded self-hosted con `next/font/local` (`src/app/fonts`), `display: swap` y fallback ajustado.
 - **Métricas** (Lighthouse mobile): LCP 1,1 s y CLS 0 en `/es`; LCP 1,1 s y CLS 0,031 en `/es/compare`.
+
+### Escena 3D y animaciones
+
+- **Home.** Un cielo de estrellas en capas con nebulosas, la pistola de portales (`public/models/portal-gun.glb`, comprimida con meshopt) y un líquido verde animado dentro de la cápsula. Se puede girar arrastrando, con límites, y hacer clic en ella equivale a **Comenzar**. Tiene una aberración cromática leve en toda la escena que se acentúa alrededor del mouse.
+- **Carga.** La escena se importa con `next/dynamic` (sin SSR) después de montar la página, así que el título sigue siendo el LCP. Mientras carga, o si no hay WebGL, o si el navegador renderiza por software, se ve el fondo estático de CSS.
+- **Rendimiento.** DPR de 1.5 como máximo, sin texturas, calidad según el dispositivo y `PerformanceMonitor`: si los cuadros bajan, primero se saca el polvo estelar y después la escena queda quieta. Se pausa en pestañas ocultas.
+- **Transición.** Al entrar, los textos se desvanecen, la cámara entra en el portal y la ventana de la app se recorta desde el verde. Al volver (clic en EPIMULTIVERSE), la ventana se expande y la cámara sale del portal. Los estados viven en `useExperienceStore` (`home → entering → app → leaving`) y los clics se bloquean mientras dura.
+- **Ventana.** El fondo verde de la app es el mismo shader, más lento, con una paleta que mantiene el contraste del texto. Brilla un poco más cuando están elegidos los dos personajes.
+- **Microinteracciones.** Selección de tarjeta con escala y brillo, aparición escalonada de episodios, contadores animados, cambio de página del selector y View Transitions al cambiar de idioma. Ninguna supera los 400 ms ni bloquea la interacción.
+- **Movimiento reducido.** Con la preferencia del sistema o el botón del header, la escena queda en un cuadro fijo, se navega sin zoom y no hay animaciones no esenciales.
 
 ### Búsqueda de personajes
 

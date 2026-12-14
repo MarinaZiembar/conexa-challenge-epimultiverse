@@ -15,6 +15,9 @@ export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } =
   {
     swSrc: 'src/sw.ts',
     useNativeEsbuild: true,
-    additionalPrecacheEntries: pages.map((url) => ({ url, revision })),
+    additionalPrecacheEntries: [...pages, '/models/portal-gun.glb'].map((url) => ({
+      url,
+      revision,
+    })),
   },
 );

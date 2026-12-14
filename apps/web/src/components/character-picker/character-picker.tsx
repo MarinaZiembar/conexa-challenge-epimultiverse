@@ -178,6 +178,7 @@ export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
       <CharacterSearch
         name={search.name}
         status={search.status}
+        isTooShort={search.isTooShort}
         inputRef={searchInput}
         onNameChange={search.setName}
         onStatusChange={search.setStatus}

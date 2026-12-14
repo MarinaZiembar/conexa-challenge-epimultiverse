@@ -18,7 +18,7 @@ export function useCharacters({ page, name = '', status }: CharactersQuery) {
     ...charactersQueryOptions({ page, name, status }),
     placeholderData: keepPreviousData,
   });
-  const totalPages = query.data?.totalPages ?? 0;
+  const totalPages = query.isPlaceholderData ? 0 : (query.data?.totalPages ?? 0);
 
   useEffect(() => {
     if (page < totalPages) {

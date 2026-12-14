@@ -191,7 +191,7 @@ describe('CharacterPicker', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Página siguiente' }));
     await screen.findByRole('radio', { name: /Character 21,/ });
 
-    await userEvent.type(screen.getByRole('searchbox'), '12');
+    await userEvent.type(screen.getByRole('searchbox'), 'ter 12');
 
     expect(await screen.findByText('1 personaje encontrado')).toHaveAttribute(
       'aria-live',
@@ -207,6 +207,7 @@ describe('CharacterPicker', () => {
     renderPicker();
     await screen.findByRole('radio', { name: /Character 11,/ });
 
+    await userEvent.click(screen.getByRole('button', { name: 'Filtrar por estado' }));
     await userEvent.click(screen.getByRole('button', { name: 'Muerto' }));
 
     expect(
@@ -249,7 +250,7 @@ describe('CharacterPicker', () => {
   it('keeps each slot search independent', async () => {
     const { Wrapper } = createQueryWrapper();
     const { rerender } = render(<CharacterPicker key={1} slot={1} />, { wrapper: Wrapper });
-    await userEvent.type(screen.getByRole('searchbox'), '12');
+    await userEvent.type(screen.getByRole('searchbox'), 'ter 12');
     await screen.findByText('1 personaje encontrado');
 
     rerender(<CharacterPicker key={2} slot={2} />);
@@ -270,5 +271,36 @@ describe('CharacterPicker', () => {
         name: 'Esta búsqueda todavía no está disponible sin conexión',
       }),
     ).toBeInTheDocument();
+  });
+
+  it('does not search with less than 3 characters or only spaces', async () => {
+    const searches: string[] = [];
+    server.events.on('request:start', ({ request }) => {
+      const name = new URL(request.url).searchParams.get('name');
+      if (name !== null) {
+        searches.push(name);
+      }
+    });
+    renderPicker();
+    await screen.findByRole('radio', { name: /Character 11,/ });
+    const input = screen.getByRole('searchbox');
+
+    await userEvent.type(input, '    ');
+    await userEvent.type(input, 'ch');
+    expect(
+      await screen.findByText('Escribí al menos 3 caracteres para buscar.'),
+    ).toBeInTheDocument();
+    expect(input).toHaveAccessibleDescription('Escribí al menos 3 caracteres para buscar.');
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(searches).toEqual([]);
+    expect(screen.getAllByRole('radio')).toHaveLength(2);
+
+    await userEvent.type(input, 'a');
+    await screen.findByText('2 personajes encontrados');
+    expect(searches).toEqual(['cha']);
+    expect(
+      screen.queryByText('Escribí al menos 3 caracteres para buscar.'),
+    ).not.toBeInTheDocument();
+    server.events.removeAllListeners();
   });
 });

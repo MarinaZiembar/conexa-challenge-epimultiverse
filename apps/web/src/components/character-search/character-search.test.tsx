@@ -51,22 +51,19 @@ describe('CharacterSearch', () => {
     document.removeEventListener('keydown', listen);
   });
 
-  it('filters by one status at a time', async () => {
+  it('has the status filter next to the field', async () => {
     render(<Controlled />);
-    const group = screen.getByRole('group', { name: 'Filtrar por estado' });
-    expect(group).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'true');
 
+    await userEvent.click(screen.getByRole('button', { name: 'Filtrar por estado' }));
     await userEvent.click(screen.getByRole('button', { name: 'Muerto' }));
-    expect(screen.getByRole('button', { name: 'Muerto' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'false');
+
+    expect(screen.getByRole('button', { name: 'Filtrar por estado: Muerto' })).toBeInTheDocument();
   });
 
   it('is translated', () => {
     render(<Controlled />, { locale: 'en' });
     expect(screen.getByRole('searchbox', { name: 'Search by name' })).toBeInTheDocument();
-    expect(screen.getByRole('group', { name: 'Filter by status' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Alive' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filter by status' })).toBeInTheDocument();
   });
 
   it('offers a clear button while there is text', async () => {
@@ -78,5 +75,15 @@ describe('CharacterSearch', () => {
 
     expect(screen.getByRole('searchbox')).toHaveValue('');
     expect(screen.queryByRole('button', { name: 'Borrar el texto' })).not.toBeInTheDocument();
+  });
+
+  it('explains the minimum length through the field description', () => {
+    render(
+      <CharacterSearch name="ri" isTooShort onNameChange={jest.fn()} onStatusChange={jest.fn()} />,
+      { locale: 'en' },
+    );
+    expect(screen.getByRole('searchbox')).toHaveAccessibleDescription(
+      'Type at least 3 characters to search.',
+    );
   });
 });

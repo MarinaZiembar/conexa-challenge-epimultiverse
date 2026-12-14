@@ -145,6 +145,9 @@
     "noResultsTitle": "We couldn't find characters with that name in this universe",
     "noResultsDescription": "Try another name or change the status.",
     "clear": "Clear search",
-    "clearText": "Clear text"
+    "clearText": "Clear text",
+    "minLength": "Type at least 3 characters to search.",
+    "filterButton": "Filter by status",
+    "filterButtonActive": "Filter by status: {status}"
   }
 }

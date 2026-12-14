@@ -145,6 +145,9 @@
     "noResultsTitle": "No encontramos personajes con ese nombre en este universo",
     "noResultsDescription": "Probá con otro nombre o cambiá el estado.",
     "clear": "Limpiar búsqueda",
-    "clearText": "Borrar el texto"
+    "clearText": "Borrar el texto",
+    "minLength": "Escribí al menos 3 caracteres para buscar.",
+    "filterButton": "Filtrar por estado",
+    "filterButtonActive": "Filtrar por estado: {status}"
   }
 }

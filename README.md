@@ -114,6 +114,17 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
   - Test de mensajes: las dos traducciones tienen las mismas keys, ninguna vacía y las mismas variables.
 - En los tests, `test/render.tsx` envuelve con el proveedor de next-intl; se le puede pasar `locale: 'en'`.
 
+### Accesibilidad
+
+Objetivo WCAG 2.2 AA. El detalle y el checklist están en [`docs/a11y-report.md`](docs/a11y-report.md).
+
+- Estructura: link "Saltar al contenido", `header` con la marca y las preferencias, `main`, `footer` con créditos y un solo `h1` por página.
+- Foco: anillo de doble color (`--focus-ring`: ink por dentro, verde ácido por fuera) visible sobre todos los fondos.
+- Preferencias en el header: idioma y **Reducir movimiento** (respeta `prefers-reduced-motion` y se puede cambiar a mano; marca `<html data-reduced-motion>`).
+- `NetworkStatus` avisa con `role="status"` cuando se pierde la conexión.
+- Responsive: una columna por debajo de 1024 px, sin scroll horizontal a 320 px ni con zoom al 200 %.
+- Tests: cada componente (app y `@epimultiverse/ui`) tiene un test de `jest-axe` (`test/axe.ts`).
+
 ### Estado
 
 - **Zustand** (`src/store/selection.store.ts`): personajes elegidos (`character1`, `character2`) y estado del panel selector (`activeSlot`, `isPanelOpen`). Acciones `select`, `clear`, `swap`, `open` y `close`. No permite el mismo personaje en los dos slots y, al elegir el #1, abre el panel para el #2.
@@ -179,3 +190,4 @@ components/wordmark/
 
 - Tablero: Jira · Conexa - Challenge - Epimultiverse
 - Diseño: Figma · Conexa - Challenge - Epimultiverse
+- Accesibilidad: [`docs/a11y-report.md`](docs/a11y-report.md)

@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { EpisodeItem } from './episode-item';
 
@@ -36,5 +37,16 @@ describe('EpisodeItem', () => {
       </ul>,
     );
     expect(screen.getByRole('listitem')).toHaveTextContent('sometime');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <ul>
+        <EpisodeItem
+          episode={{ id: 1, code: 'S01E01', name: 'Pilot', airDate: 'December 2, 2013' }}
+        />
+      </ul>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

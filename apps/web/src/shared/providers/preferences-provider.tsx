@@ -1,6 +1,13 @@
 'use client';
 
-import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 
 type MotionOverride = 'reduce' | 'no-preference';
 
@@ -75,6 +82,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     }),
     [override, systemReducedMotion],
   );
+
+  useEffect(() => {
+    document.documentElement.dataset.reducedMotion = String(value.reducedMotion);
+  }, [value.reducedMotion]);
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;
 }

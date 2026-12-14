@@ -78,5 +78,22 @@
     "announcement": "{title}: {count, plural, one {# episodio} other {# episodios}}",
     "listLabel": "Episodios: {title}",
     "errorTitle": "No pudimos cargar los episodios"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "header": {
+    "home": "Epimultiverse, ir al inicio",
+    "tools": "Preferencias"
+  },
+  "motion": {
+    "label": "Reducir movimiento"
+  },
+  "network": {
+    "offline": "Estás sin conexión. Podés seguir viendo lo que ya cargaste."
+  },
+  "footer": {
+    "data": "Datos de <api>The Rick and Morty API</api>",
+    "challenge": "Challenge técnico para Cliente X"
   }
 }

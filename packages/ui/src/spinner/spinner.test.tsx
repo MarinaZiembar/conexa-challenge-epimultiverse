@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { axe } from '../../test/axe';
 import { Spinner } from './spinner';
 
 describe('Spinner', () => {
@@ -10,5 +11,10 @@ describe('Spinner', () => {
   it('announces a custom message', () => {
     render(<Spinner label="Buscando personajes" />);
     expect(screen.getByRole('status')).toHaveTextContent('Buscando personajes');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Spinner />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

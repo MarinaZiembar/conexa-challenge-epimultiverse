@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import '@fontsource-variable/unbounded';
-import { LanguageSwitch } from '@/components/language-switch';
+import { AppHeader } from '@/components/app-header';
+import { NetworkStatus } from '@/components/network-status';
+import { SkipLink } from '@/components/skip-link';
 import { routing } from '@/i18n/routing';
 import { AppProviders } from '@/shared/providers/app-providers';
 import '../globals.css';
@@ -82,13 +84,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
 
   return (
     <html lang={locale}>
-      <body>
+      <body className="flex min-h-dvh flex-col lg:h-dvh">
         <NextIntlClientProvider>
           <AppProviders>
-            <div className="fixed top-4 right-4 z-10">
-              <LanguageSwitch />
-            </div>
+            <SkipLink />
+            <AppHeader />
             {children}
+            <NetworkStatus />
           </AppProviders>
         </NextIntlClientProvider>
       </body>

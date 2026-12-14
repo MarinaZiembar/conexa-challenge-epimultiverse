@@ -1,5 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { makeCharacter } from '../../../test/make-character';
 import { render } from '../../../test/render';
 import { CharacterSlot } from './character-slot';
@@ -52,5 +53,14 @@ describe('CharacterSlot', () => {
 
     expect(useSelectionStore.getState().character1).toBeNull();
     expect(screen.getByRole('button', { name: 'Elegir personaje' })).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations, empty or with a character', async () => {
+    const { container, rerender } = render(<CharacterSlot slot={1} />);
+    expect(await axe(container)).toHaveNoViolations();
+
+    act(() => useSelectionStore.getState().select(1, makeCharacter(4)));
+    rerender(<CharacterSlot slot={1} />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

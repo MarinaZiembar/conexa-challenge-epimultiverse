@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { axe } from '../../test/axe';
 import { EmptyState } from './empty-state';
 
 describe('EmptyState', () => {
@@ -33,5 +34,17 @@ describe('EmptyState', () => {
     render(<EmptyState title="Vacío" />);
     expect(screen.queryByRole('paragraph')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <EmptyState
+        title="Sin resultados"
+        description="Probá otra búsqueda"
+        icon="?"
+        action={<button type="button">Reintentar</button>}
+      />,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

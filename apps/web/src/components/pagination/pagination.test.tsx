@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { Pagination } from './pagination';
 
@@ -52,5 +53,12 @@ describe('Pagination', () => {
   it('marks the navigation as busy while fetching', () => {
     setup(2, 42, true);
     expect(screen.getByRole('navigation')).toHaveAttribute('aria-busy', 'true');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <Pagination page={2} totalPages={3} label="Paginación" onPageChange={jest.fn()} />,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

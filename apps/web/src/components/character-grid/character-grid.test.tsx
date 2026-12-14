@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { CharacterGrid } from './character-grid';
 import type { Character } from '@/features/characters';
@@ -77,5 +78,19 @@ describe('CharacterGrid', () => {
     expect(
       screen.getByRole('radio', { name: 'Character 2, Vivo, Humano, Ya es el #2' }),
     ).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <CharacterGrid
+        characters={characters}
+        label="Personaje #1"
+        selectedId={1}
+        disabledId={2}
+        disabledReason="Ya seleccionado como #2"
+        onSelect={jest.fn()}
+      />,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

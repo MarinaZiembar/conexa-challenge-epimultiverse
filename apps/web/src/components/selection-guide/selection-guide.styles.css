@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 1.25rem;
   height: 100%;
-  padding: 2rem;
+  padding: 1.25rem;
   border-radius: 1.75rem;
   background: var(--color-ink);
   color: #ffffff;
@@ -35,6 +35,7 @@
 
 .selection-guide__step {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.875rem;
   padding: 0.875rem 1rem;
@@ -64,7 +65,13 @@
 }
 
 .selection-guide__text {
-  flex: 1;
+  flex: 1 1 10rem;
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .selection-guide {
+    padding: 2rem;
+  }
 }

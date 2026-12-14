@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { EpisodeSection, type EpisodeSectionProps } from './episode-section';
 import type { Episode } from '@/features/episodes';
@@ -69,4 +70,21 @@ describe('EpisodeSection', () => {
       'episode-section--shared',
     );
   });
+
+  it.each(['success', 'loading', 'error'] as const)(
+    'has no accessibility violations while %s',
+    async (status) => {
+      const { container } = render(
+        <EpisodeSection
+          variant="shared"
+          title="Rick y Morty"
+          episodes={status === 'success' ? [makeEpisode(1)] : []}
+          status={status}
+          emptyMessage="Nunca coincidieron"
+          onRetry={jest.fn()}
+        />,
+      );
+      expect(await axe(container)).toHaveNoViolations();
+    },
+  );
 });

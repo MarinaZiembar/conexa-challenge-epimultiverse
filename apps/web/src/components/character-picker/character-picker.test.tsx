@@ -1,6 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
+import { axe } from '../../../test/axe';
 import { makeCharacter } from '../../../test/make-character';
 import { server } from '../../../test/msw/server';
 import { render } from '../../../test/render';
@@ -102,5 +103,12 @@ describe('CharacterPicker', () => {
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(await screen.findByRole('radio', { name: /Character 11,/ })).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { Wrapper } = createQueryWrapper();
+    const { container } = render(<CharacterPicker slot={1} />, { wrapper: Wrapper });
+    await screen.findByRole('radio', { name: /Character 11,/ });
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

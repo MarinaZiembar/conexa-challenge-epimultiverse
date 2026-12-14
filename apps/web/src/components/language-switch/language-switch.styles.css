@@ -28,6 +28,7 @@
 }
 
 .language-switch__option:focus-visible {
-  outline: 3px solid var(--color-acid-green);
+  outline: 2px solid transparent;
   outline-offset: 2px;
+  box-shadow: var(--focus-ring);
 }

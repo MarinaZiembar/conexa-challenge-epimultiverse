@@ -78,5 +78,22 @@
     "announcement": "{title}: {count, plural, one {# episode} other {# episodes}}",
     "listLabel": "Episodes: {title}",
     "errorTitle": "We couldn't load the episodes"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "home": "Epimultiverse, go to home",
+    "tools": "Preferences"
+  },
+  "motion": {
+    "label": "Reduce motion"
+  },
+  "network": {
+    "offline": "You're offline. You can keep browsing what's already loaded."
+  },
+  "footer": {
+    "data": "Data from <api>The Rick and Morty API</api>",
+    "challenge": "Technical challenge for Client X"
   }
 }

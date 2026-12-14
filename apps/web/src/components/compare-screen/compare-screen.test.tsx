@@ -1,5 +1,6 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { createQueryWrapper } from '../../../test/render-with-query';
 import { CompareScreen } from './compare-screen';
@@ -66,5 +67,16 @@ describe('CompareScreen', () => {
     await userEvent.click(await screen.findByRole('radio', { name: /Character 11, Alive, Human/ }));
     expect(screen.getByRole('dialog', { name: 'Choose character #2' })).toBeInTheDocument();
     expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations with both characters chosen', async () => {
+    const { Wrapper } = createQueryWrapper();
+    const { container } = render(<CompareScreen />, { wrapper: Wrapper });
+    act(() => useSelectionStore.getState().open(1));
+    await userEvent.click(await screen.findByRole('radio', { name: /Character 11,/ }));
+    await userEvent.click(await screen.findByRole('radio', { name: /Character 12,/ }));
+    await screen.findAllByRole('listitem');
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

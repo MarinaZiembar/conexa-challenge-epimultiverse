@@ -27,6 +27,19 @@ describe('SlotCard', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it('shows the origin universe under the name', () => {
+    render(<SlotCard slot={1} character={rick} />);
+    expect(screen.getByText('Earth (C-137)')).toBeInTheDocument();
+  });
+
+  it('translates an unknown origin and skips it for selections saved before it existed', () => {
+    const { rerender } = render(<SlotCard slot={1} character={{ ...rick, origin: 'unknown' }} />);
+    expect(screen.getByText('Origen desconocido')).toBeInTheDocument();
+
+    rerender(<SlotCard slot={1} character={{ ...rick, origin: undefined as never }} />);
+    expect(screen.queryByText('Origen desconocido')).not.toBeInTheDocument();
+  });
+
   it('has a single button that opens the picker to change the character', async () => {
     render(<SlotCard slot={1} character={rick} />);
     expect(screen.getAllByRole('button')).toHaveLength(1);

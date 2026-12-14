@@ -28,7 +28,12 @@ export function SlotCard({ slot, character, isEditing = false, compact = false }
       </span>
       {!compact && (
         <div className="slot-card__info">
-          <h2 className="slot-card__name">{character.name}</h2>
+          <div>
+            <h2 className="slot-card__name">{character.name}</h2>
+            {character.origin && (
+              <p className="slot-card__origin">{labels.origin(character.origin)}</p>
+            )}
+          </div>
           <span className="slot-card__badges">
             <Badge status={character.status}>{labels.status(character.status)}</Badge>
             <Badge>{labels.species(character.species)}</Badge>

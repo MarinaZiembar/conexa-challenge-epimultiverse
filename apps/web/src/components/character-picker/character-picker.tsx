@@ -4,8 +4,10 @@ import { Button, EmptyState, Skeleton } from '@epimultiverse/ui';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { CharacterGrid } from '../character-grid';
+import { OfflineNotice } from '../offline-notice';
 import { Pagination } from '../pagination';
 import { useCharacters } from '@/features/characters';
+import type { Character } from '@/features/characters';
 import { useSelectionStore, type Slot } from '@/store/selection.store';
 import './character-picker.styles.css';
 
@@ -25,16 +27,79 @@ function PickerSkeleton() {
   );
 }
 
-export function CharacterPicker({ slot }: CharacterPickerProps) {
+type PickerView = 'loading' | 'offline' | 'error' | 'list';
+
+type QueryState = {
+  isPending: boolean;
+  isError: boolean;
+  isPaused: boolean;
+  isPlaceholderData: boolean;
+};
+
+export function pickerView({
+  isPending,
+  isError,
+  isPaused,
+  isPlaceholderData,
+}: QueryState): PickerView {
+  if (isPaused && (isPending || isPlaceholderData)) {
+    return 'offline';
+  }
+  if (isPending) {
+    return 'loading';
+  }
+  return isError ? 'error' : 'list';
+}
+
+type PickerBodyProps = {
+  view: PickerView;
+  slot: Slot;
+  characters?: Character[];
+  onRetry: () => void;
+};
+
+function PickerBody({ view, slot, characters = [], onRetry }: PickerBodyProps) {
   const t = useTranslations('picker');
   const tCommon = useTranslations('common');
-  const titleId = useId();
-  const panel = useRef<HTMLElement>(null);
-  const [page, setPage] = useState(1);
-  const { data, isPending, isError, isFetching, refetch } = useCharacters({ page });
   const current = useSelectionStore((state) => (slot === 1 ? state.character1 : state.character2));
   const other = useSelectionStore((state) => (slot === 1 ? state.character2 : state.character1));
   const select = useSelectionStore((state) => state.select);
+
+  if (view === 'loading') {
+    return <PickerSkeleton />;
+  }
+  if (view === 'offline') {
+    return <OfflineNotice />;
+  }
+  if (view === 'error') {
+    return (
+      <EmptyState
+        title={t('errorTitle')}
+        description={t('errorDescription')}
+        action={<Button onClick={onRetry}>{tCommon('retry')}</Button>}
+      />
+    );
+  }
+  return (
+    <CharacterGrid
+      characters={characters}
+      label={t('list', { slot })}
+      selectedId={current?.id}
+      disabledId={other?.id}
+      disabledReason={t('alreadySelected', { slot: slot === 1 ? 2 : 1 })}
+      onSelect={(character) => select(slot, character)}
+    />
+  );
+}
+
+export function CharacterPicker({ slot }: CharacterPickerProps) {
+  const t = useTranslations('picker');
+  const titleId = useId();
+  const panel = useRef<HTMLElement>(null);
+  const [page, setPage] = useState(1);
+  const query = useCharacters({ page });
+  const { data, isFetching, refetch } = query;
+  const view = pickerView(query);
   const close = useSelectionStore((state) => state.close);
 
   useEffect(() => {
@@ -69,25 +134,13 @@ export function CharacterPicker({ slot }: CharacterPickerProps) {
         </Button>
       </header>
 
-      <div className="character-picker__body" aria-busy={isPending}>
-        {isPending && <PickerSkeleton />}
-        {isError && (
-          <EmptyState
-            title={t('errorTitle')}
-            description={t('errorDescription')}
-            action={<Button onClick={() => void refetch()}>{tCommon('retry')}</Button>}
-          />
-        )}
-        {data && (
-          <CharacterGrid
-            characters={data.characters}
-            label={t('list', { slot })}
-            selectedId={current?.id}
-            disabledId={other?.id}
-            disabledReason={t('alreadySelected', { slot: slot === 1 ? 2 : 1 })}
-            onSelect={(character) => select(slot, character)}
-          />
-        )}
+      <div className="character-picker__body" aria-busy={view === 'loading'}>
+        <PickerBody
+          view={view}
+          slot={slot}
+          characters={data?.characters}
+          onRetry={() => void refetch()}
+        />
       </div>
 
       {data && data.totalPages > 0 && (

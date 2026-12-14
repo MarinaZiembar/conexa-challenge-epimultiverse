@@ -20,6 +20,7 @@ export function makeQueryClient() {
         gcTime: 7 * 24 * HOUR,
         retry: shouldRetry,
         refetchOnWindowFocus: false,
+        networkMode: 'offlineFirst',
       },
     },
   });

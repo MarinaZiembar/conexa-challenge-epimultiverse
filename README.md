@@ -65,6 +65,7 @@ apps/
       components/         Un componente por carpeta
       i18n/               Configuración de next-intl
       proxy.ts            Detección de idioma y redirección desde /
+      sw.ts               Service worker (Serwist)
 packages/
   ui/                     @epimultiverse/ui: componentes base (Vite library mode)
     src/                  Un componente por carpeta
@@ -124,6 +125,22 @@ Objetivo WCAG 2.2 AA. El detalle y el checklist están en [`docs/a11y-report.md`
 - `NetworkStatus` avisa con `role="status"` cuando se pierde la conexión.
 - Responsive: una columna por debajo de 1024 px, sin scroll horizontal a 320 px ni con zoom al 200 %.
 - Tests: cada componente (app y `@epimultiverse/ui`) tiene un test de `jest-axe` (`test/axe.ts`).
+
+### PWA y modo sin conexión
+
+- **Instalable**: un manifest por idioma (`/es/manifest.webmanifest`, `/en/manifest.webmanifest`), generado en `src/shared/lib/build-manifest.ts`. Incluye íconos 192/512, versiones maskable y capturas desktop y mobile (`public/screenshots`).
+- **Service worker** con Serwist (`@serwist/turbopack`), que funciona con el build de Turbopack de Next 16:
+  - `src/sw.ts` es el worker; `src/app/serwist/[path]/route.ts` lo compila y lo sirve en `/serwist/sw.js`.
+  - Precache: app shell, `/es`, `/en`, `/compare`, páginas `~offline` y manifests.
+  - API `rickandmortyapi.com/api/*` con StaleWhileRevalidate. Avatares (directos y por `/_next/image`) con CacheFirst, 30 días y hasta 300 entradas.
+  - Navegaciones sin caché caen en `/es/~offline` o `/en/~offline`.
+  - No hace `skipWaiting` solo: `UpdatePrompt` avisa "Hay una nueva versión" con un botón **Recargar**. Solo se registra en producción.
+- **Datos**: TanStack Query guarda su caché en IndexedDB (`idb-keyval`) con `PersistQueryClientProvider`, `maxAge` de 7 días y `buster` igual a la versión de la app. Las queries usan `networkMode: 'offlineFirst'`, así que primero preguntan a la red y al service worker.
+- **Sin conexión**:
+  - `NetworkStatus` avisa con `role="status"`.
+  - Si una lista o una comparación no está en caché, `OfflineNotice` dice "Esta página todavía no está disponible sin conexión" y se carga sola cuando vuelve la red.
+
+Para probarlo: `pnpm build && pnpm start`, abrir `/es/compare`, elegir dos personajes y después poner DevTools en _Offline_ y recargar.
 
 ### Estado
 

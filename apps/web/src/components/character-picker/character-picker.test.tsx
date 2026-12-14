@@ -1,3 +1,4 @@
+import { onlineManager } from '@tanstack/react-query';
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
@@ -6,7 +7,7 @@ import { makeCharacter } from '../../../test/make-character';
 import { server } from '../../../test/msw/server';
 import { render } from '../../../test/render';
 import { createQueryWrapper } from '../../../test/render-with-query';
-import { CharacterPicker } from './character-picker';
+import { CharacterPicker, pickerView } from './character-picker';
 import { useSelectionStore } from '@/store/selection.store';
 
 const renderPicker = (slot: 1 | 2 = 1) => {
@@ -18,6 +19,23 @@ beforeEach(() => {
   localStorage.clear();
   act(() => useSelectionStore.getState().clear());
   act(() => useSelectionStore.getState().open(1));
+});
+
+afterEach(() => onlineManager.setOnline(true));
+
+describe('pickerView', () => {
+  const base = { isPending: false, isError: false, isPaused: false, isPlaceholderData: false };
+
+  it.each([
+    [{ ...base, isPending: true }, 'loading'],
+    [{ ...base, isPending: true, isPaused: true }, 'offline'],
+    [{ ...base, isPlaceholderData: true, isPaused: true }, 'offline'],
+    [{ ...base, isError: true }, 'error'],
+    [{ ...base, isPaused: true }, 'list'],
+    [base, 'list'],
+  ] as const)('%o → %s', (state, expected) => {
+    expect(pickerView(state)).toBe(expected);
+  });
 });
 
 describe('CharacterPicker', () => {
@@ -110,5 +128,20 @@ describe('CharacterPicker', () => {
     const { container } = render(<CharacterPicker slot={1} />, { wrapper: Wrapper });
     await screen.findByRole('radio', { name: /Character 11,/ });
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('explains that a page is not available offline yet and loads it when the network comes back', async () => {
+    act(() => onlineManager.setOnline(false));
+    renderPicker();
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Esta página todavía no está disponible sin conexión',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+
+    act(() => onlineManager.setOnline(true));
+    expect(await screen.findByRole('radio', { name: /Character 11,/ })).toBeInTheDocument();
   });
 });

@@ -71,7 +71,7 @@ describe('EpisodeSection', () => {
     );
   });
 
-  it.each(['success', 'loading', 'error'] as const)(
+  it.each(['success', 'loading', 'offline', 'error'] as const)(
     'has no accessibility violations while %s',
     async (status) => {
       const { container } = render(
@@ -87,4 +87,11 @@ describe('EpisodeSection', () => {
       expect(await axe(container)).toHaveNoViolations();
     },
   );
+
+  it('shows the offline notice while offline without data', () => {
+    setupSection({ status: 'offline', episodes: [] });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Esta página todavía no está disponible sin conexión',
+    );
+  });
 });

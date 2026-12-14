@@ -2,6 +2,7 @@ import { Button, EmptyState, Skeleton, VisuallyHidden } from '@epimultiverse/ui'
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 import { EpisodeList } from '../episode-list';
+import { OfflineNotice } from '../offline-notice';
 import type { ComparisonStatus, Episode } from '@/features/episodes';
 import './episode-section.styles.css';
 
@@ -36,6 +37,9 @@ function SectionBody({
         ))}
       </div>
     );
+  }
+  if (status === 'offline') {
+    return <OfflineNotice />;
   }
   if (status === 'error') {
     return (

@@ -2,26 +2,29 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { useEffect } from 'react';
 import { charactersApi, type CharactersQuery } from './characters.api';
 
-export function charactersQueryOptions({ page, name = '' }: CharactersQuery) {
+export function charactersQueryOptions({ page, name = '', status }: CharactersQuery) {
+  const filters = { name: name.trim(), status };
+
   return {
-    queryKey: ['characters', page, name] as const,
-    queryFn: ({ signal }: { signal: AbortSignal }) => charactersApi.getPage({ page, name }, signal),
+    queryKey: ['characters', page, filters.name, filters.status ?? 'all'] as const,
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      charactersApi.getPage({ page, ...filters }, signal),
   };
 }
 
-export function useCharacters({ page, name = '' }: CharactersQuery) {
+export function useCharacters({ page, name = '', status }: CharactersQuery) {
   const queryClient = useQueryClient();
   const query = useQuery({
-    ...charactersQueryOptions({ page, name }),
+    ...charactersQueryOptions({ page, name, status }),
     placeholderData: keepPreviousData,
   });
   const totalPages = query.data?.totalPages ?? 0;
 
   useEffect(() => {
     if (page < totalPages) {
-      void queryClient.prefetchQuery(charactersQueryOptions({ page: page + 1, name }));
+      void queryClient.prefetchQuery(charactersQueryOptions({ page: page + 1, name, status }));
     }
-  }, [queryClient, page, name, totalPages]);
+  }, [queryClient, page, name, status, totalPages]);
 
   return query;
 }

@@ -103,7 +103,8 @@
     "pageTitle": "Offline",
     "pageDescription": "This page isn't available offline yet. Try again when you're back online.",
     "retry": "Try again",
-    "home": "Go to compare characters"
+    "home": "Go to compare characters",
+    "searchUnavailable": "This search isn't available offline yet"
   },
   "update": {
     "message": "A new version of Epimultiverse is available.",
@@ -134,5 +135,16 @@
     "label": "Episodes",
     "character": "Character",
     "shared": "Shared"
+  },
+  "search": {
+    "label": "Search by name",
+    "placeholder": "Search by name…",
+    "statusLabel": "Filter by status",
+    "all": "All",
+    "found": "{count, plural, =0 {No characters found} one {# character found} other {# characters found}}",
+    "noResultsTitle": "We couldn't find characters with that name in this universe",
+    "noResultsDescription": "Try another name or change the status.",
+    "clear": "Clear search",
+    "clearText": "Clear text"
   }
 }

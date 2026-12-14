@@ -15,7 +15,18 @@
   outline: none;
 }
 
-.character-picker__header,
+.character-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.character-picker__header .character-picker__title {
+  flex: 1;
+  min-width: 0;
+}
+
 .character-picker__footer {
   display: flex;
   flex-wrap: wrap;
@@ -81,6 +92,6 @@
 
   .character-picker .character-grid,
   .character-picker__skeletons {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
   }
 }

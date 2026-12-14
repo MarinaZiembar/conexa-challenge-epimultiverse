@@ -23,6 +23,13 @@ describe('charactersApi.getPage', () => {
     );
     await charactersApi.getPage({ page: 1, name: 'rick' });
     expect(new URL(requested).searchParams.get('name')).toBe('rick');
+
+    await charactersApi.getPage({ page: 2, name: '  morty ', status: 'dead' });
+    const params = new URL(requested).searchParams;
+    expect(Object.fromEntries(params)).toEqual({ page: '2', name: 'morty', status: 'dead' });
+
+    await charactersApi.getPage({ page: 1, name: '   ' });
+    expect(new URL(requested).searchParams.has('name')).toBe(false);
   });
 
   it('returns an empty page when the API answers 404', async () => {

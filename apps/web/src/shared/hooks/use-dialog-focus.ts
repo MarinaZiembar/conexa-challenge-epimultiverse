@@ -24,11 +24,15 @@ function trapTab(container: HTMLElement, event: KeyboardEvent) {
   }
 }
 
-export function useDialogFocus(ref: RefObject<HTMLElement | null>, fallbackIds: string[]) {
+export function useDialogFocus(
+  ref: RefObject<HTMLElement | null>,
+  fallbackIds: string[],
+  initialFocusRef?: RefObject<HTMLElement | null>,
+) {
   useEffect(() => {
     const container = ref.current;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    container?.focus();
+    (initialFocusRef?.current ?? container)?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Tab' && container) {
@@ -45,5 +49,5 @@ export function useDialogFocus(ref: RefObject<HTMLElement | null>, fallbackIds: 
         : fallbackIds.map((id) => document.getElementById(id)).find((element) => element !== null);
       target?.focus();
     };
-  }, [ref, fallbackIds]);
+  }, [ref, fallbackIds, initialFocusRef]);
 }

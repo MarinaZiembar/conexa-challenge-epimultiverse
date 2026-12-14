@@ -1,19 +1,24 @@
 import { toCharacter } from './characters.adapter';
-import type { ApiCharacter, ApiPage, CharactersPage } from './characters.types';
+import type { ApiCharacter, ApiPage, CharacterStatus, CharactersPage } from './characters.types';
 import { API_URL, getJson, HttpError } from '@/shared/lib/http';
 
 export type CharactersQuery = {
   page: number;
   name?: string;
+  status?: CharacterStatus;
 };
 
 const EMPTY_PAGE: CharactersPage = { characters: [], totalPages: 0, totalCount: 0 };
 
-function buildUrl({ page, name }: CharactersQuery) {
+function buildUrl({ page, name, status }: CharactersQuery) {
   const params = new URLSearchParams({ page: String(page) });
+  const trimmed = name?.trim();
 
-  if (name) {
-    params.set('name', name);
+  if (trimmed) {
+    params.set('name', trimmed);
+  }
+  if (status) {
+    params.set('status', status);
   }
 
   return `${API_URL}/character?${params.toString()}`;

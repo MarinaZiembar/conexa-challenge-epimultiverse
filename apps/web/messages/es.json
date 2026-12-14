@@ -103,7 +103,8 @@
     "pageTitle": "Sin conexión",
     "pageDescription": "Esta página todavía no está disponible sin conexión. Probá de nuevo cuando tengas red.",
     "retry": "Reintentar",
-    "home": "Ir a comparar personajes"
+    "home": "Ir a comparar personajes",
+    "searchUnavailable": "Esta búsqueda todavía no está disponible sin conexión"
   },
   "update": {
     "message": "Hay una nueva versión de Epimultiverse.",
@@ -134,5 +135,16 @@
     "label": "Episodios",
     "character": "Personaje",
     "shared": "En común"
+  },
+  "search": {
+    "label": "Buscar por nombre",
+    "placeholder": "Buscar por nombre…",
+    "statusLabel": "Filtrar por estado",
+    "all": "Todos",
+    "found": "{count, plural, =0 {No se encontraron personajes} one {# personaje encontrado} other {# personajes encontrados}}",
+    "noResultsTitle": "No encontramos personajes con ese nombre en este universo",
+    "noResultsDescription": "Probá con otro nombre o cambiá el estado.",
+    "clear": "Limpiar búsqueda",
+    "clearText": "Borrar el texto"
   }
 }

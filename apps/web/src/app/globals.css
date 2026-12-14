@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-acid-green: #cdff65;
+  --color-ink: #333333;
+  --color-grass: #3fb51f;
+  --color-forest: #145a1a;
+  --color-electric-blue: #013ff6;
+  --color-space: #06080c;
+  --font-display: 'Unbounded Variable', system-ui, sans-serif;
+  --radius-window: 2.5rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+}

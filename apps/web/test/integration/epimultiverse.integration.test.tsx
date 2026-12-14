@@ -182,7 +182,7 @@ describe('Epimultiverse · integración', () => {
     await waitFor(() =>
       expect(screen.getByRole('region', { name: 'Episodios en común · 1' })).toHaveFocus(),
     );
-    expect(screen.getByText('Jerry Smith ∩ Birdperson')).toBeInTheDocument();
+    expect(screen.getByText('Jerry Smith + Birdperson')).toBeInTheDocument();
     expect(
       await screen.findByRole('region', { name: 'Episodios: Sólo #1 · 7' }),
     ).toBeInTheDocument();

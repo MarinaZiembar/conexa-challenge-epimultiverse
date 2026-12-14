@@ -20,3 +20,12 @@ export function mockMatchMedia(initial: boolean) {
     },
   };
 }
+
+export function mockViewport(viewport: 'desktop' | 'mobile', { reducedMotion = false } = {}) {
+  window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+    matches: query.includes('reduced-motion') ? reducedMotion : viewport === 'desktop',
+    media: query,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+}

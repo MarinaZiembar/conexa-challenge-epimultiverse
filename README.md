@@ -105,6 +105,43 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - **Tipografía**: Unbounded self-hosted con `next/font/local` (`src/app/fonts`), `display: swap` y fallback ajustado.
 - **Métricas** (Lighthouse mobile): LCP 1,1 s y CLS 0 en `/es`; LCP 1,1 s y CLS 0,031 en `/es/compare`.
 
+### Tests unitarios
+
+- **Herramientas:** Jest con `jsdom` y Babel, React Testing Library, `user-event`, `jest-dom`, `jest-axe` y MSW para la red.
+- **Setup global** (`apps/web/jest.setup.ts`): MSW, mocks de `IntersectionObserver` y `ResizeObserver`, y reseteo de los stores de Zustand después de cada test.
+- **Utilidades** (`apps/web/test`):
+
+  | Utilidad                              | Para qué sirve                                                                                                                                                            |
+  | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `renderWithProviders()`               | QueryClient sin reintentos, next-intl con los mensajes reales, preferencias, estado de red y stores reseteados. Acepta `locale`, `queryClient` y una `selection` inicial. |
+  | `render()`                            | Sólo next-intl.                                                                                                                                                           |
+  | `createQueryWrapper()`                | Para probar hooks con TanStack Query.                                                                                                                                     |
+  | `mockMatchMedia()` y `mockViewport()` | Para controlar las media queries.                                                                                                                                         |
+  | `axe()`                               | Chequeo de accesibilidad.                                                                                                                                                 |
+
+- **Criterios de los tests**
+  - Se busca por rol y nombre accesible, no por clases. No hay snapshots.
+  - Las interacciones se hacen con `user-event`.
+  - Cada componente tiene un chequeo con `jest-axe`.
+- **WebGL**
+  - jsdom no tiene WebGL. El renderer del portal se prueba con un contexto falso, y la cámara, el arrastre y las capas de estrellas, con los hooks de React Three Fiber mockeados.
+  - Quedan fuera de la cobertura el service worker, el proxy de idiomas, los archivos de tipos y las páginas o rutas de Next. Esos se verifican en el build y en los tests end-to-end.
+- **Umbrales de cobertura** (`pnpm test:coverage`, también en CI): 80 % global en statements, branches, functions y lines, y 100 % en `features/episodes/domain`.
+
+#### Tests de regresión de bugs del sprint
+
+| Bug                                                                       | Test                                                                                         |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| El stepper entraba en un loop de renders al cambiar el store              | `stepper.test.tsx` · _updates with the store without re-rendering forever_                   |
+| La búsqueda arrancaba con menos de 3 caracteres o con espacios            | `use-character-search.test.ts` · _needs at least 3 characters_ y _never searches for spaces_ |
+| Se precargaba la página 2 con el total de páginas de la búsqueda anterior | `use-characters.test.tsx` · _does not prefetch using the page count of the previous search_  |
+| Dos botones se llamaban "Limpiar búsqueda"                                | `character-search.test.tsx` · botón "Borrar el texto"                                        |
+| El filtro de estado no se cerraba al hacer clic afuera o con Escape       | `status-filter.test.tsx`                                                                     |
+| Error si el navegador no tiene service workers                            | `update-prompt.test.tsx` · _does nothing when the browser has no service workers_            |
+| La escena 3D se congelaba por el monitor de rendimiento                   | `home-scene.test.tsx` · _keeps animating with motion allowed_                                |
+| Un cuadro lento salteaba el zoom al portal                                | `camera-rig.test.tsx` · _does not skip the zoom when a frame takes too long_                 |
+| Al volver a la home se quitaba el verde antes de cargar la escena         | `home-backdrop.test.tsx` · _zooms out of the portal when coming back from the app_           |
+
 ### Escena 3D y animaciones
 
 - **Home.** Un cielo de estrellas en capas con nebulosas, la pistola de portales (`public/models/portal-gun.glb`, comprimida con meshopt) y un líquido verde animado dentro de la cápsula. Se puede girar arrastrando, con límites, y hacer clic en ella equivale a **Comenzar**. Tiene una aberración cromática leve en toda la escena que se acentúa alrededor del mouse.

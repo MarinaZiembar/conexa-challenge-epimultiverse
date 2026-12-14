@@ -47,6 +47,16 @@ describe('UpdatePrompt', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
+  it('does nothing when the browser has no service workers (regression)', () => {
+    const original = Object.getOwnPropertyDescriptor(navigator, 'serviceWorker');
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: undefined });
+    expect(() => render(<UpdatePrompt enabled />)).not.toThrow();
+    expect(mockRegister).not.toHaveBeenCalled();
+    if (original) {
+      Object.defineProperty(navigator, 'serviceWorker', original);
+    }
+  });
+
   it('registers the service worker and stays quiet until there is an update', () => {
     render(<UpdatePrompt enabled />);
     expect(mockConstructor).toHaveBeenCalledWith(SW_URL, { scope: '/', type: 'module' });

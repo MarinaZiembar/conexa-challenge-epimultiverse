@@ -51,6 +51,16 @@ describe('Stepper', () => {
     expect(screen.getByText('Paso 2 de 3: Personaje #2')).toHaveAttribute('aria-live', 'polite');
   });
 
+  it('updates with the store without re-rendering forever (regression)', () => {
+    const errors = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    render(<Stepper />);
+    act(() => useSelectionStore.getState().select(1, makeCharacter(1)));
+    act(() => useSelectionStore.getState().select(2, makeCharacter(2)));
+    expect(screen.getByText('Paso 3 de 3: Episodios en común')).toBeInTheDocument();
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
+  });
+
   it('is translated and has no accessibility violations', async () => {
     const { container } = render(<Stepper />, { locale: 'en' });
     expect(screen.getByText('Step 1 of 3: Character #1')).toBeInTheDocument();

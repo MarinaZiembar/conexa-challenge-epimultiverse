@@ -33,6 +33,26 @@ describe('useCharacters', () => {
     await waitFor(() => expect(result.current.data?.characters[0]?.id).toBe(31));
   });
 
+  it('does not prefetch using the page count of the previous search (regression)', async () => {
+    const requested: string[] = [];
+    server.events.on('request:start', ({ request }) => {
+      requested.push(new URL(request.url).search);
+    });
+    const { Wrapper } = createQueryWrapper();
+    const { result, rerender } = renderHook(({ name }) => useCharacters({ page: 1, name }), {
+      wrapper: Wrapper,
+      initialProps: { name: '' },
+    });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    requested.length = 0;
+
+    rerender({ name: 'rick' });
+    expect(result.current.isPlaceholderData).toBe(true);
+    expect(requested.filter((search) => search.includes('page=2'))).toEqual([]);
+    await waitFor(() => expect(result.current.isPlaceholderData).toBe(false));
+    server.events.removeAllListeners();
+  });
+
   it('exposes the error when the request fails', async () => {
     server.use(
       http.get(

@@ -69,7 +69,7 @@ describe('CompareScreen · desktop', () => {
     expect(
       await screen.findByRole('heading', { name: 'Episodios en común · 1' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Character 11 ∩ Character 12')).toBeInTheDocument();
+    expect(screen.getByText('Character 11 + Character 12')).toBeInTheDocument();
     expect(
       within(column('Personaje #1')).getByRole('heading', { name: 'Sólo #1 · 0' }),
     ).toBeInTheDocument();

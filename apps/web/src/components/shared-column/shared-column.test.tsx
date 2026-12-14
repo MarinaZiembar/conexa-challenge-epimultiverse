@@ -53,7 +53,7 @@ describe('SharedColumn', () => {
   it('lists the shared episodes', async () => {
     const { container } = render(<SharedColumn comparison={comparison()} />);
     expect(screen.getByRole('heading', { name: 'Episodios en común · 2' })).toBeInTheDocument();
-    expect(screen.getByText('Beth ∩ Abadango')).toBeInTheDocument();
+    expect(screen.getByText('Beth + Abadango')).toBeInTheDocument();
     expect(
       screen.getByRole('region', { name: 'Episodios: Episodios en común · 2' }),
     ).toBeInTheDocument();

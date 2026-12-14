@@ -12,7 +12,8 @@
   "home": {
     "start": "Comenzar",
     "subtitle": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty",
-    "sceneDescription": "Ilustración: una pistola de portales flota en el espacio con un líquido verde que se mueve dentro de su cápsula."
+    "sceneDescription": "Ilustración: una pistola de portales flota en el espacio con un líquido verde que se mueve dentro de su cápsula.",
+    "loading": "Cargando la escena"
   },
   "language": {
     "label": "Idioma",
@@ -93,8 +94,9 @@
   },
   "footer": {
     "data": "Datos: <api>The Rick and Morty API</api>",
-    "author": "Diseño y desarrollo: Marina Ziembar · 2026",
-    "repo": "Código en GitHub"
+    "author": "Diseño y desarrollo: <linkedin>Marina Ziembar</linkedin> · 2026",
+    "repo": "Código en GitHub",
+    "linkedin": "(en LinkedIn)"
   },
   "manifest": {
     "shortName": "Epimultiverse"

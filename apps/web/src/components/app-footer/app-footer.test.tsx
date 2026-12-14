@@ -1,14 +1,14 @@
 import { screen } from '@testing-library/react';
 import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
-import { AppFooter, REPO_URL } from './app-footer';
+import { AppFooter, LINKEDIN_URL, REPO_URL } from './app-footer';
 
 describe('AppFooter', () => {
   it('is a contentinfo landmark with the credits', () => {
     render(<AppFooter />);
     const footer = screen.getByRole('contentinfo');
     expect(footer).toHaveTextContent('Datos: The Rick and Morty API');
-    expect(footer).toHaveTextContent('Diseño y desarrollo: Marina Ziembar · 2026');
+    expect(footer).toHaveTextContent('Diseño y desarrollo: Marina Ziembar (en LinkedIn) · 2026');
   });
 
   it('links to the API, marked as English, and to the repository', () => {
@@ -19,6 +19,14 @@ describe('AppFooter', () => {
     expect(screen.getByRole('link', { name: 'Código en GitHub' })).toHaveAttribute(
       'href',
       REPO_URL,
+    );
+  });
+
+  it('links the author name to her LinkedIn profile', () => {
+    render(<AppFooter />);
+    expect(screen.getByRole('link', { name: 'Marina Ziembar (en LinkedIn)' })).toHaveAttribute(
+      'href',
+      LINKEDIN_URL,
     );
   });
 

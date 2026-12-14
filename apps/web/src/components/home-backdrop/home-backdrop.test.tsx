@@ -75,8 +75,22 @@ describe('HomeBackdrop', () => {
   it('loads the scene after mount and shows it once ready', () => {
     mount();
     expect(screen.getByTestId('scene')).toHaveAttribute('data-mode', 'rest');
+    expect(screen.getByTestId('scene-loader')).toHaveAttribute('aria-hidden', 'true');
     click('ready');
+    expect(screen.queryByTestId('scene-loader')).not.toBeInTheDocument();
     expect(screen.getByTestId('home-backdrop')).toHaveAttribute('data-ready', 'true');
+  });
+
+  it('does not show the loader without WebGL', () => {
+    mockWebGL = false;
+    mount();
+    expect(screen.queryByTestId('scene-loader')).not.toBeInTheDocument();
+  });
+
+  it('hides the loader if the scene never finishes loading', () => {
+    mount();
+    act(() => jest.advanceTimersByTime(SCENE_TIMEOUT));
+    expect(screen.queryByTestId('scene-loader')).not.toBeInTheDocument();
   });
 
   it('enters the portal when the gun is clicked', () => {

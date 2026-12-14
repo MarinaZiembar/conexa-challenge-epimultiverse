@@ -37,11 +37,34 @@
   opacity: 1;
 }
 
-.home-backdrop[data-ready='true'] .home-backdrop__sky {
-  opacity: 0;
-}
-
 html[data-experience='leaving'] .home-backdrop__scene {
   opacity: 1;
   transition: none;
+}
+
+.home-backdrop__loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border: 1.5px solid rgb(205 255 101 / 0.18);
+  border-top-color: var(--color-acid-green);
+  border-radius: 50%;
+  animation:
+    home-loader-in 300ms ease 200ms both,
+    home-loader-spin 900ms linear infinite;
+}
+
+@keyframes home-loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes home-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

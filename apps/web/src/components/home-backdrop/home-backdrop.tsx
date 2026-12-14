@@ -63,6 +63,20 @@ function useArrival(support: SceneSupport, sceneReady: boolean) {
   }, [phase, sceneReady, support]);
 }
 
+function useLoaderTimeout(loading: boolean) {
+  const [timedOut, setTimedOut] = useState(false);
+
+  useEffect(() => {
+    if (!loading) {
+      return;
+    }
+    const timer = setTimeout(() => setTimedOut(true), SCENE_TIMEOUT);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
+  return timedOut;
+}
+
 export function HomeBackdrop() {
   const router = useRouter();
   const { reducedMotion } = usePreferences();
@@ -70,6 +84,7 @@ export function HomeBackdrop() {
   const phase = useExperienceStore((state) => state.phase);
   const sceneReady = useExperienceStore((state) => state.sceneReady);
   const [arrivedLeaving] = useState(() => experience().phase === 'leaving');
+  const timedOut = useLoaderTimeout(support === 'supported' && !sceneReady);
 
   useArrival(support, sceneReady);
 
@@ -102,6 +117,9 @@ export function HomeBackdrop() {
   return (
     <div className="home-backdrop" data-ready={sceneReady} data-testid="home-backdrop">
       <div className="home-backdrop__sky" aria-hidden="true" data-testid="home-sky" />
+      {support === 'supported' && !sceneReady && !timedOut && phase !== 'leaving' && (
+        <div className="home-backdrop__loader" aria-hidden="true" data-testid="scene-loader" />
+      )}
       {support === 'supported' && (
         <div className="home-backdrop__scene">
           <HomeScene

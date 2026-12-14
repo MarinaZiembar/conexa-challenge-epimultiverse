@@ -6,6 +6,7 @@ import '@fontsource-variable/unbounded';
 import { AppHeader } from '@/components/app-header';
 import { NetworkStatus } from '@/components/network-status';
 import { SkipLink } from '@/components/skip-link';
+import { UpdatePrompt } from '@/components/update-prompt';
 import { routing } from '@/i18n/routing';
 import { AppProviders } from '@/shared/providers/app-providers';
 import '../globals.css';
@@ -40,6 +41,9 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl),
     title: { default: appName, template: `%s · ${appName}` },
     description,
+    applicationName: appName,
+    manifest: `/${locale}/manifest.webmanifest`,
+    appleWebApp: { capable: true, title: appName, statusBarStyle: 'black-translucent' },
     alternates: {
       canonical: `/${locale}`,
       languages: { es: '/es', en: '/en', 'x-default': '/es' },
@@ -91,6 +95,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             <AppHeader />
             {children}
             <NetworkStatus />
+            <UpdatePrompt />
           </AppProviders>
         </NextIntlClientProvider>
       </body>

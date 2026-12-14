@@ -18,4 +18,8 @@ describe('query client', () => {
     expect(options?.gcTime).toBe(7 * 24 * 60 * 60 * 1000);
     expect(options?.refetchOnWindowFocus).toBe(false);
   });
+
+  it('tries the network (and the service worker cache) before pausing offline', () => {
+    expect(makeQueryClient().getDefaultOptions().queries?.networkMode).toBe('offlineFirst');
+  });
 });

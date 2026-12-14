@@ -108,6 +108,12 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 - El botón **Reducir movimiento** del header permite cambiarlo a mano. La elección se guarda en el navegador y marca `<html data-reduced-motion="true">`, lo que corta transiciones y animaciones en toda la app.
 - Nada parpadea.
 
+## Sin conexión
+
+- El aviso "Estás sin conexión" usa `role="status"`, así que los lectores de pantalla lo anuncian.
+- Cuando una lista o comparación no está guardada, el mensaje "Esta página todavía no está disponible sin conexión" también es un `role="status"`. Se reemplaza solo por el contenido cuando vuelve la red.
+- El aviso de nueva versión es un `role="status"` con un botón **Recargar**. Nunca recarga sin que la persona lo pida.
+
 ## Pendiente
 
 - ⏳ **Auditoría con lectores de pantalla.** Falta hacer el recorrido con VoiceOver (macOS / iOS) y NVDA (Windows) y anotar acá lo que se encuentre. Lo automático y el recorrido con teclado ya están verificados.

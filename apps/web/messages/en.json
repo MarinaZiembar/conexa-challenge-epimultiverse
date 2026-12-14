@@ -95,5 +95,20 @@
   "footer": {
     "data": "Data from <api>The Rick and Morty API</api>",
     "challenge": "Technical challenge for Client X"
+  },
+  "manifest": {
+    "shortName": "Epimultiverse"
+  },
+  "offline": {
+    "unavailableTitle": "This page isn't available offline yet",
+    "unavailableDescription": "It'll load on its own when you're back online.",
+    "pageTitle": "Offline",
+    "pageDescription": "This page isn't available offline yet. Try again when you're back online.",
+    "retry": "Try again",
+    "home": "Go to compare characters"
+  },
+  "update": {
+    "message": "A new version of Epimultiverse is available.",
+    "reload": "Reload"
   }
 }

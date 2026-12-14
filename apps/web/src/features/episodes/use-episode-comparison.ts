@@ -4,7 +4,7 @@ import type { Episode } from './episodes.types';
 import { useEpisodes } from './use-episodes';
 import { useCharacter1, useCharacter2 } from '@/store/selection.store';
 
-export type ComparisonStatus = 'idle' | 'loading' | 'error' | 'success';
+export type ComparisonStatus = 'idle' | 'loading' | 'offline' | 'error' | 'success';
 
 export type EpisodeComparisonResult = EpisodeComparison<Episode> & {
   status: ComparisonStatus;
@@ -16,6 +16,7 @@ type StatusInput = {
   hasIds: boolean;
   isError: boolean;
   isPending: boolean;
+  isPaused: boolean;
 };
 
 export function getComparisonStatus({
@@ -23,6 +24,7 @@ export function getComparisonStatus({
   hasIds,
   isError,
   isPending,
+  isPaused,
 }: StatusInput): ComparisonStatus {
   if (!bothSelected) {
     return 'idle';
@@ -33,7 +35,10 @@ export function getComparisonStatus({
   if (isError) {
     return 'error';
   }
-  return isPending ? 'loading' : 'success';
+  if (isPending) {
+    return isPaused ? 'offline' : 'loading';
+  }
+  return 'success';
 }
 
 const NO_EPISODES: number[] = [];
@@ -51,7 +56,7 @@ export function useEpisodeComparison(): EpisodeComparisonResult {
 
   const ids = useMemo(() => compareEpisodes(episodesA, episodesB), [episodesA, episodesB]);
   const allIds = useMemo(() => unionIds(episodesA, episodesB), [episodesA, episodesB]);
-  const { data, isError, isPending, refetch } = useEpisodes(allIds);
+  const { data, isError, isPending, isPaused, refetch } = useEpisodes(allIds);
 
   const lists = useMemo(() => {
     const byId = new Map((data ?? []).map((episode) => [episode.id, episode]));
@@ -67,6 +72,7 @@ export function useEpisodeComparison(): EpisodeComparisonResult {
     hasIds: allIds.length > 0,
     isError,
     isPending,
+    isPaused,
   });
 
   return { ...lists, status, refetch: () => void refetch() };

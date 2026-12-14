@@ -23,13 +23,21 @@ beforeEach(() => {
 afterEach(() => server.events.removeAllListeners());
 
 describe('getComparisonStatus', () => {
-  const base = { bothSelected: true, hasIds: true, isError: false, isPending: false };
+  const base = {
+    bothSelected: true,
+    hasIds: true,
+    isError: false,
+    isPending: false,
+    isPaused: false,
+  };
 
   it.each([
     [{ ...base, bothSelected: false }, 'idle'],
     [{ ...base, hasIds: false, isPending: true }, 'success'],
     [{ ...base, isError: true }, 'error'],
     [{ ...base, isPending: true }, 'loading'],
+    [{ ...base, isPending: true, isPaused: true }, 'offline'],
+    [{ ...base, isPaused: true }, 'success'],
     [base, 'success'],
   ] as const)('%o → %s', (input, expected) => {
     expect(getComparisonStatus(input)).toBe(expected);

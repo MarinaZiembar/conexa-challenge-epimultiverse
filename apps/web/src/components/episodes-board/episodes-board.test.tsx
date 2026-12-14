@@ -1,3 +1,4 @@
+import { onlineManager } from '@tanstack/react-query';
 import { act, screen, within } from '@testing-library/react';
 import { axe } from '../../../test/axe';
 import { makeCharacter } from '../../../test/make-character';
@@ -163,5 +164,20 @@ describe('EpisodesBoard', () => {
     chooseBoth([1, 2], [2, 3]);
     await screen.findAllByRole('listitem');
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('explains that the comparison is not available offline yet', async () => {
+    act(() => onlineManager.setOnline(false));
+    chooseBoth([1], [1]);
+    renderBoard();
+
+    expect(
+      await screen.findAllByRole('heading', {
+        name: 'Esta página todavía no está disponible sin conexión',
+      }),
+    ).toHaveLength(3);
+
+    act(() => onlineManager.setOnline(true));
+    expect(await codesIn('Rick y Morty')).toEqual(['S01E01']);
   });
 });

@@ -95,5 +95,20 @@
   "footer": {
     "data": "Datos de <api>The Rick and Morty API</api>",
     "challenge": "Challenge técnico para Cliente X"
+  },
+  "manifest": {
+    "shortName": "Epimultiverse"
+  },
+  "offline": {
+    "unavailableTitle": "Esta página todavía no está disponible sin conexión",
+    "unavailableDescription": "Se va a cargar sola cuando vuelva la conexión.",
+    "pageTitle": "Sin conexión",
+    "pageDescription": "Esta página todavía no está disponible sin conexión. Probá de nuevo cuando tengas red.",
+    "retry": "Reintentar",
+    "home": "Ir a comparar personajes"
+  },
+  "update": {
+    "message": "Hay una nueva versión de Epimultiverse.",
+    "reload": "Recargar"
   }
 }

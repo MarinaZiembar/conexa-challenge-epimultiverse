@@ -1,0 +1,37 @@
+'use client';
+
+import { useLocale, useTranslations } from 'next-intl';
+import { usePathname, useRouter } from '@/i18n/navigation';
+import { routing, type Locale } from '@/i18n/routing';
+import './language-switch.styles.css';
+
+export function LanguageSwitch() {
+  const t = useTranslations('language');
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const change = (next: Locale) => {
+    if (next !== locale) {
+      router.replace(pathname, { locale: next, scroll: false });
+    }
+  };
+
+  return (
+    <div className="language-switch" role="group" aria-label={t('label')}>
+      {routing.locales.map((option) => (
+        <button
+          key={option}
+          type="button"
+          lang={option}
+          aria-label={t(option)}
+          aria-pressed={option === locale}
+          className="language-switch__option"
+          onClick={() => change(option)}
+        >
+          {option.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}

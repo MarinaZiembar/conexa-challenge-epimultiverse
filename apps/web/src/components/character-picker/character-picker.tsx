@@ -1,6 +1,7 @@
 'use client';
 
 import { Button, EmptyState, Skeleton } from '@epimultiverse/ui';
+import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { CharacterGrid } from '../character-grid';
 import { Pagination } from '../pagination';
@@ -25,6 +26,8 @@ function PickerSkeleton() {
 }
 
 export function CharacterPicker({ slot }: CharacterPickerProps) {
+  const t = useTranslations('picker');
+  const tCommon = useTranslations('common');
   const titleId = useId();
   const panel = useRef<HTMLElement>(null);
   const [page, setPage] = useState(1);
@@ -59,9 +62,9 @@ export function CharacterPicker({ slot }: CharacterPickerProps) {
     >
       <header className="character-picker__header">
         <h2 id={titleId} className="character-picker__title">
-          Elegí el personaje #{slot}
+          {t('title', { slot })}
         </h2>
-        <Button variant="ghost" size="sm" onClick={close} aria-label="Cerrar selector">
+        <Button variant="ghost" size="sm" onClick={close} aria-label={t('close')}>
           ✕
         </Button>
       </header>
@@ -70,18 +73,18 @@ export function CharacterPicker({ slot }: CharacterPickerProps) {
         {isPending && <PickerSkeleton />}
         {isError && (
           <EmptyState
-            title="No pudimos cargar los personajes"
-            description="Revisá tu conexión e intentá de nuevo."
-            action={<Button onClick={() => void refetch()}>Reintentar</Button>}
+            title={t('errorTitle')}
+            description={t('errorDescription')}
+            action={<Button onClick={() => void refetch()}>{tCommon('retry')}</Button>}
           />
         )}
         {data && (
           <CharacterGrid
             characters={data.characters}
-            label={`Personajes disponibles para el #${slot}`}
+            label={t('list', { slot })}
             selectedId={current?.id}
             disabledId={other?.id}
-            disabledReason={`Ya seleccionado como #${slot === 1 ? 2 : 1}`}
+            disabledReason={t('alreadySelected', { slot: slot === 1 ? 2 : 1 })}
             onSelect={(character) => select(slot, character)}
           />
         )}
@@ -89,11 +92,11 @@ export function CharacterPicker({ slot }: CharacterPickerProps) {
 
       {data && data.totalPages > 0 && (
         <footer className="character-picker__footer">
-          <span className="character-picker__count">{data.totalCount} personajes</span>
+          <span className="character-picker__count">{t('count', { count: data.totalCount })}</span>
           <Pagination
             page={page}
             totalPages={data.totalPages}
-            label={`Paginación de personajes para el #${slot}`}
+            label={t('pagination', { slot })}
             isFetching={isFetching}
             onPageChange={setPage}
           />

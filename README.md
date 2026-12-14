@@ -58,10 +58,13 @@ Además de las reglas de Next (`core-web-vitals` y `typescript`):
 ```
 apps/
   web/                    App Next.js (se deploya en Vercel con Root Directory = apps/web)
+    messages/             Textos de la app: es.json y en.json
     public/               Favicon, íconos y imagen OpenGraph
     src/
-      app/                Rutas, layout y estilos globales
+      app/[locale]/       Rutas y layout por idioma (/es, /en)
       components/         Un componente por carpeta
+      i18n/               Configuración de next-intl
+      proxy.ts            Detección de idioma y redirección desde /
 packages/
   ui/                     @epimultiverse/ui: componentes base (Vite library mode)
     src/                  Un componente por carpeta
@@ -97,6 +100,19 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - Con 0 o 1 personaje elegido no se muestra ninguna lista ni se pide `/episode`: en su lugar aparece `SelectionGuide`, con el progreso (✓ elegido / ○ pendiente), un botón para abrir el selector del slot que falta y el mensaje de lo que falta anunciado con `aria-live`.
 - Un mismo personaje no puede quedar en los dos slots: el store lo ignora y en el selector la card aparece deshabilitada con "Ya seleccionado como #n".
 - Cada slot tiene un botón para quitar el personaje; al quitarlo, el tablero vuelve a la guía.
+
+### Idiomas (next-intl)
+
+- Rutas `/es` (por defecto) y `/en`. `src/proxy.ts` redirige desde `/` (y desde cualquier ruta sin idioma) según la cookie `NEXT_LOCALE` o, si no hay, el idioma del navegador; sin preferencia queda en español. La cookie dura un año.
+- Textos en `apps/web/messages/es.json` y `en.json`, tipados con `AppConfig` de next-intl: usar una key que no existe es un error de TypeScript.
+- Se traducen la UI, los estados vacíos y de error, los `aria-label`, el estado de los personajes y las especies más comunes. Los nombres de personajes y episodios quedan como vienen de la API.
+- Las fechas de emisión se formatean con `Intl` según el idioma (zona horaria UTC para que servidor y cliente coincidan).
+- `LanguageSwitch` (arriba a la derecha): grupo de botones ES / EN con `aria-pressed` y `lang`. Cambia el idioma sin salir de la página y sin perder la selección (vive en el store).
+- Metadata por idioma: título, descripción, `og:locale`, `<html lang>` y `hreflang` para las dos versiones.
+- Controles:
+  - ESLint `i18next/no-literal-string`: error si queda texto escrito a mano en el JSX o en `aria-label`, `title`, `alt`, `placeholder`, `label` o `description` (no aplica a tests).
+  - Test de mensajes: las dos traducciones tienen las mismas keys, ninguna vacía y las mismas variables.
+- En los tests, `test/render.tsx` envuelve con el proveedor de next-intl; se le puede pasar `locale: 'en'`.
 
 ### Estado
 

@@ -2,7 +2,8 @@
 
 import { Badge, Button } from '@epimultiverse/ui';
 import Image from 'next/image';
-import { STATUS_LABELS } from '@/features/characters/status-labels';
+import { useTranslations } from 'next-intl';
+import { useCharacterLabels } from '@/features/characters/use-character-labels';
 import { useSelectionStore, type Slot } from '@/store/selection.store';
 import './character-slot.styles.css';
 
@@ -18,7 +19,9 @@ export function CharacterSlot({ slot }: CharacterSlotProps) {
   const isLocked = useSelectionStore((state) => slot === 2 && state.character1 === null);
   const open = useSelectionStore((state) => state.open);
   const clear = useSelectionStore((state) => state.clear);
-  const title = `Personaje #${slot}`;
+  const t = useTranslations('slot');
+  const labels = useCharacterLabels();
+  const title = t('title', { slot });
 
   if (!character) {
     return (
@@ -28,11 +31,9 @@ export function CharacterSlot({ slot }: CharacterSlotProps) {
         data-active={isActive}
       >
         <h2 className="character-slot__title">{title}</h2>
-        <p className="character-slot__hint">
-          {isLocked ? 'Se habilita cuando elijas el personaje #1' : 'Elegí a quién querés comparar'}
-        </p>
+        <p className="character-slot__hint">{isLocked ? t('locked') : t('hint')}</p>
         <Button variant="secondary" disabled={isLocked || isActive} onClick={() => open(slot)}>
-          {isActive ? 'Eligiendo…' : 'Elegir personaje'}
+          {isActive ? t('choosing') : t('choose')}
         </Button>
       </section>
     );
@@ -48,19 +49,19 @@ export function CharacterSlot({ slot }: CharacterSlotProps) {
           <span className="character-slot__tag">#{slot}</span>
           <h2 className="character-slot__name">{character.name}</h2>
           <span className="character-slot__badges">
-            <Badge status={character.status}>{STATUS_LABELS[character.status]}</Badge>
-            <Badge>{character.species}</Badge>
+            <Badge status={character.status}>{labels.status(character.status)}</Badge>
+            <Badge>{labels.species(character.species)}</Badge>
           </span>
         </div>
         <div className="character-slot__actions">
-          <Button size="sm" onClick={() => open(slot)} aria-label={`Cambiar personaje #${slot}`}>
+          <Button size="sm" onClick={() => open(slot)} aria-label={t('change', { slot })}>
             ✎
           </Button>
           <Button
             size="sm"
             variant="ghost"
             onClick={() => clear(slot)}
-            aria-label={`Quitar personaje #${slot}`}
+            aria-label={t('remove', { slot })}
           >
             ✕
           </Button>

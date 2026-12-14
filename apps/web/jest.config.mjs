@@ -3,7 +3,9 @@ const config = {
   testEnvironment: 'jest-fixed-jsdom',
   testEnvironmentOptions: { customExportConditions: [''] },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  transformIgnorePatterns: ['/node_modules/(?!.*until-async).+\\.c?js$'],
+  transformIgnorePatterns: [
+    '/node_modules/(?!.*(until-async|next-intl|use-intl|@formatjs|intl-messageformat|icu-minify)).+\\.c?js$',
+  ],
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
   moduleNameMapper: {
     '\\.css$': '<rootDir>/test/style-mock.js',

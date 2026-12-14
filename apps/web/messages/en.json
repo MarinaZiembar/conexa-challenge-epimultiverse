@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "description": "Compare which episodes two characters from the Rick and Morty multiverse share.",
+    "ogAlt": "Epimultiverse",
+    "compareTitle": "Compare characters"
+  },
+  "common": {
+    "appName": "Epimultiverse",
+    "retry": "Try again"
+  },
+  "home": {
+    "start": "Start"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
+  "character": {
+    "status": {
+      "alive": "Alive",
+      "dead": "Dead",
+      "unknown": "Unknown"
+    },
+    "species": {
+      "human": "Human",
+      "alien": "Alien",
+      "humanoid": "Humanoid",
+      "robot": "Robot",
+      "animal": "Animal",
+      "mythologicalCreature": "Mythological creature",
+      "cronenberg": "Cronenberg",
+      "disease": "Disease",
+      "poopybutthole": "Poopybutthole",
+      "unknown": "Unknown"
+    }
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "status": "Page {page} of {total}"
+  },
+  "picker": {
+    "title": "Choose character #{slot}",
+    "close": "Close picker",
+    "list": "Characters available for #{slot}",
+    "pagination": "Character pagination for #{slot}",
+    "alreadySelected": "Already selected as #{slot}",
+    "count": "{count, plural, one {# character} other {# characters}}",
+    "errorTitle": "We couldn't load the characters",
+    "errorDescription": "Check your connection and try again."
+  },
+  "slot": {
+    "title": "Character #{slot}",
+    "hint": "Choose who you want to compare",
+    "locked": "Available once you choose character #1",
+    "choose": "Choose character",
+    "choosing": "Choosing…",
+    "change": "Change character #{slot}",
+    "remove": "Remove character #{slot}"
+  },
+  "guide": {
+    "title": "Choose two characters to compare",
+    "missingBoth": "Characters #1 and #2 are still missing.",
+    "missingOne": "Character #{slot} is still missing.",
+    "done": "Character #{slot}: {name}",
+    "pending": "Choose character #{slot}",
+    "doneStatus": "(done)",
+    "pendingStatus": "(pending)",
+    "choose": "Choose character #{slot}"
+  },
+  "episodes": {
+    "onlyTitle": "Only {name}",
+    "sharedTitle": "{first} & {second}",
+    "onlyEmpty": "{name} has no episodes without {other}",
+    "sharedEmpty": "These characters never shared an episode",
+    "count": "{count, plural, one {# episode} other {# episodes}}",
+    "announcement": "{title}: {count, plural, one {# episode} other {# episodes}}",
+    "listLabel": "Episodes: {title}",
+    "errorTitle": "We couldn't load the episodes"
+  }
+}

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import './wordmark.styles.css';
 
 type WordmarkProps = {
@@ -6,5 +7,6 @@ type WordmarkProps = {
 };
 
 export function Wordmark({ as: Tag = 'h1', className = '' }: WordmarkProps) {
-  return <Tag className={`wordmark ${className}`.trim()}>Epimultiverse</Tag>;
+  const t = useTranslations('common');
+  return <Tag className={`wordmark ${className}`.trim()}>{t('appName')}</Tag>;
 }

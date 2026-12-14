@@ -5,10 +5,10 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef } from 'react';
 import { CharacterGrid } from '../character-grid';
 import { CharacterSearch } from '../character-search';
-import { SUMMARY_ID } from '../comparison-summary/comparison-summary';
 import { ErrorState } from '../error-state';
 import { OfflineNotice } from '../offline-notice';
 import { Pagination } from '../pagination';
+import { SHARED_COLUMN_ID } from '../shared-column';
 import { MAIN_ID } from '../skip-link';
 import { useCharacters } from '@/features/characters';
 import type { Character } from '@/features/characters';
@@ -22,7 +22,7 @@ export type CharacterPickerProps = {
   sheet?: boolean;
 };
 
-const FOCUS_FALLBACK = [SUMMARY_ID, MAIN_ID];
+const FOCUS_FALLBACK = [SHARED_COLUMN_ID, MAIN_ID];
 
 const SKELETONS = Array.from({ length: 8 }, (_, index) => index);
 

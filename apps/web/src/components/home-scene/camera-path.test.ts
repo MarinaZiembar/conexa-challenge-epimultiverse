@@ -1,5 +1,12 @@
 import { Vector3 } from 'three';
-import { easeInOutCubic, insidePortal, progressAt } from './camera-path';
+import {
+  easeInOutCubic,
+  GUN_HALF_WIDTH,
+  insidePortal,
+  progressAt,
+  REST_POSITION,
+  restPosition,
+} from './camera-path';
 import { travelProgress } from './camera-rig';
 import { TRANSITION } from '@/store/experience.store';
 
@@ -34,5 +41,14 @@ describe('camera path', () => {
     const { position, target } = insidePortal(portal);
     expect(position.y).toBeGreaterThan(portal.y);
     expect(target.y).toBeLessThan(portal.y);
+  });
+
+  it('keeps the desktop framing and zooms out only when the screen is narrow', () => {
+    expect(restPosition(16 / 9).z).toBe(REST_POSITION.z);
+    expect(restPosition(1).z).toBe(REST_POSITION.z);
+    const phone = restPosition(390 / 844);
+    expect(phone.z).toBeGreaterThan(REST_POSITION.z);
+    const visibleHalfWidth = Math.tan((15 * Math.PI) / 180) * (390 / 844) * phone.z;
+    expect(visibleHalfWidth).toBeCloseTo(GUN_HALF_WIDTH);
   });
 });

@@ -23,7 +23,7 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 2. `Tab` → **Elegir personaje** del slot #1. `Enter` abre el selector (diálogo modal) y el foco pasa al diálogo. `Tab` y `Shift+Tab` quedan dentro del diálogo.
 3. `Tab` → primera card. Las flechas, `Inicio` y `Fin` recorren la grilla (un solo elemento en el orden de tabulación). `Espacio` o `Enter` elige.
 4. El selector pasa al #2 en el mismo lugar y el foco vuelve al diálogo. La card del #1 está deshabilitada y anuncia "Ya es el #1". El stepper anuncia "Paso 2 de 3".
-5. Al elegir el #2, el foco va al resumen ("Rick ⟷ Morty: 12 sólo Rick · 39 juntos · 3 sólo Morty"), que también se anuncia.
+5. Al elegir el #2, el foco va a la columna En común y el lector anuncia su título ("Episodios en común · 39").
 6. Las listas con scroll reciben foco, así que se pueden recorrer con el teclado. `Escape` cierra el selector y el foco vuelve al botón que lo abrió. En mobile, las pestañas #1 · En común · #2 se recorren con las flechas.
 
 ## Checklist WCAG 2.2 AA
@@ -81,10 +81,10 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 
 ### 4. Robusto
 
-| Criterio                     | Estado | Cómo                                                                                                                                                                    |
-| ---------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 4.1.2 Nombre, función, valor | ✅     | `aria-checked`, `aria-disabled`, `aria-pressed`, `aria-busy` y nombres accesibles en cards, paginación y switches.                                                      |
-| 4.1.3 Mensajes de estado     | ✅     | `aria-live` en el resumen de la comparación, el paso actual del stepper, la página actual de la paginación y el aviso de "sin conexión"; `role="alert"` en los errores. |
+| Criterio                     | Estado | Cómo                                                                                                                                      |
+| ---------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 4.1.2 Nombre, función, valor | ✅     | `aria-checked`, `aria-disabled`, `aria-pressed`, `aria-busy` y nombres accesibles en cards, paginación y switches.                        |
+| 4.1.3 Mensajes de estado     | ✅     | `aria-live` en el paso actual del stepper, la página actual de la paginación y el aviso de "sin conexión"; `role="alert"` en los errores. |
 
 ## Contraste
 
@@ -105,7 +105,7 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 ## Movimiento
 
 - La app respeta `prefers-reduced-motion`.
-- El botón **Reducir movimiento** del header permite cambiarlo a mano. La elección se guarda en el navegador y marca `<html data-reduced-motion="true">`, lo que corta transiciones y animaciones en toda la app.
+- El botón **Reducir movimiento**, dentro del menú de configuración del header, permite cambiarlo a mano. La elección se guarda en el navegador y marca `<html data-reduced-motion="true">`, lo que corta transiciones y animaciones en toda la app.
 - Con movimiento reducido, la escena 3D de la home renderiza un solo cuadro fijo, el botón **Comenzar** navega sin el zoom al portal y los contadores muestran el número final sin animar.
 - Ninguna animación dura más de 400 ms ni bloquea la interacción. Las transiciones de la home a la app bloquean los clics sólo mientras duran (unos 3 s).
 - Nada parpadea.

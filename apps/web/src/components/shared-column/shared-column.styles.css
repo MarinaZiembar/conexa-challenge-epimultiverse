@@ -19,7 +19,7 @@
 
 .shared-column__header {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.8rem;
   padding: 0.5rem 0.5rem 0;
 }
 

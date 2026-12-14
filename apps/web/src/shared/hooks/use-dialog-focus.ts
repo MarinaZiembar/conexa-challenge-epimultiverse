@@ -44,9 +44,12 @@ export function useDialogFocus(
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      const target = opener?.isConnected
-        ? opener
-        : fallbackIds.map((id) => document.getElementById(id)).find((element) => element !== null);
+      const target =
+        opener?.isConnected && opener !== document.body
+          ? opener
+          : fallbackIds
+              .map((id) => document.getElementById(id))
+              .find((element) => element !== null);
       target?.focus();
     };
   }, [ref, fallbackIds, initialFocusRef]);

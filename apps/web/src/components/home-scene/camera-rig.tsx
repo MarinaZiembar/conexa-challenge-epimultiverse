@@ -1,15 +1,15 @@
 'use client';
 
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Vector3, type Camera, type Object3D } from 'three';
 import {
   COVER_AT,
   easeInOutCubic,
   insidePortal,
   progressAt,
-  REST_POSITION,
   REST_TARGET,
+  restPosition,
 } from './camera-path';
 import { TRANSITION } from '@/store/experience.store';
 
@@ -30,8 +30,8 @@ const restWithParallax = new Vector3();
 
 type Frame = { elapsedTime: number; pointer: { x: number; y: number } };
 
-function restPose(camera: Camera, frame: Frame, animate: boolean, ease: number) {
-  restWithParallax.copy(REST_POSITION);
+function restPose(camera: Camera, rest: Vector3, frame: Frame, animate: boolean, ease: number) {
+  restWithParallax.copy(rest);
   if (animate) {
     const time = frame.elapsedTime;
     restWithParallax.x += frame.pointer.x * 0.035 + Math.sin(time * 0.07) * 0.01;
@@ -47,16 +47,18 @@ export function travelProgress(mode: Exclude<CameraMode, 'rest'>, elapsed: numbe
   return { raw, eased: easeInOutCubic(mode === 'entering' ? raw : 1 - raw) };
 }
 
-function travelPose(camera: Camera, portal: Object3D, eased: number) {
+function travelPose(camera: Camera, rest: Vector3, portal: Object3D, eased: number) {
   portal.getWorldPosition(portalWorld);
   const inside = insidePortal(portalWorld);
-  camera.position.lerpVectors(REST_POSITION, inside.position, eased);
+  camera.position.lerpVectors(rest, inside.position, eased);
   lookTarget.lerpVectors(REST_TARGET, inside.target, eased);
   camera.lookAt(lookTarget);
 }
 
 export function CameraRig({ mode, animate, portalRef, onCover, onDone }: CameraRigProps) {
   const camera = useThree((state) => state.camera);
+  const aspect = useThree((state) => state.size.width / Math.max(state.size.height, 1));
+  const rest = useMemo(() => restPosition(aspect), [aspect]);
   const elapsed = useRef(0);
   const flags = useRef({ covered: false, done: false });
 
@@ -69,12 +71,12 @@ export function CameraRig({ mode, animate, portalRef, onCover, onDone }: CameraR
     const portal = portalRef.current;
     const frame = { elapsedTime: state.clock.elapsedTime, pointer: state.pointer };
     if (mode === 'rest' || !portal) {
-      restPose(camera, frame, animate, 1 - Math.exp(-delta * 3));
+      restPose(camera, rest, frame, animate, 1 - Math.exp(-delta * 3));
       return;
     }
     elapsed.current += Math.min(delta, MAX_STEP) * 1000;
     const { raw, eased } = travelProgress(mode, elapsed.current);
-    travelPose(camera, portal, eased);
+    travelPose(camera, rest, portal, eased);
     if (mode === 'entering' && raw >= COVER_AT && !flags.current.covered) {
       flags.current.covered = true;
       onCover();

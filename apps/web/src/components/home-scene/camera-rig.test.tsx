@@ -11,13 +11,14 @@ type Frame = (
 
 let mockFrame: Frame = () => undefined;
 const mockCamera = new PerspectiveCamera();
+const mockSize = { width: 1600, height: 900 };
 
 jest.mock('@react-three/fiber', () => ({
   useFrame: (callback: Frame) => {
     mockFrame = callback;
   },
-  useThree: (select: (state: { camera: PerspectiveCamera }) => unknown) =>
-    select({ camera: mockCamera }),
+  useThree: (select: (state: { camera: PerspectiveCamera; size: typeof mockSize }) => unknown) =>
+    select({ camera: mockCamera, size: mockSize }),
 }));
 
 const tick = (frames: number, delta = 1 / 60) => {
@@ -94,6 +95,16 @@ describe('CameraRig', () => {
     const { onDone } = renderRig('entering');
     tick(3, 2);
     expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('pulls the camera back on narrow screens so the gun fits', () => {
+    mockSize.width = 390;
+    mockSize.height = 844;
+    renderRig('rest', portal(), false);
+    tick(300);
+    expect(mockCamera.position.z).toBeGreaterThan(REST_POSITION.z + 0.3);
+    mockSize.width = 1600;
+    mockSize.height = 900;
   });
 
   it('waits at rest until the portal exists', () => {

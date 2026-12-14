@@ -1,7 +1,6 @@
 'use client';
 
 import { CharacterPicker } from '../character-picker';
-import { ComparisonSummary } from '../comparison-summary';
 import { EpisodeTabs } from '../episode-tabs';
 import { MiniSlots } from '../mini-slots';
 import { SharedColumn } from '../shared-column';
@@ -55,7 +54,6 @@ export function CompareScreen() {
     <div className="compare-screen">
       <div className="compare-screen__top">
         <Stepper />
-        <ComparisonSummary comparison={comparison} />
       </div>
       <Layout comparison={comparison} activeSlot={activeSlot} />
     </div>

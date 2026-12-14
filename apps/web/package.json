@@ -11,6 +11,8 @@
   "dependencies": {
     "@epimultiverse/ui": "workspace:*",
     "@fontsource-variable/unbounded": "^5.3.1",
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "next": "16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -24,6 +26,8 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.3",
+    "jest-fixed-jsdom": "^0.0.11",
+    "msw": "^2.15.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3"
   }

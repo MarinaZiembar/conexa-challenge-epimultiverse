@@ -70,6 +70,15 @@ packages/
 
 ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paquete) se configuran en la raíz y se corren para todo el monorepo.
 
+### Datos (The Rick and Morty API)
+
+- `shared/lib/http.ts`: único lugar que llama a `fetch`. Lanza `HttpError` con el status y corta a los 10 s.
+- `features/characters` y `features/episodes`: tipos de la API, adaptadores al modelo de dominio, servicios (`charactersApi.getPage`, `episodesApi.fetchByIds`) y hooks de TanStack Query (`useCharacters`, `useEpisodes`).
+- Los episodios de los dos personajes se piden en un solo request (`/episode/1,2,3`); si la API devuelve un solo objeto, se normaliza a lista.
+- Una búsqueda sin resultados (404 de la API) se trata como lista vacía, no como error.
+- `QueryClient`: `staleTime` 24 h, `gcTime` 7 días, 2 reintentos (nunca en 404) y sin refetch al volver a la pestaña. Las Devtools sólo aparecen en desarrollo.
+- Tests de red con MSW (`apps/web/test/msw`).
+
 ### @epimultiverse/ui
 
 Componentes presentacionales reutilizables: `Button`, `Badge`, `Card`, `Skeleton`, `Spinner`, `VisuallyHidden` y `EmptyState`.

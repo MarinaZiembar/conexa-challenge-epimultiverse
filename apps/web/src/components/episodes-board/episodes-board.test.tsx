@@ -1,17 +1,23 @@
 import { act, render, screen, within } from '@testing-library/react';
 import { makeCharacter } from '../../../test/make-character';
+import { server } from '../../../test/msw/server';
 import { createQueryWrapper } from '../../../test/render-with-query';
 import { EpisodesBoard } from './episodes-board';
 import { useSelectionStore } from '@/store/selection.store';
 
-const choose = (episodes1: number[], episodes2: number[]) => {
-  act(() =>
-    useSelectionStore.getState().select(1, { ...makeCharacter(1, episodes1), name: 'Rick' }),
-  );
-  act(() =>
-    useSelectionStore.getState().select(2, { ...makeCharacter(2, episodes2), name: 'Morty' }),
-  );
+const rick = { ...makeCharacter(1), name: 'Rick' };
+const morty = { ...makeCharacter(2), name: 'Morty' };
+
+const choose = (slot: 1 | 2, character: typeof rick) => {
+  act(() => useSelectionStore.getState().select(slot, character));
 };
+
+const chooseBoth = (episodes1: number[], episodes2: number[]) => {
+  choose(1, { ...rick, episodeIds: episodes1 });
+  choose(2, { ...morty, episodeIds: episodes2 });
+};
+
+const episodeRequests: string[] = [];
 
 const renderBoard = () => {
   const { Wrapper } = createQueryWrapper();
@@ -24,36 +30,86 @@ const codesIn = async (name: string) => {
   return items.map((item) => item.textContent?.slice(0, 6));
 };
 
+const expectGuideWithoutEpisodes = (message: string) => {
+  expect(
+    screen.getByRole('region', { name: 'Elegí dos personajes para comparar' }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(message)).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: /^Sólo/ })).not.toBeInTheDocument();
+  expect(episodeRequests).toEqual([]);
+};
+
 beforeEach(() => {
   localStorage.clear();
+  episodeRequests.length = 0;
+  server.events.on('request:start', ({ request }) => {
+    if (request.url.includes('/episode/')) {
+      episodeRequests.push(request.url);
+    }
+  });
   act(() => useSelectionStore.getState().clear());
 });
 
+afterEach(() => server.events.removeAllListeners());
+
 describe('EpisodesBoard', () => {
-  it('shows the three sections waiting for both characters', () => {
+  it('shows the guide and does not request episodes with no character', () => {
     renderBoard();
-    expect(screen.getAllByText('Elegí los dos personajes para ver sus episodios.')).toHaveLength(3);
-    expect(screen.getByRole('region', { name: 'Personaje #1 y Personaje #2' })).toBeInTheDocument();
+    expectGuideWithoutEpisodes('Faltan elegir los personajes #1 y #2.');
   });
 
-  it('splits the episodes into only #1, shared and only #2', async () => {
-    choose([1, 2, 3], [3, 4]);
+  it('shows the guide and does not request episodes with only #1', () => {
+    choose(1, rick);
+    renderBoard();
+    expectGuideWithoutEpisodes('Falta elegir el personaje #2.');
+  });
+
+  it('shows the guide and does not request episodes with only #2', () => {
+    chooseBoth([1], [2]);
+    act(() => useSelectionStore.getState().clear(1));
+    renderBoard();
+    expectGuideWithoutEpisodes('Falta elegir el personaje #1.');
+  });
+
+  it('does not accept the same character in both slots', () => {
+    choose(1, rick);
+    choose(2, { ...rick });
+    renderBoard();
+    expect(useSelectionStore.getState().character2).toBeNull();
+    expectGuideWithoutEpisodes('Falta elegir el personaje #2.');
+  });
+
+  it('splits the episodes into only #1, shared and only #2 with a single request', async () => {
+    chooseBoth([1, 2, 3], [3, 4]);
     renderBoard();
 
     expect(await codesIn('Sólo Rick')).toEqual(['S01E01', 'S01E02']);
     expect(await codesIn('Rick y Morty')).toEqual(['S01E03']);
     expect(await codesIn('Sólo Morty')).toEqual(['S01E04']);
+    expect(episodeRequests).toEqual(['https://rickandmortyapi.com/api/episode/1,2,3,4']);
   });
 
   it('keeps the order only #1, shared, only #2', () => {
+    chooseBoth([1], [1]);
     renderBoard();
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
-    ).toEqual(['Sólo Personaje #1', 'Personaje #1 y Personaje #2', 'Sólo Personaje #2']);
+    ).toEqual(['Sólo Rick', 'Rick y Morty', 'Sólo Morty']);
+  });
+
+  it('goes back to the guide when a selection is cleared', async () => {
+    chooseBoth([1], [1]);
+    renderBoard();
+    expect(await codesIn('Rick y Morty')).toEqual(['S01E01']);
+
+    act(() => useSelectionStore.getState().clear(2));
+
+    expect(screen.getByText('Falta elegir el personaje #2.')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: /^Sólo/ })).not.toBeInTheDocument();
   });
 
   it('explains when the characters never met', async () => {
-    choose([1], [2]);
+    chooseBoth([1], [2]);
     renderBoard();
 
     expect(
@@ -66,7 +122,7 @@ describe('EpisodesBoard', () => {
   });
 
   it('explains when a character has no episodes without the other', async () => {
-    choose([1, 2], [1, 2, 3]);
+    chooseBoth([1, 2], [1, 2, 3]);
     renderBoard();
 
     expect(

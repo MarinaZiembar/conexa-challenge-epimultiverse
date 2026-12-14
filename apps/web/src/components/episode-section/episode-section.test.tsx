@@ -39,14 +39,6 @@ describe('EpisodeSection', () => {
     expect(screen.getByText('Sólo Rick: 1 episodio')).toHaveAttribute('aria-live', 'polite');
   });
 
-  it('asks to choose both characters while idle', () => {
-    setupSection({ status: 'idle', episodes: [] });
-    expect(
-      screen.getByText('Elegí los dos personajes para ver sus episodios.'),
-    ).toBeInTheDocument();
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
-  });
-
   it('shows skeletons and is busy while loading', () => {
     setupSection({ status: 'loading', episodes: [] });
     expect(screen.getByRole('region', { name: 'Sólo Rick' })).toHaveAttribute('aria-busy', 'true');

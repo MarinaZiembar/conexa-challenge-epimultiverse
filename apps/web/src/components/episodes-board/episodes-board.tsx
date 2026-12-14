@@ -1,14 +1,22 @@
 'use client';
 
 import { EpisodeSection } from '../episode-section';
+import { SelectionGuide } from '../selection-guide';
 import { useEpisodeComparison } from '@/features/episodes';
 import { useCharacter1, useCharacter2 } from '@/store/selection.store';
 import './episodes-board.styles.css';
 
 export function EpisodesBoard() {
   const { onlyA, shared, onlyB, status, refetch } = useEpisodeComparison();
-  const name1 = useCharacter1()?.name ?? 'Personaje #1';
-  const name2 = useCharacter2()?.name ?? 'Personaje #2';
+  const character1 = useCharacter1();
+  const character2 = useCharacter2();
+
+  if (!character1 || !character2) {
+    return <SelectionGuide />;
+  }
+
+  const name1 = character1.name;
+  const name2 = character2.name;
 
   return (
     <div className="episodes-board">

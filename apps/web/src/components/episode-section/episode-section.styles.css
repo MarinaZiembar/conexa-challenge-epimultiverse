@@ -45,12 +45,6 @@
   text-align: center;
 }
 
-.episode-section__hint {
-  margin: 0;
-  font-size: 0.8125rem;
-  opacity: 0.75;
-}
-
 .episode-section__skeletons {
   display: grid;
   gap: 0.5rem;

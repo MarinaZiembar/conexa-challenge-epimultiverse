@@ -17,6 +17,7 @@ export function CharacterSlot({ slot }: CharacterSlotProps) {
   const isActive = useSelectionStore((state) => state.isPanelOpen && state.activeSlot === slot);
   const isLocked = useSelectionStore((state) => slot === 2 && state.character1 === null);
   const open = useSelectionStore((state) => state.open);
+  const clear = useSelectionStore((state) => state.clear);
   const title = `Personaje #${slot}`;
 
   if (!character) {
@@ -51,14 +52,19 @@ export function CharacterSlot({ slot }: CharacterSlotProps) {
             <Badge>{character.species}</Badge>
           </span>
         </div>
-        <Button
-          size="sm"
-          className="character-slot__edit"
-          onClick={() => open(slot)}
-          aria-label={`Cambiar personaje #${slot}`}
-        >
-          ✎
-        </Button>
+        <div className="character-slot__actions">
+          <Button size="sm" onClick={() => open(slot)} aria-label={`Cambiar personaje #${slot}`}>
+            ✎
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => clear(slot)}
+            aria-label={`Quitar personaje #${slot}`}
+          >
+            ✕
+          </Button>
+        </div>
       </div>
     </section>
   );

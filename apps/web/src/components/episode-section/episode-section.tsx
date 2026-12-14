@@ -28,11 +28,6 @@ function SectionBody({
   emptyMessage,
   onRetry,
 }: Omit<EpisodeSectionProps, 'variant'>) {
-  if (status === 'idle') {
-    return (
-      <p className="episode-section__hint">Elegí los dos personajes para ver sus episodios.</p>
-    );
-  }
   if (status === 'loading') {
     return (
       <div className="episode-section__skeletons">

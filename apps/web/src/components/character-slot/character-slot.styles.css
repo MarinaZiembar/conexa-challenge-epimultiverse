@@ -90,10 +90,16 @@
   gap: 0.375rem;
 }
 
-.character-slot__edit {
+.character-slot__actions {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.character-slot__actions .ui-button {
   width: 2.5rem;
   padding: 0;
 }

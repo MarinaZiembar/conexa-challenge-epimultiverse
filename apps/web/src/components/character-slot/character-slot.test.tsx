@@ -41,4 +41,15 @@ describe('CharacterSlot', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Cambiar personaje #1' }));
     expect(useSelectionStore.getState()).toMatchObject({ activeSlot: 1, isPanelOpen: true });
   });
+
+  it('removes the chosen character', async () => {
+    act(() => useSelectionStore.getState().select(1, makeCharacter(4)));
+    act(() => useSelectionStore.getState().close());
+    render(<CharacterSlot slot={1} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Quitar personaje #1' }));
+
+    expect(useSelectionStore.getState().character1).toBeNull();
+    expect(screen.getByRole('button', { name: 'Elegir personaje' })).toBeInTheDocument();
+  });
 });

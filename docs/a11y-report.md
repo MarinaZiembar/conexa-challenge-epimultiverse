@@ -105,7 +105,7 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 ## Movimiento
 
 - La app respeta `prefers-reduced-motion`.
-- El botón **Reducir movimiento** del header permite cambiarlo a mano. La elección se guarda en el navegador y marca `<html data-reduced-motion="true">`, lo que corta transiciones y animaciones en toda la app.
+- El botón **Reducir movimiento**, dentro del menú de configuración del header, permite cambiarlo a mano. La elección se guarda en el navegador y marca `<html data-reduced-motion="true">`, lo que corta transiciones y animaciones en toda la app.
 - Con movimiento reducido, la escena 3D de la home renderiza un solo cuadro fijo, el botón **Comenzar** navega sin el zoom al portal y los contadores muestran el número final sin animar.
 - Ninguna animación dura más de 400 ms ni bloquea la interacción. Las transiciones de la home a la app bloquean los clics sólo mientras duran (unos 3 s).
 - Nada parpadea.

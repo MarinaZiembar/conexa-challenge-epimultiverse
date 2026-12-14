@@ -10,6 +10,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    settings: { next: { rootDir: 'apps/web/' } },
     rules: {
       ...jsxA11y.flatConfigs.strict.rules,
       complexity: ['error', 10],
@@ -44,5 +45,12 @@ export default defineConfig([
     ...jestDom.configs['flat/recommended'],
   },
   prettier,
-  globalIgnores(['.next/**', 'out/**', 'coverage/**', 'public/**', 'next-env.d.ts']),
+  globalIgnores([
+    '**/.next/**',
+    '**/out/**',
+    '**/dist/**',
+    '**/coverage/**',
+    'apps/web/public/**',
+    '**/next-env.d.ts',
+  ]),
 ]);

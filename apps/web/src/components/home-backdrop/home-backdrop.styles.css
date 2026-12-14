@@ -1,0 +1,47 @@
+.home-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-space);
+}
+
+.home-backdrop__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 78%, rgb(1 63 246 / 0.28), transparent 38%),
+    radial-gradient(circle at 92% 12%, rgb(63 181 31 / 0.22), transparent 34%),
+    radial-gradient(1.5px 1.5px at 8% 22%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 64%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 27% 38%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 86%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 12%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 53% 58%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 61% 30%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 69% 74%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 77% 44%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 90%, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 91% 62%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 96% 32%, #ffffff 50%, transparent 51%);
+  transition: opacity 600ms ease;
+}
+
+.home-backdrop__scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.home-backdrop[data-ready='true'] .home-backdrop__scene {
+  opacity: 1;
+}
+
+.home-backdrop[data-ready='true'] .home-backdrop__sky {
+  opacity: 0;
+}
+
+html[data-experience='leaving'] .home-backdrop__scene {
+  opacity: 1;
+  transition: none;
+}

@@ -1,0 +1,20 @@
+.experience-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  clip-path: var(--overlay-clip);
+  transition:
+    clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 500ms ease;
+  animation: experience-overlay-in 350ms ease both;
+}
+
+.experience-overlay[data-cover='fading'] {
+  opacity: 0;
+}
+
+@keyframes experience-overlay-in {
+  from {
+    opacity: 0;
+  }
+}

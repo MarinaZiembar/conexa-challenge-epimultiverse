@@ -106,6 +106,8 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 
 - La app respeta `prefers-reduced-motion`.
 - El botón **Reducir movimiento** del header permite cambiarlo a mano. La elección se guarda en el navegador y marca `<html data-reduced-motion="true">`, lo que corta transiciones y animaciones en toda la app.
+- Con movimiento reducido, la escena 3D de la home renderiza un solo cuadro fijo, el botón **Comenzar** navega sin el zoom al portal y los contadores muestran el número final sin animar.
+- Ninguna animación dura más de 400 ms ni bloquea la interacción. Las transiciones de la home a la app bloquean los clics sólo mientras duran (unos 3 s).
 - Nada parpadea.
 
 ## Sin conexión
@@ -117,7 +119,7 @@ La auditoría en navegador corrió sobre el build de producción (`next start`),
 ## Pendiente
 
 - ⏳ **Auditoría con lectores de pantalla.** Falta hacer el recorrido con VoiceOver (macOS / iOS) y NVDA (Windows) y anotar acá lo que se encuentre. Lo automático y el recorrido con teclado ya están verificados.
-- ➖ **Canvas 3D de la home (CCE-33).** Cuando se agregue, va con `aria-hidden` y una alternativa en texto.
+- ✅ **Canvas 3D de la home (CCE-33).** El canvas tiene `aria-hidden` y la escena se describe en un texto visualmente oculto. El botón **Comenzar** es el camino accesible; la pistola es un atajo para mouse y touch.
 - **Limitación conocida.** Si el sistema pide reducir movimiento y la persona desactiva el botón, algunos componentes siguen sin animación, porque también respetan la media query del sistema. El cambio en esa dirección es más conservador.
 
 ## Contacto

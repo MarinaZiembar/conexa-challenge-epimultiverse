@@ -10,7 +10,8 @@
   },
   "home": {
     "start": "Start",
-    "subtitle": "Compare which episodes two characters from the Rick and Morty multiverse share"
+    "subtitle": "Compare which episodes two characters from the Rick and Morty multiverse share",
+    "sceneDescription": "Illustration: a portal gun floats in space with green liquid swirling inside its chamber."
   },
   "language": {
     "label": "Language",

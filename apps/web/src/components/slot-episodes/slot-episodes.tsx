@@ -9,6 +9,7 @@ import { ErrorState } from '../error-state';
 import { OfflineNotice } from '../offline-notice';
 import type { Character } from '@/features/characters';
 import type { Episode, EpisodeComparisonResult } from '@/features/episodes';
+import { useAnimatedNumber } from '@/shared/hooks/use-animated-number';
 import type { Slot } from '@/store/selection.store';
 import './slot-episodes.styles.css';
 
@@ -57,15 +58,17 @@ export function SlotEpisodes({ slot, character, other, comparison }: SlotEpisode
   const isComparing = comparison.bothSelected && other !== null;
   const showOnly = isComparing && filter === 'only';
   const episodes = showOnly ? only : all;
-  const title = showOnly
-    ? t('only', { slot, count: only.length })
-    : t('all', { count: all.length });
+  const count = showOnly ? only.length : all.length;
+  const titleFor = (value: number) =>
+    showOnly ? t('only', { slot, count: value }) : t('all', { count: value });
+  const title = titleFor(count);
+  const displayedTitle = titleFor(useAnimatedNumber(count));
 
   return (
     <section className="slot-episodes" aria-labelledby={titleId}>
       <header className="slot-episodes__header">
         <h3 id={titleId} className="slot-episodes__title">
-          {title}
+          {displayedTitle}
         </h3>
         {isComparing && (
           <div

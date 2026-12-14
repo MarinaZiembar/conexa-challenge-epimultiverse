@@ -4,7 +4,7 @@ const config = {
   testEnvironmentOptions: { customExportConditions: [''] },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   transformIgnorePatterns: [
-    '/node_modules/(?!.*(until-async|next-intl|use-intl|@formatjs|intl-messageformat|icu-minify)).+\\.c?js$',
+    '/node_modules/(?!.*(until-async|next-intl|use-intl|@formatjs|intl-messageformat|icu-minify|three)).+\\.c?js$',
   ],
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
   moduleNameMapper: {

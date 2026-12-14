@@ -54,7 +54,7 @@ describe('SlotEpisodes', () => {
     expect(codes()).toEqual(['S01E01']);
 
     await userEvent.click(screen.getByRole('button', { name: 'Todos' }));
-    expect(screen.getByRole('heading', { name: 'Episodios · 2' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Episodios · 2' })).toBeInTheDocument();
     expect(codes()).toEqual(['S01E01', 'S01E02']);
     expect(await axe(container)).toHaveNoViolations();
   });

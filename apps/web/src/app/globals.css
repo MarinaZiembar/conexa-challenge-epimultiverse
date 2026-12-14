@@ -47,5 +47,35 @@ html[data-reduced-motion='true'] *::after {
   scroll-behavior: auto !important;
   transition-duration: 0.01ms !important;
   animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
   animation-iteration-count: 1 !important;
+}
+
+html[data-experience='entering'] body,
+html[data-experience='leaving'] body {
+  pointer-events: none;
+}
+
+.experience-fade {
+  transition: opacity 400ms ease;
+}
+
+html[data-experience='entering'] .experience-fade,
+html[data-experience='leaving'] .experience-fade {
+  opacity: 0;
+}
+
+.app-header,
+.app-footer {
+  transition: opacity 500ms ease;
+}
+
+html[data-experience='entering'] .app-header,
+html[data-experience='entering'] .app-footer {
+  opacity: 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
 }

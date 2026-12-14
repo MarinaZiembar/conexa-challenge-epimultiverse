@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import HomeScene from './home-scene';
+import HomeScene, { performanceBounds } from './home-scene';
 
 type CanvasProps = {
   children: ReactNode;
@@ -53,5 +53,15 @@ describe('HomeScene', () => {
   it('renders a static frame with reduced motion', () => {
     render(<HomeScene {...props} reducedMotion />);
     expect(screen.getByTestId('canvas')).toHaveAttribute('data-frameloop', 'demand');
+  });
+
+  it('only lowers the quality when the frame rate really drops', () => {
+    expect(performanceBounds(60)).toEqual([35, 70]);
+    expect(performanceBounds(120)).toEqual([45, 100]);
+  });
+
+  it('keeps animating with motion allowed, whatever the quality', () => {
+    render(<HomeScene {...props} mode="entering" reducedMotion={false} />);
+    expect(screen.getByTestId('canvas')).toHaveAttribute('data-frameloop', 'always');
   });
 });

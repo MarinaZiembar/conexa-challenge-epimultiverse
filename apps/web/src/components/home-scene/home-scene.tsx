@@ -2,7 +2,7 @@
 
 import { PerformanceMonitor } from '@react-three/drei';
 import { Canvas, type RootState } from '@react-three/fiber';
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { PMREMGenerator, type Object3D } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Aberration } from './aberration';
@@ -56,6 +56,11 @@ function Ready({ onReady }: { onReady: () => void }) {
   return null;
 }
 
+export const PERFORMANCE_WARMUP = 2000;
+
+export const performanceBounds = (refreshRate: number): [number, number] =>
+  refreshRate > 90 ? [45, 100] : [35, 70];
+
 export default function HomeScene({
   mode,
   reducedMotion,
@@ -65,8 +70,14 @@ export default function HomeScene({
   onDone,
 }: HomeSceneProps) {
   const [quality, setQuality] = useState<SceneQuality>(() => initialQuality(readDevice()));
-  const [degraded, setDegraded] = useState(false);
-  const config = sceneConfig(quality, reducedMotion || degraded);
+  const [monitoring, setMonitoring] = useState(false);
+  const config = sceneConfig(quality, reducedMotion);
+  const lower = () => setQuality(lowerQuality);
+
+  const markReady = useCallback(() => {
+    onReady();
+    setTimeout(() => setMonitoring(true), PERFORMANCE_WARMUP);
+  }, [onReady]);
   const portalRef = useRef<Object3D | null>(null);
   const start = mode === 'leaving' ? undefined : REST_POSITION.toArray();
 
@@ -80,11 +91,14 @@ export default function HomeScene({
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
       onCreated={prepareRenderer}
     >
-      <PerformanceMonitor
-        onDecline={() => (quality === 'low' ? setDegraded(true) : setQuality(lowerQuality))}
-        onFallback={() => setDegraded(true)}
-        flipflops={3}
-      />
+      {monitoring && config.animate && (
+        <PerformanceMonitor
+          bounds={performanceBounds}
+          onDecline={lower}
+          onFallback={lower}
+          flipflops={3}
+        />
+      )}
       <Starfield stars={config.stars} dust={config.dust} animate={config.animate} />
       <Nebula count={config.nebulae} animate={config.animate} />
       <Lighting />
@@ -95,7 +109,7 @@ export default function HomeScene({
           portalRef={portalRef}
           onActivate={onActivate}
         />
-        <Ready onReady={onReady} />
+        <Ready onReady={markReady} />
       </Suspense>
       <CameraRig
         mode={mode}

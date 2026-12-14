@@ -24,7 +24,7 @@ export function initialQuality({ cores = 8, memory = 8, width }: Device): SceneQ
 }
 
 const QUALITY: Record<SceneQuality, Omit<SceneConfig, 'frameloop' | 'animate'>> = {
-  high: { stars: 120, dust: 1600, nebulae: 3, dpr: [1, 1.5], multisampling: 4 },
+  high: { stars: 120, dust: 1600, nebulae: 3, dpr: [1, 1.5], multisampling: 2 },
   medium: { stars: 110, dust: 600, nebulae: 2, dpr: [1, 1.25], multisampling: 0 },
   low: { stars: 90, dust: 0, nebulae: 1, dpr: [1, 1], multisampling: 0 },
 };

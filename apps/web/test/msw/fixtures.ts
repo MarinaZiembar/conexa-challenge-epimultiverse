@@ -12,6 +12,7 @@ export function makeApiCharacter(id: number, episodes: number[] = [1]): ApiChara
     type: '',
     gender: 'unknown',
     image: `${API}/character/avatar/${id}.jpeg`,
+    origin: { name: 'Earth (C-137)', url: `${API}/location/1` },
     episode: episodes.map((episode) => `${API}/episode/${episode}`),
     url: `${API}/character/${id}`,
     created: '2017-11-04T18:48:46.250Z',

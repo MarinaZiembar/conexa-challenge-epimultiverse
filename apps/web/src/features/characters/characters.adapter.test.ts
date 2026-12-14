@@ -9,8 +9,14 @@ describe('toCharacter', () => {
       status: 'alive',
       species: 'Human',
       image: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
+      origin: 'Earth (C-137)',
       episodeIds: [1, 2, 10],
     });
+  });
+
+  it('keeps the origin as unknown when the API does not send it', () => {
+    const api = { ...makeApiCharacter(1), origin: undefined };
+    expect(toCharacter(api as never).origin).toBe('unknown');
   });
 
   it.each([

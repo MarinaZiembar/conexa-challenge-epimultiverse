@@ -4,18 +4,75 @@ import type { ApiEpisode } from '@/features/episodes/episodes.types';
 const API = 'https://rickandmortyapi.com/api';
 
 type CharacterSeed = Pick<ApiCharacter, 'id' | 'name' | 'status' | 'species'> & {
+  origin: string;
   episodes: number[];
 };
 
 const CHARACTERS: CharacterSeed[] = [
-  { id: 1, name: 'Rick Sanchez', status: 'Alive', species: 'Human', episodes: range(1, 13) },
-  { id: 2, name: 'Morty Smith', status: 'Alive', species: 'Human', episodes: range(1, 13) },
-  { id: 3, name: 'Summer Smith', status: 'Alive', species: 'Human', episodes: range(6, 12) },
-  { id: 4, name: 'Beth Smith', status: 'Alive', species: 'Human', episodes: range(6, 12) },
-  { id: 5, name: 'Jerry Smith', status: 'Alive', species: 'Human', episodes: range(6, 13) },
-  { id: 7, name: 'Abradolf Lincler', status: 'unknown', species: 'Human', episodes: [10, 11] },
-  { id: 47, name: 'Birdperson', status: 'Alive', species: 'Alien', episodes: [11] },
-  { id: 242, name: 'Mr. Meeseeks', status: 'unknown', species: 'Humanoid', episodes: [5, 10, 13] },
+  {
+    id: 1,
+    name: 'Rick Sanchez',
+    origin: 'Earth (C-137)',
+    status: 'Alive',
+    species: 'Human',
+    episodes: range(1, 13),
+  },
+  {
+    id: 2,
+    name: 'Morty Smith',
+    origin: 'unknown',
+    status: 'Alive',
+    species: 'Human',
+    episodes: range(1, 13),
+  },
+  {
+    id: 3,
+    name: 'Summer Smith',
+    origin: 'Earth (Replacement Dimension)',
+    status: 'Alive',
+    species: 'Human',
+    episodes: range(6, 12),
+  },
+  {
+    id: 4,
+    name: 'Beth Smith',
+    origin: 'Earth (Replacement Dimension)',
+    status: 'Alive',
+    species: 'Human',
+    episodes: range(6, 12),
+  },
+  {
+    id: 5,
+    name: 'Jerry Smith',
+    origin: 'Earth (Replacement Dimension)',
+    status: 'Alive',
+    species: 'Human',
+    episodes: range(6, 13),
+  },
+  {
+    id: 7,
+    name: 'Abradolf Lincler',
+    origin: 'Earth (Replacement Dimension)',
+    status: 'unknown',
+    species: 'Human',
+    episodes: [10, 11],
+  },
+  {
+    id: 47,
+    name: 'Birdperson',
+    origin: 'Bird World',
+    status: 'Alive',
+    species: 'Alien',
+    episodes: [11],
+  },
+  {
+    id: 242,
+    name: 'Mr. Meeseeks',
+    origin: 'Mr. Meeseeks Box',
+    status: 'unknown',
+    species: 'Humanoid',
+    episodes: [5, 10, 13],
+  },
 ];
 
 const EPISODES: [string, string, string][] = [
@@ -40,9 +97,10 @@ function range(from: number, to: number) {
   return Array.from({ length: to - from + 1 }, (_, index) => from + index);
 }
 
-function toApiCharacter({ episodes, ...seed }: CharacterSeed): ApiCharacter {
+function toApiCharacter({ episodes, origin, ...seed }: CharacterSeed): ApiCharacter {
   return {
     ...seed,
+    origin: { name: origin, url: '' },
     type: '',
     gender: 'unknown',
     image: `${API}/character/avatar/${seed.id}.jpeg`,

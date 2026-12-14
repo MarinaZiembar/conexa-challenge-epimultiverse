@@ -11,6 +11,7 @@ const makeCharacter = (id: number): Character => ({
   status: 'alive',
   species: 'Human',
   image: `https://rickandmortyapi.com/api/character/avatar/${id}.jpeg`,
+  origin: 'Earth (C-137)',
   episodeIds: [1],
 });
 
@@ -74,9 +75,9 @@ describe('CharacterGrid', () => {
   });
 
   it('marks the character chosen in the other slot as disabled', () => {
-    setupGrid({ disabledId: 2, disabledReason: 'Ya es el #2' });
+    setupGrid({ disabledId: 2, disabledReason: 'Personaje #2' });
     expect(
-      screen.getByRole('radio', { name: 'Character 2, Vivo, Humano, Ya es el #2' }),
+      screen.getByRole('radio', { name: 'Character 2, Earth (C-137), Vivo, Humano, Personaje #2' }),
     ).toHaveAttribute('aria-disabled', 'true');
   });
 

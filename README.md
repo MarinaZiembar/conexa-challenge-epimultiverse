@@ -92,8 +92,13 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 
 ### Interfaz (diseño final de Figma)
 
-- **Home** (`HomeHero`): título a todo el ancho, espacio para el modelo 3D con un portal estático en CSS como fallback (CCE-33 suma el 3D), subtítulo y "Comenzar →".
-- **Layout de la app**: header 72 px (logo que vuelve al inicio, "Reducir movimiento" y ES | EN), ventana verde y footer 56 px con créditos y link al repo. Desde 1024 px no hay scroll de página: sólo scrollean las listas y la grilla del selector.
+- **Home** (`HomeHero`): título a todo el ancho, escena 3D con un loader circular mientras carga (sin 3D queda sólo el fondo del espacio), subtítulo y "Comenzar →".
+- **Layout de la app**: header de 72 px con el logo, que vuelve al inicio, y dos botones de ícono:
+  - **Música**: apagada por defecto. Al prenderla reproduce en loop la intro (`public/audio/rick-and-morty-intro.mp3`).
+  - **Configuración**: abre un panel con "Reducir movimiento" y el cambio de idioma ES/EN.
+
+  Debajo del header están la ventana verde y footer 56 px con créditos y link al repo. Desde 1024 px no hay scroll de página: sólo scrollean las listas y la grilla del selector.
+
 - **Pantalla de comparación** (`CompareScreen`):
   - `Stepper` (1 · Personaje #1, 2 · Personaje #2, 3 · Episodios en común) con `aria-current="step"` y anuncio del paso actual.
   - `ComparisonSummary`: "Rick ⟷ Morty: 12 sólo Rick · 39 juntos · 3 sólo Morty", con `role="status"`.

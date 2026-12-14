@@ -18,6 +18,7 @@ export type ApiCharacter = {
   type: string;
   gender: string;
   image: string;
+  origin: { name: string; url: string };
   episode: string[];
   url: string;
   created: string;
@@ -31,6 +32,7 @@ export type Character = {
   status: CharacterStatus;
   species: string;
   image: string;
+  origin: string;
   episodeIds: number[];
 };
 

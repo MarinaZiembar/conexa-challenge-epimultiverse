@@ -95,7 +95,6 @@ function PickerBody({ view, slot, characters = [], isSearch, onRetry, onClear }:
   if (view === 'empty') {
     return (
       <EmptyState
-        icon="?"
         title={tSearch('noResultsTitle')}
         description={tSearch('noResultsDescription')}
         action={
@@ -131,7 +130,15 @@ export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
   const tSearch = useTranslations('search');
   const panel = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const search = useCharacterSearch();
+
+  const changePage = (page: number) => {
+    search.setPage(page);
+    if (body.current) {
+      body.current.scrollTop = 0;
+    }
+  };
   const query = useCharacters(search.query);
   const { data, isFetching, isPlaceholderData, refetch } = query;
   const view = pickerView({ ...query, isEmpty: data?.characters.length === 0 });
@@ -191,7 +198,12 @@ export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
       />
       <VisuallyHidden aria-live="polite">{announcement}</VisuallyHidden>
 
-      <div className="character-picker__body" aria-busy={view === 'loading'}>
+      <div
+        ref={body}
+        className="character-picker__body"
+        aria-busy={view === 'loading'}
+        data-testid="picker-body"
+      >
         <PickerBody
           view={view}
           slot={slot}
@@ -210,7 +222,7 @@ export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
             totalPages={data.totalPages}
             label={t('pagination', { slot })}
             isFetching={isFetching}
-            onPageChange={search.setPage}
+            onPageChange={changePage}
           />
         </footer>
       )}

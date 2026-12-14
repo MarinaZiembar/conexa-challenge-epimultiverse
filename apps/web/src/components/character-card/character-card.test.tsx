@@ -11,16 +11,30 @@ const character: Character = {
   status: 'alive',
   species: 'Human',
   image: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
+  origin: 'Earth (C-137)',
   episodeIds: [1],
 };
 
 describe('CharacterCard', () => {
   it('is a radio with name, status and species in its accessible name', () => {
     render(<CharacterCard character={character} onSelect={jest.fn()} />);
-    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Humano' });
+    const card = screen.getByRole('radio', { name: 'Character 1, Earth (C-137), Vivo, Humano' });
     expect(card).not.toBeChecked();
     expect(screen.getByText('Vivo')).toBeInTheDocument();
     expect(screen.queryByText('Humano')).not.toBeInTheDocument();
+  });
+
+  it('shows the origin universe under the name', () => {
+    render(<CharacterCard character={character} onSelect={jest.fn()} />);
+    expect(screen.getByText('Earth (C-137)')).toBeInTheDocument();
+  });
+
+  it('translates an unknown origin', () => {
+    render(<CharacterCard character={{ ...character, origin: 'unknown' }} onSelect={jest.fn()} />);
+    expect(screen.getByText('Origen desconocido')).toBeInTheDocument();
+    expect(
+      screen.getByRole('radio', { name: 'Character 1, Origen desconocido, Vivo, Humano' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the character image as decorative', () => {
@@ -54,11 +68,13 @@ describe('CharacterCard', () => {
       <CharacterCard
         character={character}
         disabled
-        disabledReason="Ya es el #1"
+        disabledReason="Personaje #1"
         onSelect={onSelect}
       />,
     );
-    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Humano, Ya es el #1' });
+    const card = screen.getByRole('radio', {
+      name: 'Character 1, Earth (C-137), Vivo, Humano, Personaje #1',
+    });
     expect(card).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(card);
     expect(onSelect).not.toHaveBeenCalled();
@@ -66,7 +82,9 @@ describe('CharacterCard', () => {
 
   it('translates status and species to English', () => {
     render(<CharacterCard character={character} onSelect={jest.fn()} />, { locale: 'en' });
-    expect(screen.getByRole('radio', { name: 'Character 1, Alive, Human' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('radio', { name: 'Character 1, Earth (C-137), Alive, Human' }),
+    ).toBeInTheDocument();
   });
 
   it('keeps uncommon species as they come from the API', () => {
@@ -74,7 +92,7 @@ describe('CharacterCard', () => {
       <CharacterCard character={{ ...character, species: 'Gromflomite' }} onSelect={jest.fn()} />,
     );
     expect(
-      screen.getByRole('radio', { name: 'Character 1, Vivo, Gromflomite' }),
+      screen.getByRole('radio', { name: 'Character 1, Earth (C-137), Vivo, Gromflomite' }),
     ).toBeInTheDocument();
   });
 
@@ -97,7 +115,9 @@ describe('CharacterCard', () => {
     render(
       <CharacterCard character={character} checked checkedLabel="Actual" onSelect={jest.fn()} />,
     );
-    expect(screen.getByRole('radio', { name: 'Character 1, Vivo, Humano, Actual' })).toBeChecked();
+    expect(
+      screen.getByRole('radio', { name: 'Character 1, Earth (C-137), Vivo, Humano, Actual' }),
+    ).toBeChecked();
     expect(screen.getByText('Actual')).toBeInTheDocument();
   });
 });

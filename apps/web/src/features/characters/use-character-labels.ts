@@ -25,5 +25,6 @@ export function useCharacterLabels() {
     status: (status: CharacterStatus) => t(`status.${status}`),
     species: (species: string) =>
       isKnownSpecies(species) ? t(`species.${SPECIES_KEYS[species]}`) : species,
+    origin: (origin?: string) => (!origin || origin === 'unknown' ? t('unknownOrigin') : origin),
   };
 }

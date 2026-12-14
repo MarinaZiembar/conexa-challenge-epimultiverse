@@ -30,7 +30,12 @@ function PickerSkeleton() {
   return (
     <div className="character-picker__skeletons">
       {SKELETONS.map((index) => (
-        <Skeleton key={index} height="13.125rem" radius="1.25rem" />
+        <Skeleton
+          key={index}
+          height="13.125rem"
+          radius="1.25rem"
+          data-testid="character-skeleton"
+        />
       ))}
     </div>
   );

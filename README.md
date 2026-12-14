@@ -128,6 +128,27 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
   - Quedan fuera de la cobertura el service worker, el proxy de idiomas, los archivos de tipos y las páginas o rutas de Next. Esos se verifican en el build y en los tests end-to-end.
 - **Umbrales de cobertura** (`pnpm test:coverage`, también en CI): 80 % global en statements, branches, functions y lines, y 100 % en `features/episodes/domain`.
 
+### Tests de integración
+
+`apps/web/test/integration/epimultiverse.integration.test.tsx` monta la app completa con `AppHarness`: providers reales, el selector de idioma y la pantalla de comparación.
+
+- **Red mockeada con MSW v2** (`test/msw/api-handlers.ts`), con datos reales de la API recortados a los episodios 1 a 13 (`test/msw/api-data.ts`):
+  - personajes: Rick, Morty, Summer, Beth, Jerry, Abradolf Lincler, Birdperson y Mr. Meeseeks;
+  - páginas de 4 personajes;
+  - el episodio sólo se devuelve como objeto cuando se pide uno solo.
+- **Handlers de error**: `serverError()` (500 una vez) y `neverResponds()` (timeout).
+- **Cobertura de los 9 escenarios de la CCE-31**:
+  1. Carga inicial con skeletons y después la página 1.
+  2. Paginación independiente en #1 y #2.
+  3. Con 0 o 1 personaje no hay comparación. Con uno, sólo se piden sus episodios.
+  4. Listas correctas de Sólo #1, En común y Sólo #2.
+  5. Cambiar la selección actualiza el resumen, que se anuncia con `role="status"`.
+  6. Un personaje elegido en un lado queda deshabilitado en el otro.
+  7. Error 500, timeout y error al cargar personajes: aparece el error y "Reintentar" recupera.
+  8. Cambiar de idioma mantiene la selección.
+  9. La selección se restaura al volver a montar la app.
+- **Sin ruido**: cada escenario falla si React avisa de updates fuera de `act()`, y MSW rechaza cualquier request sin handler.
+
 #### Tests de regresión de bugs del sprint
 
 | Bug                                                                       | Test                                                                                         |

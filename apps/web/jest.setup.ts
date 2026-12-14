@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom';
+import { cleanup } from '@testing-library/react';
 import { toHaveNoViolations } from 'jest-axe';
 import { server } from './test/msw/server';
 import { resetStores } from './test/reset-stores';
@@ -24,6 +25,7 @@ for (const name of ['IntersectionObserver', 'ResizeObserver'] as const) {
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => {
+  cleanup();
   server.resetHandlers();
   resetStores();
 });

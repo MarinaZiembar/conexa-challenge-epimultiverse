@@ -13,6 +13,7 @@ export default defineConfig([
     settings: { next: { rootDir: 'apps/web/' } },
     rules: {
       ...jsxA11y.flatConfigs.strict.rules,
+      'jsx-a11y/no-noninteractive-tabindex': ['error', { tags: [], roles: ['tabpanel', 'region'] }],
       complexity: ['error', 10],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'import/order': [

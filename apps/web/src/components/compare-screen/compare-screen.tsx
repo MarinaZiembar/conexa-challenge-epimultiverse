@@ -2,6 +2,7 @@
 
 import { CharacterPicker } from '../character-picker';
 import { CharacterSlot } from '../character-slot';
+import { EpisodesBoard } from '../episodes-board';
 import { useSelectionStore } from '@/store/selection.store';
 import './compare-screen.styles.css';
 
@@ -15,7 +16,7 @@ export function CompareScreen() {
         <CharacterSlot slot={2} />
       </div>
       <div className="compare-screen__panel">
-        {activeSlot && <CharacterPicker key={activeSlot} slot={activeSlot} />}
+        {activeSlot ? <CharacterPicker key={activeSlot} slot={activeSlot} /> : <EpisodesBoard />}
       </div>
     </div>
   );

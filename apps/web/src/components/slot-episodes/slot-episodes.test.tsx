@@ -44,24 +44,19 @@ describe('SlotEpisodes', () => {
     expect(codes()).toEqual(['S01E01', 'S01E02']);
   });
 
-  it('toggles between only and all episodes when comparing', async () => {
+  it('shows only the episodes without the other character when comparing', async () => {
     const { container } = render(
       <SlotEpisodes slot={1} character={rick} other={morty} comparison={comparison()} />,
     );
 
     expect(screen.getByRole('heading', { name: 'Sólo #1 · 1' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Sólo' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(codes()).toEqual(['S01E01']);
-
-    await userEvent.click(screen.getByRole('button', { name: 'Todos' }));
-    expect(await screen.findByRole('heading', { name: 'Episodios · 2' })).toBeInTheDocument();
-    expect(codes()).toEqual(['S01E01', 'S01E02']);
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('explains when a character has no episodes without the other', () => {
     render(<SlotEpisodes slot={2} character={morty} other={rick} comparison={comparison()} />);
-    expect(screen.getByRole('group', { name: 'Episodios de Morty' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Morty no tiene episodios sin Rick' }),
     ).toBeInTheDocument();

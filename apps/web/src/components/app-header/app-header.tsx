@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl';
 import type { MouseEvent } from 'react';
 import { APP_WINDOW_ID } from '../app-window';
-import { LanguageSwitch } from '../language-switch';
-import { MotionToggle } from '../motion-toggle';
+import { SettingsMenu } from '../settings-menu';
+import { SoundToggle } from '../sound-toggle';
 import { Wordmark } from '../wordmark';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { usePreferences } from '@/shared/providers/preferences-provider';
@@ -40,9 +40,9 @@ export function AppHeader() {
           <Wordmark as="p" className="app-header__wordmark" />
         </Link>
       )}
-      <div className="app-header__tools" role="group" aria-label={t('tools')}>
-        <MotionToggle />
-        <LanguageSwitch />
+      <div className="app-header__tools">
+        <SoundToggle />
+        <SettingsMenu />
       </div>
     </header>
   );

@@ -16,6 +16,7 @@ const makeCharacter = (id: number): Character => ({
   status: 'alive',
   species: 'Human',
   image: `https://rickandmortyapi.com/api/character/avatar/${id}.jpeg`,
+  origin: 'Earth (C-137)',
   episodeIds: [1],
 });
 

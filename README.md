@@ -92,15 +92,20 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 
 ### Interfaz (diseño final de Figma)
 
-- **Home** (`HomeHero`): título a todo el ancho, espacio para el modelo 3D con un portal estático en CSS como fallback (CCE-33 suma el 3D), subtítulo y "Comenzar →".
-- **Layout de la app**: header 72 px (logo que vuelve al inicio, "Reducir movimiento" y ES | EN), ventana verde y footer 56 px con créditos y link al repo. Desde 1024 px no hay scroll de página: sólo scrollean las listas y la grilla del selector.
+- **Home** (`HomeHero`): título a todo el ancho, escena 3D con un loader circular mientras carga (sin 3D queda sólo el fondo del espacio), subtítulo y "Comenzar →".
+- **Layout de la app**: header de 72 px con el logo, que vuelve al inicio, y dos botones de ícono:
+  - **Música**: apagada por defecto. Al prenderla reproduce en loop la intro (`public/audio/rick-and-morty-intro.mp3`).
+  - **Configuración**: abre un panel con "Reducir movimiento" y el cambio de idioma ES/EN.
+
+  Debajo del header están la ventana verde y footer 56 px con créditos y link al repo. Desde 1024 px no hay scroll de página: sólo scrollean las listas y la grilla del selector.
+
 - **Pantalla de comparación** (`CompareScreen`):
   - `Stepper` (1 · Personaje #1, 2 · Personaje #2, 3 · Episodios en común) con `aria-current="step"` y anuncio del paso actual.
   - `ComparisonSummary`: "Rick ⟷ Morty: 12 sólo Rick · 39 juntos · 3 sólo Morty", con `role="status"`.
   - Desktop (≥ 1024 px): tres columnas. `SlotColumn` #1 · `SharedColumn` · `SlotColumn` #2. El `CharacterPicker` se abre sobre la columna central y la derecha, como diálogo modal con foco atrapado; al cerrarlo, el foco vuelve a donde estaba.
-  - `SlotColumn`: vacío, bloqueado (#2 antes del #1), eligiendo, fijo (`SlotCard` con lápiz para cambiar y ✕ para quitar) y editando (lista en gris hasta confirmar). Debajo, `SlotEpisodes`: todos los episodios del personaje o, con los dos elegidos, "Sólo #n" con el filtro Sólo / Todos.
+  - `SlotColumn`: vacío, bloqueado (#2 antes del #1), eligiendo, fijo (`SlotCard` con un único botón para cambiar el personaje) y editando (lista en gris hasta confirmar). Debajo, `SlotEpisodes`: todos los episodios del personaje o, con los dos elegidos, sólo los episodios sin el otro ("Sólo #n").
   - `SharedColumn`: esperando, cargando, lista de episodios en común (verde ácido) o "Nunca coincidieron" con atajos para cambiar #1 o #2.
-  - Mobile y tablet (< 1024 px): `MiniSlots` (avatares con lápiz y ∩), `EpisodeTabs` (#1 · En común · #2, `role="tablist"` con flechas) y el selector a pantalla completa.
+  - Mobile y tablet (< 1024 px): `MiniSlots` (avatares con el botón de cambiar y ∩), `EpisodeTabs` (#1 · En común · #2, `role="tablist"` con flechas) y el selector a pantalla completa.
 - **Estados reutilizables**: `ErrorState` (mensaje traducido + Reintentar), `OfflineNotice`, `EmptyState` de `@epimultiverse/ui` y skeletons con el tamaño final de cards y filas (`EpisodeListSkeleton`), para no generar saltos de layout.
 - **Tipografía**: Unbounded self-hosted con `next/font/local` (`src/app/fonts`), `display: swap` y fallback ajustado.
 - **Métricas** (Lighthouse mobile): LCP 1,1 s y CLS 0 en `/es`; LCP 1,1 s y CLS 0,031 en `/es/compare`.
@@ -127,6 +132,27 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
   - jsdom no tiene WebGL. El renderer del portal se prueba con un contexto falso, y la cámara, el arrastre y las capas de estrellas, con los hooks de React Three Fiber mockeados.
   - Quedan fuera de la cobertura el service worker, el proxy de idiomas, los archivos de tipos y las páginas o rutas de Next. Esos se verifican en el build y en los tests end-to-end.
 - **Umbrales de cobertura** (`pnpm test:coverage`, también en CI): 80 % global en statements, branches, functions y lines, y 100 % en `features/episodes/domain`.
+
+### Tests de integración
+
+`apps/web/test/integration/epimultiverse.integration.test.tsx` monta la app completa con `AppHarness`: providers reales, el selector de idioma y la pantalla de comparación.
+
+- **Red mockeada con MSW v2** (`test/msw/api-handlers.ts`), con datos reales de la API recortados a los episodios 1 a 13 (`test/msw/api-data.ts`):
+  - personajes: Rick, Morty, Summer, Beth, Jerry, Abradolf Lincler, Birdperson y Mr. Meeseeks;
+  - páginas de 4 personajes;
+  - el episodio sólo se devuelve como objeto cuando se pide uno solo.
+- **Handlers de error**: `serverError()` (500 una vez) y `neverResponds()` (timeout).
+- **Cobertura de los 9 escenarios de la CCE-31**:
+  1. Carga inicial con skeletons y después la página 1.
+  2. Paginación independiente en #1 y #2.
+  3. Con 0 o 1 personaje no hay comparación. Con uno, sólo se piden sus episodios.
+  4. Listas correctas de Sólo #1, En común y Sólo #2.
+  5. Cambiar la selección actualiza el resumen, que se anuncia con `role="status"`.
+  6. Un personaje elegido en un lado queda deshabilitado en el otro.
+  7. Error 500, timeout y error al cargar personajes: aparece el error y "Reintentar" recupera.
+  8. Cambiar de idioma mantiene la selección.
+  9. La selección se restaura al volver a montar la app.
+- **Sin ruido**: cada escenario falla si React avisa de updates fuera de `act()`, y MSW rechaza cualquier request sin handler.
 
 #### Tests de regresión de bugs del sprint
 

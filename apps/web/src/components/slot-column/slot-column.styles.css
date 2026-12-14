@@ -8,6 +8,8 @@
   border: 1.5px solid var(--color-panel-border);
   border-radius: 1.75rem;
   background: var(--color-panel);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .slot-column__hint {

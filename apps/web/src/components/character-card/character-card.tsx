@@ -31,8 +31,10 @@ export function CharacterCard({
   const labels = useCharacterLabels();
   const status = labels.status(character.status);
   const species = labels.species(character.species);
+  const origin = labels.origin(character.origin);
   const label = [
     character.name,
+    origin,
     status,
     species,
     disabled ? disabledReason : null,
@@ -59,6 +61,9 @@ export function CharacterCard({
       </span>
       <span className="character-card__name" title={character.name}>
         {character.name}
+      </span>
+      <span className="character-card__origin" title={origin}>
+        {origin}
       </span>
       <span className="character-card__badges" aria-hidden="true">
         <Badge status={character.status}>{status}</Badge>

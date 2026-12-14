@@ -56,6 +56,17 @@ describe('CharacterPicker', () => {
     expect(screen.getByText('Página 2 de 3')).toBeInTheDocument();
   });
 
+  it('scrolls the list back to the top when changing page', async () => {
+    renderPicker();
+    await screen.findByRole('radio', { name: /Character 11,/ });
+    const body = screen.getByTestId('picker-body');
+    body.scrollTop = 240;
+
+    await userEvent.click(screen.getByRole('button', { name: 'Página siguiente' }));
+
+    expect(body.scrollTop).toBe(0);
+  });
+
   it('selects a character for its slot and moves on to the second slot', async () => {
     renderPicker();
     await userEvent.click(await screen.findByRole('radio', { name: /Character 12,/ }));
@@ -89,7 +100,7 @@ describe('CharacterPicker', () => {
       name: 'Personajes disponibles para el #2',
     });
     expect(
-      within(group).getByRole('radio', { name: /Character 11, .*Ya es el #1/ }),
+      within(group).getByRole('radio', { name: /Character 11, .*Personaje #1/ }),
     ).toHaveAttribute('aria-disabled', 'true');
   });
 
@@ -198,7 +209,7 @@ describe('CharacterPicker', () => {
       'polite',
     );
     expect(screen.getAllByRole('radio').map((radio) => radio.getAttribute('aria-label'))).toEqual([
-      'Character 12, Vivo, Humano',
+      'Character 12, Earth (C-137), Vivo, Humano',
     ]);
     expect(screen.getByText('Página 1 de 1')).toBeInTheDocument();
   });
@@ -211,7 +222,7 @@ describe('CharacterPicker', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Muerto' }));
 
     expect(
-      await screen.findByRole('radio', { name: 'Character 11, Muerto, Humano' }),
+      await screen.findByRole('radio', { name: 'Character 11, Earth (C-137), Muerto, Humano' }),
     ).toBeInTheDocument();
     expect(screen.getByText('2 personajes encontrados')).toBeInTheDocument();
   });

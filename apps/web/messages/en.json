@@ -37,7 +37,8 @@
       "disease": "Disease",
       "poopybutthole": "Poopybutthole",
       "unknown": "Unknown"
-    }
+    },
+    "unknownOrigin": "Unknown origin"
   },
   "pagination": {
     "previous": "Previous page",
@@ -50,7 +51,7 @@
     "close": "Close picker",
     "list": "Characters available for #{slot}",
     "pagination": "Character pagination for #{slot}",
-    "alreadySelected": "Already #{slot}",
+    "alreadySelected": "Character #{slot}",
     "current": "Current",
     "count": "{count, plural, one {# character} other {# characters}}",
     "errorTitle": "We couldn't load the characters",
@@ -65,15 +66,11 @@
     "choosing": "Choose in the panel",
     "editing": "Choose who replaces them. Results update once you confirm.",
     "change": "Change character #{slot}",
-    "remove": "Remove character #{slot}",
     "tag": "#{slot}"
   },
   "episodes": {
     "all": "Episodes · {count}",
     "only": "Only #{slot} · {count}",
-    "filterLabel": "Episodes of {name}",
-    "filterOnly": "Only",
-    "filterAll": "All",
     "emptyOnly": "{name} has no episodes without {other}",
     "listLabel": "Episodes: {title}",
     "errorTitle": "We couldn't load the episodes",
@@ -84,7 +81,9 @@
   },
   "header": {
     "home": "Epimultiverse, go to home",
-    "tools": "Preferences"
+    "tools": "Preferences",
+    "sound": "Music",
+    "settings": "Settings"
   },
   "motion": {
     "label": "Reduce motion"

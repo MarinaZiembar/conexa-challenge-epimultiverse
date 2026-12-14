@@ -88,7 +88,7 @@ describe('CompareScreen · desktop', () => {
 
     expect(screen.getByRole('dialog', { name: 'Cambiar personaje #1' })).toBeInTheDocument();
     expect(await screen.findByRole('radio', { name: /Character 11, .*Actual/ })).toBeChecked();
-    expect(screen.getByRole('radio', { name: /Character 12, .*Ya es el #2/ })).toHaveAttribute(
+    expect(screen.getByRole('radio', { name: /Character 12, .*Personaje #2/ })).toHaveAttribute(
       'aria-disabled',
       'true',
     );
@@ -105,7 +105,9 @@ describe('CompareScreen · desktop', () => {
     await userEvent.click(
       within(column('Character #1')).getByRole('button', { name: 'Choose character' }),
     );
-    await userEvent.click(await screen.findByRole('radio', { name: /Character 11, Alive, Human/ }));
+    await userEvent.click(
+      await screen.findByRole('radio', { name: /Character 11, Earth \(C-137\), Alive, Human/ }),
+    );
     expect(screen.getByRole('dialog', { name: 'Choose character #2' })).toBeInTheDocument();
     expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
   });
@@ -173,6 +175,7 @@ describe('CompareScreen · mobile', () => {
           status: 'alive',
           species: 'Human',
           image: 'https://rickandmortyapi.com/api/character/avatar/11.jpeg',
+          origin: 'Earth (C-137)',
           episodeIds: [1],
         },
         character2: {
@@ -181,6 +184,7 @@ describe('CompareScreen · mobile', () => {
           status: 'alive',
           species: 'Human',
           image: 'https://rickandmortyapi.com/api/character/avatar/12.jpeg',
+          origin: 'Earth (C-137)',
           episodeIds: [1, 2],
         },
       },

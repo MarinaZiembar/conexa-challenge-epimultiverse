@@ -32,9 +32,11 @@ describe('AppHeader', () => {
       'href',
       '/',
     );
-    expect(screen.getByRole('group', { name: 'Preferencias' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reducir movimiento' })).toBeInTheDocument();
-    expect(screen.getByRole('group', { name: 'Idioma' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Música' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Configuración' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('hides the home link on the home page', () => {

@@ -37,7 +37,8 @@
       "disease": "Enfermedad",
       "poopybutthole": "Poopybutthole",
       "unknown": "Desconocida"
-    }
+    },
+    "unknownOrigin": "Origen desconocido"
   },
   "pagination": {
     "previous": "Página anterior",
@@ -50,7 +51,7 @@
     "close": "Cerrar selector",
     "list": "Personajes disponibles para el #{slot}",
     "pagination": "Paginación de personajes para el #{slot}",
-    "alreadySelected": "Ya es el #{slot}",
+    "alreadySelected": "Personaje #{slot}",
     "current": "Actual",
     "count": "{count, plural, one {# personaje} other {# personajes}}",
     "errorTitle": "No pudimos cargar los personajes",
@@ -65,15 +66,11 @@
     "choosing": "Elegí en el panel",
     "editing": "Elegí con quién reemplazarlo. Los resultados se recalculan al confirmar.",
     "change": "Cambiar personaje #{slot}",
-    "remove": "Quitar personaje #{slot}",
     "tag": "#{slot}"
   },
   "episodes": {
     "all": "Episodios · {count}",
     "only": "Sólo #{slot} · {count}",
-    "filterLabel": "Episodios de {name}",
-    "filterOnly": "Sólo",
-    "filterAll": "Todos",
     "emptyOnly": "{name} no tiene episodios sin {other}",
     "listLabel": "Episodios: {title}",
     "errorTitle": "No pudimos cargar los episodios",
@@ -84,7 +81,9 @@
   },
   "header": {
     "home": "Epimultiverse, ir al inicio",
-    "tools": "Preferencias"
+    "tools": "Preferencias",
+    "sound": "Música",
+    "settings": "Configuración"
   },
   "motion": {
     "label": "Reducir movimiento"

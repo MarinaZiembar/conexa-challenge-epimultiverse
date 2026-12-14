@@ -14,6 +14,7 @@ export function toCharacter(api: ApiCharacter): Character {
     status: STATUS[api.status] ?? 'unknown',
     species: api.species,
     image: api.image,
+    origin: api.origin?.name ?? 'unknown',
     episodeIds: api.episode.map(extractIdFromUrl).filter(Number.isInteger),
   };
 }

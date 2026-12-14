@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { CharacterCard } from './character-card';
 import type { Character } from '@/features/characters';
@@ -75,5 +76,20 @@ describe('CharacterCard', () => {
     expect(
       screen.getByRole('radio', { name: 'Character 1, Vivo, Gromflomite' }),
     ).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <div role="radiogroup" aria-label="Personajes">
+        <CharacterCard character={character} checked onSelect={jest.fn()} />
+        <CharacterCard
+          character={{ ...character, id: 2 }}
+          disabled
+          disabledReason="Ya seleccionado como #1"
+          onSelect={jest.fn()}
+        />
+      </div>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

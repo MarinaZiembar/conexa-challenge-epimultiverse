@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
+import { MAIN_ID } from '@/components/skip-link';
 import { Wordmark } from '@/components/wordmark';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -15,7 +16,11 @@ export default function HomePage({ params }: HomePageProps) {
   const t = useTranslations('home');
 
   return (
-    <main className="grid h-dvh place-content-center place-items-center gap-10 overflow-hidden bg-space p-6">
+    <main
+      id={MAIN_ID}
+      tabIndex={-1}
+      className="grid flex-1 place-content-center place-items-center gap-10 bg-space px-4 pt-24 pb-10"
+    >
       <Wordmark />
       <Link
         href="/compare"

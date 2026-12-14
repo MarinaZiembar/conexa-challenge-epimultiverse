@@ -1,4 +1,5 @@
 import { act, screen, within } from '@testing-library/react';
+import { axe } from '../../../test/axe';
 import { makeCharacter } from '../../../test/make-character';
 import { server } from '../../../test/msw/server';
 import { render } from '../../../test/render';
@@ -152,5 +153,15 @@ describe('EpisodesBoard', () => {
       await screen.findByRole('heading', { name: 'Morty has no episodes without Rick' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Rick & Morty: 1 episode')).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations with the guide and with the results', async () => {
+    const { Wrapper } = createQueryWrapper();
+    const { container } = render(<EpisodesBoard />, { wrapper: Wrapper });
+    expect(await axe(container)).toHaveNoViolations();
+
+    chooseBoth([1, 2], [2, 3]);
+    await screen.findAllByRole('listitem');
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

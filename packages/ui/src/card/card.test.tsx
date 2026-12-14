@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { axe } from '../../test/axe';
 import { Card } from './card';
 
 describe('Card', () => {
@@ -27,5 +28,14 @@ describe('Card', () => {
       </Card>,
     );
     expect(screen.getByTestId('card')).toHaveClass('ui-card--glass', 'extra');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <Card as="article" tone="acid">
+        <h2>Rick</h2>
+      </Card>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

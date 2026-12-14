@@ -1,5 +1,6 @@
 'use client';
 
+import { VisuallyHidden } from '@epimultiverse/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
@@ -24,12 +25,12 @@ export function LanguageSwitch() {
           key={option}
           type="button"
           lang={option}
-          aria-label={t(option)}
           aria-pressed={option === locale}
           className="language-switch__option"
           onClick={() => change(option)}
         >
           {option.toUpperCase()}
+          <VisuallyHidden> {t(option)}</VisuallyHidden>
         </button>
       ))}
     </div>

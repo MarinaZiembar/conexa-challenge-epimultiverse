@@ -22,3 +22,27 @@ body {
   color: #ffffff;
   font-family: var(--font-display);
 }
+
+:root {
+  --focus-ring: 0 0 0 3px var(--color-ink), 0 0 0 6px var(--color-acid-green);
+}
+
+:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}

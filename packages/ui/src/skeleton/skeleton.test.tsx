@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { axe } from '../../test/axe';
 import { Skeleton } from './skeleton';
 
 describe('Skeleton', () => {
@@ -20,5 +21,10 @@ describe('Skeleton', () => {
     render(<Skeleton data-testid="skeleton" className="extra" />);
     expect(screen.getByTestId('skeleton')).toHaveStyle({ width: '100%' });
     expect(screen.getByTestId('skeleton')).toHaveClass('ui-skeleton', 'extra');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Skeleton width="10rem" height="2rem" />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

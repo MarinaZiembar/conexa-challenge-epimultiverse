@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { Wordmark } from './wordmark';
 
@@ -17,5 +18,10 @@ describe('Wordmark', () => {
   it('keeps extra class names', () => {
     render(<Wordmark className="custom" />);
     expect(screen.getByText('Epimultiverse')).toHaveClass('wordmark', 'custom');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Wordmark />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

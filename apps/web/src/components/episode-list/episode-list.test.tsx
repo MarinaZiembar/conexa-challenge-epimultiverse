@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import { axe } from '../../../test/axe';
 import { render } from '../../../test/render';
 import { EpisodeList } from './episode-list';
 
@@ -23,5 +24,10 @@ describe('EpisodeList', () => {
       'S01E02Episode 22 de diciembre de 2013',
       'S01E03Episode 32 de diciembre de 2013',
     ]);
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<EpisodeList episodes={episodes} label="Episodios de Rick" />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

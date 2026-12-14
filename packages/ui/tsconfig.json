@@ -14,5 +14,5 @@
     "resolveJsonModule": true,
     "types": ["jest", "@testing-library/jest-dom", "vite/client"]
   },
-  "include": ["src", "playground", "vite.config.ts", "jest.setup.ts"]
+  "include": ["src", "playground", "test", "vite.config.ts", "jest.setup.ts"]
 }

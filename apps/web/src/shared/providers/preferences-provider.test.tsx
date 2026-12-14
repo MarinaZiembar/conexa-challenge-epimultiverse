@@ -38,6 +38,15 @@ describe('PreferencesProvider', () => {
     expect(result.current.reducedMotion).toBe(true);
   });
 
+  it('marks the document so the styles can stop the motion', () => {
+    mockMatchMedia(false);
+    const { result } = renderHook(() => usePreferences(), { wrapper });
+    expect(document.documentElement).toHaveAttribute('data-reduced-motion', 'false');
+
+    act(() => result.current.setReducedMotion(true));
+    expect(document.documentElement).toHaveAttribute('data-reduced-motion', 'true');
+  });
+
   it('goes back to the system preference when the override is removed', () => {
     mockMatchMedia(false);
     localStorage.setItem('epimultiverse-reduced-motion', 'reduce');

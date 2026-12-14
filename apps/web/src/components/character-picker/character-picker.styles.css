@@ -4,7 +4,7 @@
   gap: 1.25rem;
   height: 100%;
   min-height: 0;
-  padding: 1.5rem;
+  padding: 1rem;
   border: 2px solid var(--color-acid-green);
   border-radius: 2rem;
   background: var(--color-ink);
@@ -12,8 +12,9 @@
 }
 
 .character-picker:focus-visible {
-  outline: 3px solid var(--color-acid-green);
-  outline-offset: 4px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
 }
 
 .character-picker__header,
@@ -49,4 +50,10 @@
 .character-picker__count {
   font-size: 0.75rem;
   opacity: 0.7;
+}
+
+@media (min-width: 640px) {
+  .character-picker {
+    padding: 1.5rem;
+  }
 }

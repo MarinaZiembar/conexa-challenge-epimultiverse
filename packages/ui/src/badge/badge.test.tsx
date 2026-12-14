@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { axe } from '../../test/axe';
 import { Badge } from './badge';
 
 describe('Badge', () => {
@@ -20,5 +21,17 @@ describe('Badge', () => {
     render(<Badge>Human</Badge>);
     expect(screen.getByText('Human')).toHaveClass('ui-badge--neutral');
     expect(screen.queryByText(/[●✕?]/)).not.toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <p>
+        <Badge status="alive">Vivo</Badge>
+        <Badge status="dead">Muerto</Badge>
+        <Badge status="unknown">Desconocido</Badge>
+        <Badge>Humano</Badge>
+      </p>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

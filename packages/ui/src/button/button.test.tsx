@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../test/axe';
 import { Button } from './button';
 
 describe('Button', () => {
@@ -37,5 +38,20 @@ describe('Button', () => {
       'ui-button--sm',
       'extra',
     );
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <>
+        <Button>Comenzar</Button>
+        <Button variant="secondary" disabled>
+          Elegir
+        </Button>
+        <Button variant="ghost" size="sm" aria-label="Cerrar">
+          ✕
+        </Button>
+      </>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -1,5 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe } from '../../../test/axe';
 import { makeCharacter } from '../../../test/make-character';
 import { render } from '../../../test/render';
 import { pendingSlots, SelectionGuide } from './selection-guide';
@@ -82,5 +83,11 @@ describe('SelectionGuide', () => {
       '✓Personaje #2: Morty (listo)',
     ]);
     expect(screen.getByRole('button', { name: 'Elegir el personaje #1' })).toBeEnabled();
+  });
+
+  it('has no accessibility violations', async () => {
+    choose(1, 1);
+    const { container } = render(<SelectionGuide />);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { delay, http, HttpResponse } from 'msw';
 import { axe } from '../axe';
@@ -179,11 +179,13 @@ describe('Epimultiverse · integración', () => {
     expect(
       await screen.findByRole('heading', { name: 'Episodios en común · 1' }),
     ).toBeInTheDocument();
-    const summary = screen.getByText(/⟷/);
-    expect(summary).toHaveAttribute('role', 'status');
-    expect(summary).toHaveTextContent(
-      'Jerry Smith ⟷ Birdperson: 7 sólo Jerry Smith · 1 juntos · 0 sólo Birdperson',
+    await waitFor(() =>
+      expect(screen.getByRole('region', { name: 'Episodios en común · 1' })).toHaveFocus(),
     );
+    expect(screen.getByText('Jerry Smith ∩ Birdperson')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('region', { name: 'Episodios: Sólo #1 · 7' }),
+    ).toBeInTheDocument();
     expect(episodeRequests().at(-1)).toBe(
       'https://rickandmortyapi.com/api/episode/6,7,8,9,10,11,12,13',
     );

@@ -39,7 +39,7 @@ Estrategia y detalle de los tests. El resumen está en el [README](../README.md)
   2. Paginación independiente en #1 y #2.
   3. Con 0 o 1 personaje no hay comparación. Con uno, sólo se piden sus episodios.
   4. Listas correctas de Sólo #1, En común y Sólo #2.
-  5. Cambiar la selección actualiza el resumen, que se anuncia con `role="status"`.
+  5. Cambiar la selección actualiza los resultados y el foco vuelve a la columna En común, que se anuncia con su título.
   6. Un personaje elegido en un lado queda deshabilitado en el otro.
   7. Error 500, timeout y error al cargar personajes: aparece el error y "Reintentar" recupera.
   8. Cambiar de idioma mantiene la selección.

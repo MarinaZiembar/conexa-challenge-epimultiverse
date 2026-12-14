@@ -121,9 +121,6 @@
     "done": "(done)",
     "status": "Step {current} of 3: {name}"
   },
-  "summary": {
-    "text": "{first} ⟷ {second}: {onlyA} only {first} · {shared} together · {onlyB} only {second}"
-  },
   "shared": {
     "title": "Shared episodes · {count}",
     "pair": "{first} ∩ {second}",

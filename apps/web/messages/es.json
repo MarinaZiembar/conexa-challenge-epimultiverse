@@ -121,9 +121,6 @@
     "done": "(listo)",
     "status": "Paso {current} de 3: {name}"
   },
-  "summary": {
-    "text": "{first} ⟷ {second}: {onlyA} sólo {first} · {shared} juntos · {onlyB} sólo {second}"
-  },
   "shared": {
     "title": "Episodios en común · {count}",
     "pair": "{first} ∩ {second}",

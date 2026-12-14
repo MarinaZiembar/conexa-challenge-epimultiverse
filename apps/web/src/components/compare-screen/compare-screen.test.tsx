@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from '../../../test/axe';
 import { mockMatchMedia, mockViewport } from '../../../test/match-media';
@@ -61,7 +61,7 @@ describe('CompareScreen · desktop', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows only #1, shared and only #2 with a summary once both are chosen', async () => {
+  it('shows only #1, shared and only #2 and moves the focus to the shared column', async () => {
     renderScreen();
     await chooseBoth();
 
@@ -73,11 +73,9 @@ describe('CompareScreen · desktop', () => {
     expect(
       within(column('Personaje #1')).getByRole('heading', { name: 'Sólo #1 · 0' }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        'Character 11 ⟷ Character 12: 0 sólo Character 11 · 1 juntos · 0 sólo Character 12',
-      ),
-    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole('region', { name: 'Episodios en común · 1' })).toHaveFocus(),
+    );
   });
 
   it('edits a chosen character keeping the results until confirming', async () => {

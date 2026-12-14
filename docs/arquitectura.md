@@ -28,7 +28,6 @@ Detalle técnico de cada parte de la app. El resumen está en el [README](../REA
 
 - **Pantalla de comparación** (`CompareScreen`):
   - `Stepper` (1 · Personaje #1, 2 · Personaje #2, 3 · Episodios en común) con `aria-current="step"` y anuncio del paso actual.
-  - `ComparisonSummary`: "Rick ⟷ Morty: 12 sólo Rick · 39 juntos · 3 sólo Morty", con `role="status"`.
   - Desktop (≥ 1024 px): tres columnas. `SlotColumn` #1 · `SharedColumn` · `SlotColumn` #2. El `CharacterPicker` se abre sobre la columna central y la derecha, como diálogo modal con foco atrapado; al cerrarlo, el foco vuelve a donde estaba.
   - `SlotColumn`: vacío, bloqueado (#2 antes del #1), eligiendo, fijo (`SlotCard` con un único botón para cambiar el personaje) y editando (lista en gris hasta confirmar). Debajo, `SlotEpisodes`: todos los episodios del personaje o, con los dos elegidos, sólo los episodios sin el otro ("Sólo #n").
   - `SharedColumn`: esperando, cargando, lista de episodios en común (verde ácido) o "Nunca coincidieron" con atajos para cambiar #1 o #2.

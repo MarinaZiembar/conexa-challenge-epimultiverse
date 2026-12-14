@@ -1,5 +1,5 @@
-import en from '../../messages/en.json';
-import es from '../../messages/es.json';
+import en from './messages/en.json';
+import es from './messages/es.json';
 import getConfig from './request';
 
 jest.mock('next-intl/server', () => ({

@@ -2,6 +2,12 @@ import type { Metadata } from 'next';
 import { routing, type Locale } from '@/i18n/routing';
 
 export const OG_IMAGE = { url: '/og-image.jpg', width: 1200, height: 630 } as const;
+export const NO_INDEX = {
+  index: false,
+  follow: false,
+  googleBot: { index: false, follow: false },
+} as const;
+
 export const OG_LOCALES: Record<Locale, string> = { es: 'es_AR', en: 'en_US' };
 export const PAGES = ['', '/compare'] as const;
 export type PagePath = (typeof PAGES)[number];

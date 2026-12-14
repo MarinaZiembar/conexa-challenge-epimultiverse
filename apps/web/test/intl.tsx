@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
-import en from '../messages/en.json';
-import es from '../messages/es.json';
+import en from '../src/i18n/messages/en.json';
+import es from '../src/i18n/messages/es.json';
 import { TIME_ZONE } from '@/i18n/request';
 import type { Locale } from '@/i18n/routing';
 

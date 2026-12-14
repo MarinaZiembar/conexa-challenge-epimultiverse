@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_APP_VERSION: packageJson.version,
   },
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+  },
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'rickandmortyapi.com' }],
   },

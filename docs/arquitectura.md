@@ -60,7 +60,7 @@ Detalle técnico de cada parte de la app. El resumen está en el [README](../REA
 ## Idiomas (next-intl)
 
 - Rutas `/es` (por defecto) y `/en`. `src/proxy.ts` redirige desde `/` (y desde cualquier ruta sin idioma) según la cookie `NEXT_LOCALE` o, si no hay, el idioma del navegador; sin preferencia queda en español. La cookie dura un año.
-- Textos en `apps/web/messages/es.json` y `en.json`, tipados con `AppConfig` de next-intl: usar una key que no existe es un error de TypeScript.
+- Textos en `apps/web/src/i18n/messages/es.json` y `en.json`, tipados con `AppConfig` de next-intl: usar una key que no existe es un error de TypeScript.
 - Se traducen la UI, los estados vacíos y de error, los `aria-label`, el estado de los personajes y las especies más comunes. Los nombres de personajes y episodios quedan como vienen de la API.
 - Las fechas de emisión se formatean con `Intl` según el idioma (zona horaria UTC para que servidor y cliente coincidan).
 - `LanguageSwitch` (dentro del menú de configuración del header): grupo de botones ES / EN con `aria-pressed` y `lang`. Cambia el idioma sin salir de la página y sin perder la selección (vive en el store).
@@ -74,7 +74,7 @@ Detalle técnico de cada parte de la app. El resumen está en el [README](../REA
 
 - Metadata por idioma con la Metadata API de Next (`src/shared/lib/seo.ts`): título con template, descripción, canonical, `hreflang` (es, en y x-default), OpenGraph y Twitter (`summary_large_image`) con `public/og-image.jpg` (1200×630).
 - Favicon SVG, `favicon.ico` (16 y 32 px) y `apple-touch-icon.png` (180 px) en `public/`.
-- `robots.txt` y `sitemap.xml` generados con `src/app/robots.ts` y `src/app/sitemap.ts`.
+- **Sin indexación en buscadores**: `src/app/robots.ts` devuelve `Disallow: /`, todas las páginas llevan `<meta name="robots" content="noindex, nofollow">` (`NO_INDEX` en `seo.ts`) y `next.config.ts` agrega el header `X-Robots-Tag: noindex, nofollow`. No hay sitemap.
 - La URL absoluta sale de `NEXT_PUBLIC_SITE_URL`; si no está, en Vercel se usa `VERCEL_PROJECT_PRODUCTION_URL`.
 
 ## PWA y modo sin conexión

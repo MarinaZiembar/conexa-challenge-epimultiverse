@@ -66,15 +66,11 @@
     "choosing": "Elegí en el panel",
     "editing": "Elegí con quién reemplazarlo. Los resultados se recalculan al confirmar.",
     "change": "Cambiar personaje #{slot}",
-    "remove": "Quitar personaje #{slot}",
     "tag": "#{slot}"
   },
   "episodes": {
     "all": "Episodios · {count}",
     "only": "Sólo #{slot} · {count}",
-    "filterLabel": "Episodios de {name}",
-    "filterOnly": "Sólo",
-    "filterAll": "Todos",
     "emptyOnly": "{name} no tiene episodios sin {other}",
     "listLabel": "Episodios: {title}",
     "errorTitle": "No pudimos cargar los episodios",

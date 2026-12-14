@@ -2,7 +2,7 @@
 
 import { EmptyState } from '@epimultiverse/ui';
 import { useTranslations } from 'next-intl';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { EpisodeList } from '../episode-list';
 import { EpisodeListSkeleton } from '../episode-list-skeleton';
 import { ErrorState } from '../error-state';
@@ -12,10 +12,6 @@ import type { Episode, EpisodeComparisonResult } from '@/features/episodes';
 import { useAnimatedNumber } from '@/shared/hooks/use-animated-number';
 import type { Slot } from '@/store/selection.store';
 import './slot-episodes.styles.css';
-
-type Filter = 'only' | 'all';
-
-const FILTERS: Filter[] = ['only', 'all'];
 
 export type SlotEpisodesProps = {
   slot: Slot;
@@ -52,17 +48,14 @@ function SlotEpisodesBody({ comparison, episodes, title, emptyMessage }: BodyPro
 export function SlotEpisodes({ slot, character, other, comparison }: SlotEpisodesProps) {
   const t = useTranslations('episodes');
   const titleId = useId();
-  const [filter, setFilter] = useState<Filter>('only');
   const all = slot === 1 ? comparison.allA : comparison.allB;
   const only = slot === 1 ? comparison.onlyA : comparison.onlyB;
   const isComparing = comparison.bothSelected && other !== null;
-  const showOnly = isComparing && filter === 'only';
-  const episodes = showOnly ? only : all;
-  const count = showOnly ? only.length : all.length;
+  const episodes = isComparing ? only : all;
   const titleFor = (value: number) =>
-    showOnly ? t('only', { slot, count: value }) : t('all', { count: value });
-  const title = titleFor(count);
-  const displayedTitle = titleFor(useAnimatedNumber(count));
+    isComparing ? t('only', { slot, count: value }) : t('all', { count: value });
+  const title = titleFor(episodes.length);
+  const displayedTitle = titleFor(useAnimatedNumber(episodes.length));
 
   return (
     <section className="slot-episodes" aria-labelledby={titleId}>
@@ -70,25 +63,6 @@ export function SlotEpisodes({ slot, character, other, comparison }: SlotEpisode
         <h3 id={titleId} className="slot-episodes__title">
           {displayedTitle}
         </h3>
-        {isComparing && (
-          <div
-            className="slot-episodes__filter"
-            role="group"
-            aria-label={t('filterLabel', { name: character.name })}
-          >
-            {FILTERS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                className="slot-episodes__option"
-                aria-pressed={filter === option}
-                onClick={() => setFilter(option)}
-              >
-                {option === 'only' ? t('filterOnly') : t('filterAll')}
-              </button>
-            ))}
-          </div>
-        )}
       </header>
       <SlotEpisodesBody
         comparison={comparison}

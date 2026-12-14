@@ -66,15 +66,11 @@
     "choosing": "Choose in the panel",
     "editing": "Choose who replaces them. Results update once you confirm.",
     "change": "Change character #{slot}",
-    "remove": "Remove character #{slot}",
     "tag": "#{slot}"
   },
   "episodes": {
     "all": "Episodes · {count}",
     "only": "Only #{slot} · {count}",
-    "filterLabel": "Episodes of {name}",
-    "filterOnly": "Only",
-    "filterAll": "All",
     "emptyOnly": "{name} has no episodes without {other}",
     "listLabel": "Episodes: {title}",
     "errorTitle": "We couldn't load the episodes",

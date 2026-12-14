@@ -27,14 +27,13 @@ describe('SlotCard', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('edits and removes the character', async () => {
+  it('has a single button that opens the picker to change the character', async () => {
     render(<SlotCard slot={1} character={rick} />);
+    expect(screen.getAllByRole('button')).toHaveLength(1);
 
     await userEvent.click(screen.getByRole('button', { name: 'Cambiar personaje #1' }));
     expect(useSelectionStore.getState()).toMatchObject({ activeSlot: 1, isPanelOpen: true });
-
-    await userEvent.click(screen.getByRole('button', { name: 'Quitar personaje #1' }));
-    expect(useSelectionStore.getState().character1).toBeNull();
+    expect(useSelectionStore.getState().character1).toEqual(rick);
   });
 
   it('marks the edit button while editing', () => {
@@ -48,7 +47,6 @@ describe('SlotCard', () => {
   it('only keeps the avatar and the edit button in its compact version', () => {
     render(<SlotCard slot={1} character={rick} compact />);
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Quitar personaje #1' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cambiar personaje #1' })).toBeInTheDocument();
   });
 });

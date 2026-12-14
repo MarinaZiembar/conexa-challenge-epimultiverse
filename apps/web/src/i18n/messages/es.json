@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "description": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty.",
+    "ogAlt": "Epimultiverse: compará en qué episodios coinciden dos personajes de Rick and Morty",
+    "compareTitle": "Comparar personajes",
+    "compareDescription": "Elegí dos personajes de Rick and Morty y mirá en qué episodios coinciden y en cuáles aparece cada uno solo."
+  },
+  "common": {
+    "appName": "Epimultiverse",
+    "retry": "Reintentar"
+  },
+  "home": {
+    "start": "Comenzar",
+    "subtitle": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty",
+    "sceneDescription": "Ilustración: una pistola de portales flota en el espacio con un líquido verde que se mueve dentro de su cápsula.",
+    "loading": "Cargando la escena"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "character": {
+    "status": {
+      "alive": "Vivo",
+      "dead": "Muerto",
+      "unknown": "Desconocido"
+    },
+    "species": {
+      "human": "Humano",
+      "alien": "Alien",
+      "humanoid": "Humanoide",
+      "robot": "Robot",
+      "animal": "Animal",
+      "mythologicalCreature": "Criatura mitológica",
+      "cronenberg": "Cronenberg",
+      "disease": "Enfermedad",
+      "poopybutthole": "Poopybutthole",
+      "unknown": "Desconocida"
+    },
+    "unknownOrigin": "Origen desconocido"
+  },
+  "pagination": {
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "status": "Página {page} de {total}"
+  },
+  "picker": {
+    "title": "Elegí el personaje #{slot}",
+    "changeTitle": "Cambiar personaje #{slot}",
+    "close": "Cerrar selector",
+    "list": "Personajes disponibles para el #{slot}",
+    "pagination": "Paginación de personajes para el #{slot}",
+    "alreadySelected": "Personaje #{slot}",
+    "current": "Actual",
+    "count": "{count, plural, one {# personaje} other {# personajes}}",
+    "errorTitle": "No pudimos cargar los personajes",
+    "errorDescription": "Revisá tu conexión e intentá de nuevo."
+  },
+  "slot": {
+    "title": "Personaje #{slot}",
+    "hint": "Elegí a quién querés comparar",
+    "locked": "Se habilita cuando elijas el personaje #1",
+    "lockedButton": "Bloqueado",
+    "choose": "Elegir personaje",
+    "choosing": "Elegí en el panel",
+    "editing": "Elegí con quién reemplazarlo. Los resultados se recalculan al confirmar.",
+    "change": "Cambiar personaje #{slot}",
+    "tag": "#{slot}"
+  },
+  "episodes": {
+    "all": "Episodios · {count}",
+    "only": "Sólo #{slot} · {count}",
+    "emptyOnly": "{name} no tiene episodios sin {other}",
+    "listLabel": "Episodios: {title}",
+    "errorTitle": "No pudimos cargar los episodios",
+    "count": "{count, plural, one {# episodio} other {# episodios}}"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "header": {
+    "home": "Epimultiverse, ir al inicio",
+    "tools": "Preferencias",
+    "sound": "Música",
+    "settings": "Configuración"
+  },
+  "motion": {
+    "label": "Reducir movimiento"
+  },
+  "network": {
+    "offline": "Estás sin conexión. Podés seguir viendo lo que ya cargaste."
+  },
+  "footer": {
+    "data": "Datos: <api>The Rick and Morty API</api>",
+    "author": "Diseño y desarrollo: <linkedin>Marina Ziembar</linkedin> · 2026",
+    "repo": "Código en GitHub",
+    "linkedin": "(en LinkedIn)"
+  },
+  "manifest": {
+    "shortName": "Epimultiverse"
+  },
+  "offline": {
+    "unavailableTitle": "Esta página todavía no está disponible sin conexión",
+    "unavailableDescription": "Se va a cargar sola cuando vuelva la conexión.",
+    "pageTitle": "Sin conexión",
+    "pageDescription": "Esta página todavía no está disponible sin conexión. Probá de nuevo cuando tengas red.",
+    "retry": "Reintentar",
+    "home": "Ir a comparar personajes",
+    "searchUnavailable": "Esta búsqueda todavía no está disponible sin conexión"
+  },
+  "update": {
+    "message": "Hay una nueva versión de Epimultiverse.",
+    "reload": "Recargar"
+  },
+  "stepper": {
+    "label": "Pasos",
+    "step1": "Personaje #1",
+    "step2": "Personaje #2",
+    "step3": "Episodios en común",
+    "done": "(listo)",
+    "status": "Paso {current} de 3: {name}"
+  },
+  "shared": {
+    "title": "Episodios en común · {count}",
+    "pair": "{first} ∩ {second}",
+    "waitingTitle": "Episodios en común",
+    "waitingDescription": "Aparecen cuando elijas a los dos personajes.",
+    "emptyCount": "0 episodios en común",
+    "emptyTitle": "Nunca coincidieron",
+    "emptyDescription": "{first} y {second} no comparten ningún episodio. Probá cambiar uno de los dos.",
+    "change": "Cambiar #{slot}"
+  },
+  "tabs": {
+    "label": "Episodios",
+    "character": "Personaje",
+    "shared": "En común"
+  },
+  "search": {
+    "label": "Buscar por nombre",
+    "placeholder": "Buscar por nombre…",
+    "statusLabel": "Filtrar por estado",
+    "all": "Todos",
+    "found": "{count, plural, =0 {No se encontraron personajes} one {# personaje encontrado} other {# personajes encontrados}}",
+    "noResultsTitle": "No encontramos personajes con ese nombre en este universo",
+    "noResultsDescription": "Probá con otro nombre o cambiá el estado.",
+    "clear": "Limpiar búsqueda",
+    "clearText": "Borrar el texto",
+    "minLength": "Escribí al menos 3 caracteres para buscar.",
+    "filterButton": "Filtrar por estado",
+    "filterButtonActive": "Filtrar por estado: {status}"
+  }
+}

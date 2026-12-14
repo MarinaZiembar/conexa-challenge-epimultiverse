@@ -1,0 +1,153 @@
+{
+  "metadata": {
+    "description": "Compare which episodes two characters from the Rick and Morty multiverse share.",
+    "ogAlt": "Epimultiverse: compare which episodes two Rick and Morty characters share",
+    "compareTitle": "Compare characters",
+    "compareDescription": "Pick two Rick and Morty characters and see which episodes they share and which ones each appears in alone."
+  },
+  "common": {
+    "appName": "Epimultiverse",
+    "retry": "Try again"
+  },
+  "home": {
+    "start": "Start",
+    "subtitle": "Compare which episodes two characters from the Rick and Morty multiverse share",
+    "sceneDescription": "Illustration: a portal gun floats in space with green liquid swirling inside its chamber.",
+    "loading": "Loading the scene"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
+  "character": {
+    "status": {
+      "alive": "Alive",
+      "dead": "Dead",
+      "unknown": "Unknown"
+    },
+    "species": {
+      "human": "Human",
+      "alien": "Alien",
+      "humanoid": "Humanoid",
+      "robot": "Robot",
+      "animal": "Animal",
+      "mythologicalCreature": "Mythological creature",
+      "cronenberg": "Cronenberg",
+      "disease": "Disease",
+      "poopybutthole": "Poopybutthole",
+      "unknown": "Unknown"
+    },
+    "unknownOrigin": "Unknown origin"
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "status": "Page {page} of {total}"
+  },
+  "picker": {
+    "title": "Choose character #{slot}",
+    "changeTitle": "Change character #{slot}",
+    "close": "Close picker",
+    "list": "Characters available for #{slot}",
+    "pagination": "Character pagination for #{slot}",
+    "alreadySelected": "Character #{slot}",
+    "current": "Current",
+    "count": "{count, plural, one {# character} other {# characters}}",
+    "errorTitle": "We couldn't load the characters",
+    "errorDescription": "Check your connection and try again."
+  },
+  "slot": {
+    "title": "Character #{slot}",
+    "hint": "Choose who you want to compare",
+    "locked": "Available once you choose character #1",
+    "lockedButton": "Locked",
+    "choose": "Choose character",
+    "choosing": "Choose in the panel",
+    "editing": "Choose who replaces them. Results update once you confirm.",
+    "change": "Change character #{slot}",
+    "tag": "#{slot}"
+  },
+  "episodes": {
+    "all": "Episodes · {count}",
+    "only": "Only #{slot} · {count}",
+    "emptyOnly": "{name} has no episodes without {other}",
+    "listLabel": "Episodes: {title}",
+    "errorTitle": "We couldn't load the episodes",
+    "count": "{count, plural, one {# episode} other {# episodes}}"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "home": "Epimultiverse, go to home",
+    "tools": "Preferences",
+    "sound": "Music",
+    "settings": "Settings"
+  },
+  "motion": {
+    "label": "Reduce motion"
+  },
+  "network": {
+    "offline": "You're offline. You can keep browsing what's already loaded."
+  },
+  "footer": {
+    "data": "Data: <api>The Rick and Morty API</api>",
+    "author": "Design and development: <linkedin>Marina Ziembar</linkedin> · 2026",
+    "repo": "Code on GitHub",
+    "linkedin": "(on LinkedIn)"
+  },
+  "manifest": {
+    "shortName": "Epimultiverse"
+  },
+  "offline": {
+    "unavailableTitle": "This page isn't available offline yet",
+    "unavailableDescription": "It'll load on its own when you're back online.",
+    "pageTitle": "Offline",
+    "pageDescription": "This page isn't available offline yet. Try again when you're back online.",
+    "retry": "Try again",
+    "home": "Go to compare characters",
+    "searchUnavailable": "This search isn't available offline yet"
+  },
+  "update": {
+    "message": "A new version of Epimultiverse is available.",
+    "reload": "Reload"
+  },
+  "stepper": {
+    "label": "Steps",
+    "step1": "Character #1",
+    "step2": "Character #2",
+    "step3": "Shared episodes",
+    "done": "(done)",
+    "status": "Step {current} of 3: {name}"
+  },
+  "shared": {
+    "title": "Shared episodes · {count}",
+    "pair": "{first} ∩ {second}",
+    "waitingTitle": "Shared episodes",
+    "waitingDescription": "They show up once you choose both characters.",
+    "emptyCount": "0 shared episodes",
+    "emptyTitle": "They never met",
+    "emptyDescription": "{first} and {second} don't share any episode. Try changing one of them.",
+    "change": "Change #{slot}"
+  },
+  "tabs": {
+    "label": "Episodes",
+    "character": "Character",
+    "shared": "Shared"
+  },
+  "search": {
+    "label": "Search by name",
+    "placeholder": "Search by name…",
+    "statusLabel": "Filter by status",
+    "all": "All",
+    "found": "{count, plural, =0 {No characters found} one {# character found} other {# characters found}}",
+    "noResultsTitle": "We couldn't find characters with that name in this universe",
+    "noResultsDescription": "Try another name or change the status.",
+    "clear": "Clear search",
+    "clearText": "Clear text",
+    "minLength": "Type at least 3 characters to search.",
+    "filterButton": "Filter by status",
+    "filterButtonActive": "Filter by status: {status}"
+  }
+}

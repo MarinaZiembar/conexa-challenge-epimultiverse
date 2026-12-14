@@ -1,0 +1,54 @@
+.home-hero {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(12rem, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  min-height: 100dvh;
+  padding: 5.5rem 1rem 2.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.home-hero > .home-hero__cta,
+.home-hero > .home-backdrop {
+  pointer-events: auto;
+}
+
+.wordmark.home-hero__title {
+  width: 100%;
+  font-size: min(calc((100vw - 2rem) / 11.2), 9.5rem);
+  line-height: 0.9;
+  text-align: center;
+}
+
+.home-hero__stage {
+  display: grid;
+  place-items: center;
+  width: min(100%, 37.5rem);
+  aspect-ratio: 600 / 330;
+  align-self: center;
+}
+
+.home-hero__subtitle {
+  max-width: 48rem;
+  margin: 0;
+  color: #ffffff;
+  width: 100%;
+  font-size: clamp(0.75rem, 1.6vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    min-height: 0;
+    height: 100dvh;
+    padding-top: 4.5rem;
+  }
+}

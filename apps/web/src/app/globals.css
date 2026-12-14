@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-acid-green: #cdff65;
+  --color-ink: #333333;
+  --color-grass: #3fb51f;
+  --color-forest: #145a1a;
+  --color-electric-blue: #013ff6;
+  --color-space: #06080c;
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --radius-window: 2.5rem;
+  --color-panel: rgb(255 255 255 / 0.2);
+  --color-panel-border: rgb(255 255 255 / 0.5);
+  --color-row: rgb(255 255 255 / 0.65);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+}
+
+:root {
+  --focus-ring: 0 0 0 3px var(--color-ink), 0 0 0 6px var(--color-acid-green);
+}
+
+:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+html[data-experience='entering'] body,
+html[data-experience='leaving'] body {
+  pointer-events: none;
+}
+
+.experience-fade {
+  transition: opacity 400ms ease;
+}
+
+html[data-experience='entering'] .experience-fade,
+html[data-experience='leaving'] .experience-fade {
+  opacity: 0;
+}
+
+.app-header,
+.app-footer {
+  transition: opacity 500ms ease;
+}
+
+html[data-experience='entering'] .app-header,
+html[data-experience='entering'] .app-footer {
+  opacity: 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}

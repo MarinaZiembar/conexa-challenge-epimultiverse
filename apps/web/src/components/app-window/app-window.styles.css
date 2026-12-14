@@ -1,0 +1,36 @@
+.app-window {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-window);
+  background: var(--color-grass);
+  isolation: isolate;
+}
+
+.app-window__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.app-window__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .app-window__content {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .app-window__content {
+    padding-inline: 2rem;
+  }
+}

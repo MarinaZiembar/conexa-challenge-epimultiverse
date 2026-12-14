@@ -1,0 +1,44 @@
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.app-header[data-home='true'] {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  justify-content: flex-end;
+}
+
+.app-header__home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  color: var(--color-acid-green);
+  text-decoration: none;
+}
+
+.wordmark.app-header__wordmark {
+  margin: 0;
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+  line-height: 1;
+}
+
+.app-header__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .app-header {
+    padding: 0.5rem 2rem;
+  }
+}

@@ -85,6 +85,13 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - `useEpisodeComparison()`: lee los dos personajes del store, pide la unión de sus episodios en un solo request y devuelve las tres listas con los datos de cada episodio (`S01E01`, nombre, fecha) más `status` (`idle` | `loading` | `error` | `success`) y `refetch`.
 - Queda en `idle` y no hace requests mientras falte alguno de los dos personajes.
 
+### Secciones de episodios
+
+- `EpisodesBoard` muestra tres `EpisodeSection` con el mismo componente y distinta variante: `onlyA` ("Sólo #1"), `shared` (al centro y destacada) y `onlyB` ("Sólo #2"). En pantallas angostas quedan apiladas en ese orden.
+- Cada sección es una región con su título y contador, anuncia la cantidad con `aria-live` y tiene estados: esperando selección, cargando (skeletons), vacío con un mensaje propio y error con "Reintentar".
+- `EpisodeList` / `EpisodeItem`: código (`S01E01`), nombre y fecha de emisión. Las listas largas tienen scroll interno y el contenedor recibe foco para poder recorrerlo con teclado.
+- En `/compare`, el tablero ocupa el lugar del panel selector mientras está cerrado.
+
 ### Estado
 
 - **Zustand** (`src/store/selection.store.ts`): personajes elegidos (`character1`, `character2`) y estado del panel selector (`activeSlot`, `isPanelOpen`). Acciones `select`, `clear`, `swap`, `open` y `close`. No permite el mismo personaje en los dos slots y, al elegir el #1, abre el panel para el #2.

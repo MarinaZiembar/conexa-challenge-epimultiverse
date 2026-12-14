@@ -29,6 +29,11 @@ describe('CompareScreen', () => {
 
     expect(screen.getByRole('heading', { name: 'Character 12' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(
+      await within(
+        screen.getByRole('region', { name: 'Character 11 y Character 12' }),
+      ).findAllByRole('listitem'),
+    ).toHaveLength(1);
   });
 
   it('reopens the panel to edit a chosen character', async () => {

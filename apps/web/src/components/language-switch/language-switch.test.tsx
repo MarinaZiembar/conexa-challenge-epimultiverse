@@ -13,6 +13,19 @@ jest.mock('@/i18n/navigation', () => ({
 
 beforeEach(() => mockReplace.mockClear());
 
+afterEach(() => {
+  Reflect.deleteProperty(document, 'startViewTransition');
+  delete document.documentElement.dataset.reducedMotion;
+});
+
+const mockViewTransitions = () => {
+  const start = jest.fn((update: () => Promise<void>) => {
+    void update();
+  });
+  Object.defineProperty(document, 'startViewTransition', { configurable: true, value: start });
+  return start;
+};
+
 describe('LanguageSwitch', () => {
   it('is a labelled group with one pressed option per language', () => {
     render(<LanguageSwitch />);
@@ -30,6 +43,23 @@ describe('LanguageSwitch', () => {
   it('switches to English keeping the current page', async () => {
     render(<LanguageSwitch />);
     await userEvent.click(screen.getByRole('button', { name: 'EN English' }));
+    expect(mockReplace).toHaveBeenCalledWith('/compare', { locale: 'en', scroll: false });
+  });
+
+  it('wraps the language change in a View Transition when the browser supports it', async () => {
+    const start = mockViewTransitions();
+    render(<LanguageSwitch />);
+    await userEvent.click(screen.getByRole('button', { name: 'EN English' }));
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(mockReplace).toHaveBeenCalledWith('/compare', { locale: 'en', scroll: false });
+  });
+
+  it('changes the language without a transition when motion is reduced', async () => {
+    const start = mockViewTransitions();
+    document.documentElement.dataset.reducedMotion = 'true';
+    render(<LanguageSwitch />);
+    await userEvent.click(screen.getByRole('button', { name: 'EN English' }));
+    expect(start).not.toHaveBeenCalled();
     expect(mockReplace).toHaveBeenCalledWith('/compare', { locale: 'en', scroll: false });
   });
 

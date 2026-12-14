@@ -33,12 +33,11 @@ describe('HomeHero', () => {
     expect(screen.getByRole('link', { name: 'Comenzar' })).toHaveAttribute('href', '/compare');
   });
 
-  it('describes the 3D scene in text and hides the decorative portal', () => {
+  it('describes the 3D scene in text', () => {
     render(<HomeHero />, { wrapper });
     expect(
       screen.getByText(/Una pistola de portales flota en el espacio/i, { exact: false }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId('hero-portal')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('is translated and has no accessibility violations', async () => {

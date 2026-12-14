@@ -1,16 +1,13 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from '../../../test/axe';
-import { mockMatchMedia } from '../../../test/match-media';
-import { render } from '../../../test/render';
-import { createQueryWrapper } from '../../../test/render-with-query';
+import { mockMatchMedia, mockViewport } from '../../../test/match-media';
+import { renderWithProviders } from '../../../test/render-with-providers';
 import { CompareScreen } from './compare-screen';
 import { useSelectionStore } from '@/store/selection.store';
 
-const renderScreen = (locale: 'es' | 'en' = 'es') => {
-  const { Wrapper } = createQueryWrapper();
-  return render(<CompareScreen />, { wrapper: Wrapper, locale });
-};
+const renderScreen = (locale: 'es' | 'en' = 'es') =>
+  renderWithProviders(<CompareScreen />, { locale });
 
 const column = (name: string) => screen.getByRole('region', { name });
 
@@ -28,6 +25,8 @@ beforeEach(() => {
 });
 
 describe('CompareScreen · desktop', () => {
+  beforeEach(() => mockViewport('desktop'));
+
   it('starts with #1 to choose, the shared column waiting and #2 locked', () => {
     renderScreen();
 
@@ -166,25 +165,26 @@ describe('CompareScreen · mobile', () => {
   });
 
   it('opens on the shared tab when both characters are chosen', async () => {
-    act(() => {
-      useSelectionStore.getState().select(1, {
-        id: 11,
-        name: 'Rick',
-        status: 'alive',
-        species: 'Human',
-        image: 'https://rickandmortyapi.com/api/character/avatar/11.jpeg',
-        episodeIds: [1],
-      });
-      useSelectionStore.getState().select(2, {
-        id: 12,
-        name: 'Morty',
-        status: 'alive',
-        species: 'Human',
-        image: 'https://rickandmortyapi.com/api/character/avatar/12.jpeg',
-        episodeIds: [1, 2],
-      });
+    const { container } = renderWithProviders(<CompareScreen />, {
+      selection: {
+        character1: {
+          id: 11,
+          name: 'Rick',
+          status: 'alive',
+          species: 'Human',
+          image: 'https://rickandmortyapi.com/api/character/avatar/11.jpeg',
+          episodeIds: [1],
+        },
+        character2: {
+          id: 12,
+          name: 'Morty',
+          status: 'alive',
+          species: 'Human',
+          image: 'https://rickandmortyapi.com/api/character/avatar/12.jpeg',
+          episodeIds: [1, 2],
+        },
+      },
     });
-    const { container } = renderScreen();
 
     expect(screen.getByRole('tab', { name: 'En común' })).toHaveAttribute('aria-selected', 'true');
     expect(

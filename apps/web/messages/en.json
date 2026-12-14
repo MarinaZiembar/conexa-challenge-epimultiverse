@@ -12,7 +12,8 @@
   "home": {
     "start": "Start",
     "subtitle": "Compare which episodes two characters from the Rick and Morty multiverse share",
-    "sceneDescription": "Illustration: a portal gun floats in space with green liquid swirling inside its chamber."
+    "sceneDescription": "Illustration: a portal gun floats in space with green liquid swirling inside its chamber.",
+    "loading": "Loading the scene"
   },
   "language": {
     "label": "Language",
@@ -93,8 +94,9 @@
   },
   "footer": {
     "data": "Data: <api>The Rick and Morty API</api>",
-    "author": "Design and development: Marina Ziembar · 2026",
-    "repo": "Code on GitHub"
+    "author": "Design and development: <linkedin>Marina Ziembar</linkedin> · 2026",
+    "repo": "Code on GitHub",
+    "linkedin": "(on LinkedIn)"
   },
   "manifest": {
     "shortName": "Epimultiverse"

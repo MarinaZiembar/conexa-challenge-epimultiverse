@@ -14,7 +14,6 @@ export function HomeHero() {
       <HomeBackdrop />
       <Wordmark as="h1" className="home-hero__title experience-fade" />
       <div className="home-hero__stage" data-testid="hero-stage">
-        <div className="home-hero__portal" aria-hidden="true" data-testid="hero-portal" />
         <VisuallyHidden>{t('sceneDescription')}</VisuallyHidden>
       </div>
       <p className="home-hero__subtitle experience-fade">{t('subtitle')}</p>

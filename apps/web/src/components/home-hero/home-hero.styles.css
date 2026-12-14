@@ -33,45 +33,16 @@
   align-self: center;
 }
 
-html:has(.home-backdrop[data-ready='true']) .home-hero__portal,
-html[data-experience='leaving'] .home-hero__portal {
-  opacity: 0;
-}
-
-.home-hero__portal {
-  transition: opacity 600ms ease;
-  width: clamp(6rem, 22vw, 9rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, var(--color-acid-green) 0 14%, transparent 15%),
-    conic-gradient(
-      from 40deg,
-      var(--color-forest),
-      var(--color-grass),
-      var(--color-acid-green),
-      var(--color-grass),
-      var(--color-forest),
-      var(--color-grass),
-      var(--color-acid-green),
-      var(--color-forest)
-    );
-  box-shadow:
-    0 0 1.5rem 0.5rem rgb(205 255 101 / 0.45),
-    0 0 5rem 1.5rem rgb(63 181 31 / 0.35);
-}
-
 .home-hero__subtitle {
   max-width: 48rem;
   margin: 0;
   color: #ffffff;
   width: 100%;
   font-size: clamp(0.75rem, 1.6vw, 1.125rem);
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   line-height: 1.5;
   text-align: center;
-  text-transform: uppercase;
 }
 
 @media (min-width: 1024px) {

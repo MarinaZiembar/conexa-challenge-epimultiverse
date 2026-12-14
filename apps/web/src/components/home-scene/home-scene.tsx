@@ -6,7 +6,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { PMREMGenerator, type Object3D } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Aberration } from './aberration';
-import { REST_POSITION } from './camera-path';
+import { CAMERA_FOV, restPosition } from './camera-path';
 import { CameraRig, type CameraMode } from './camera-rig';
 import { Nebula } from './nebula';
 import { PortalGun } from './portal-gun';
@@ -79,7 +79,9 @@ export default function HomeScene({
     setTimeout(() => setMonitoring(true), PERFORMANCE_WARMUP);
   }, [onReady]);
   const portalRef = useRef<Object3D | null>(null);
-  const start = mode === 'leaving' ? undefined : REST_POSITION.toArray();
+  const [start] = useState(() =>
+    mode === 'leaving' ? undefined : restPosition(window.innerWidth / window.innerHeight).toArray(),
+  );
 
   return (
     <Canvas
@@ -87,7 +89,7 @@ export default function HomeScene({
       aria-hidden="true"
       dpr={config.dpr}
       frameloop={config.frameloop}
-      camera={{ fov: 30, near: 0.001, far: 40, position: start }}
+      camera={{ fov: CAMERA_FOV, near: 0.001, far: 40, position: start }}
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
       onCreated={prepareRenderer}
     >

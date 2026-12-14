@@ -31,7 +31,7 @@ Detalle técnico de cada parte de la app. El resumen está en el [README](../REA
   - Desktop (≥ 1024 px): tres columnas. `SlotColumn` #1 · `SharedColumn` · `SlotColumn` #2. El `CharacterPicker` se abre sobre la columna central y la derecha, como diálogo modal con foco atrapado; al cerrarlo, el foco vuelve a donde estaba.
   - `SlotColumn`: vacío, bloqueado (#2 antes del #1), eligiendo, fijo (`SlotCard` con un único botón para cambiar el personaje) y editando (lista en gris hasta confirmar). Debajo, `SlotEpisodes`: todos los episodios del personaje o, con los dos elegidos, sólo los episodios sin el otro ("Sólo #n").
   - `SharedColumn`: esperando, cargando, lista de episodios en común (verde ácido) o "Nunca coincidieron" con atajos para cambiar #1 o #2.
-  - Mobile y tablet (< 1024 px): `MiniSlots` (avatares con el botón de cambiar y ∩), `EpisodeTabs` (#1 · En común · #2, `role="tablist"` con flechas) y el selector a pantalla completa.
+  - Mobile y tablet (< 1024 px): `MiniSlots` (avatares con el botón de cambiar y +), `EpisodeTabs` (#1 · En común · #2, `role="tablist"` con flechas) y el selector a pantalla completa.
 - **Estados reutilizables**: `ErrorState` (mensaje traducido + Reintentar), `OfflineNotice`, `EmptyState` de `@epimultiverse/ui` y skeletons con el tamaño final de cards y filas (`EpisodeListSkeleton`), para no generar saltos de layout.
 - **Tipografía**: Unbounded self-hosted con `next/font/local` (`src/app/fonts`), `display: swap` y fallback ajustado.
 - **Métricas** (Lighthouse mobile): LCP 1,1 s y CLS 0 en `/es`; LCP 1,1 s y CLS 0,031 en `/es/compare`.

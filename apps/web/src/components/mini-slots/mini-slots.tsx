@@ -24,7 +24,7 @@ export function MiniSlots() {
     <div className="mini-slots">
       <MiniSlot slot={1} />
       <span className="mini-slots__symbol" aria-hidden="true">
-        ∩
+        +
       </span>
       <MiniSlot slot={2} />
     </div>

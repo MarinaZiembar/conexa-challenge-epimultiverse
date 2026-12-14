@@ -9,7 +9,7 @@ import { NetworkStatus } from '@/components/network-status';
 import { SkipLink } from '@/components/skip-link';
 import { UpdatePrompt } from '@/components/update-prompt';
 import { routing } from '@/i18n/routing';
-import { sharingMetadata, siteUrl } from '@/shared/lib/seo';
+import { NO_INDEX, sharingMetadata, siteUrl } from '@/shared/lib/seo';
 import { AppProviders } from '@/shared/providers/app-providers';
 import '../globals.css';
 
@@ -40,6 +40,7 @@ export async function generateMetadata({
     title: { default: appName, template: `%s · ${appName}` },
     description,
     applicationName: appName,
+    robots: NO_INDEX,
     manifest: `/${locale}/manifest.webmanifest`,
     appleWebApp: { capable: true, title: appName, statusBarStyle: 'black-translucent' },
     icons: {

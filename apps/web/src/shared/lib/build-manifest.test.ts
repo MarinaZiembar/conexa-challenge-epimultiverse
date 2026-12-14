@@ -1,14 +1,14 @@
-import en from '../../../messages/en.json';
-import es from '../../../messages/es.json';
 import { buildManifest } from './build-manifest';
+import en from '@/i18n/messages/en.json';
+import es from '@/i18n/messages/es.json';
 
 type Namespace = Record<string, string>;
 
 jest.mock('next-intl/server', () => ({
   getTranslations: async ({ locale, namespace }: { locale: 'es' | 'en'; namespace: string }) => {
     const messages = {
-      es: jest.requireActual('../../../messages/es.json'),
-      en: jest.requireActual('../../../messages/en.json'),
+      es: jest.requireActual('@/i18n/messages/es.json'),
+      en: jest.requireActual('@/i18n/messages/en.json'),
     };
     const section = messages[locale][namespace] as Namespace;
     return (key: string) => section[key];

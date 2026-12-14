@@ -4,6 +4,7 @@ import { ReloadButton } from '@/components/reload-button';
 import { MAIN_ID } from '@/components/skip-link';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import './page.styles.css';
 
 type OfflinePageProps = {
   params: Promise<{ locale: Locale }>;
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: OfflinePageProps): Promise<Me
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'offline' });
 
-  return { title: t('pageTitle'), robots: { index: false } };
+  return { title: t('pageTitle') };
 }
 
 export default async function OfflinePage({ params }: OfflinePageProps) {
@@ -22,19 +23,12 @@ export default async function OfflinePage({ params }: OfflinePageProps) {
   const t = await getTranslations({ locale, namespace: 'offline' });
 
   return (
-    <main
-      id={MAIN_ID}
-      tabIndex={-1}
-      className="grid flex-1 place-content-center gap-6 bg-space px-6 pt-24 pb-10 text-center"
-    >
-      <h1 className="text-3xl font-bold text-acid-green uppercase">{t('pageTitle')}</h1>
-      <p className="mx-auto max-w-md text-sm">{t('pageDescription')}</p>
-      <div className="flex flex-wrap justify-center gap-3">
+    <main id={MAIN_ID} tabIndex={-1} className="offline-page">
+      <h1 className="offline-page__title">{t('pageTitle')}</h1>
+      <p className="offline-page__text">{t('pageDescription')}</p>
+      <div className="offline-page__actions">
         <ReloadButton>{t('retry')}</ReloadButton>
-        <Link
-          href="/compare"
-          className="inline-flex min-h-11 items-center rounded-full border-2 border-acid-green px-6 text-sm font-semibold text-acid-green uppercase"
-        >
+        <Link href="/compare" className="offline-page__link">
           {t('home')}
         </Link>
       </div>

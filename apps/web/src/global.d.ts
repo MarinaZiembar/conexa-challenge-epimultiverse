@@ -1,4 +1,4 @@
-import type messages from '../messages/es.json';
+import type messages from './i18n/messages/es.json';
 import type { routing } from './i18n/routing';
 
 declare module 'next-intl' {

@@ -33,7 +33,7 @@ pnpm install       # instala todo el monorepo y los git hooks
 pnpm dev           # http://localhost:3000 → redirige a /es
 ```
 
-No hace falta ninguna variable de entorno. `NEXT_PUBLIC_SITE_URL` es opcional: define la URL absoluta de la metadata, `robots.txt` y el sitemap.
+No hace falta ninguna variable de entorno. `NEXT_PUBLIC_SITE_URL` es opcional: define la URL absoluta de la metadata y de las imágenes para compartir.
 
 ### Comandos
 
@@ -74,7 +74,6 @@ Los tests end-to-end con Playwright son parte de la épica de QA ([CCE-4](https:
 
 ```
 apps/web/                     App Next.js (Vercel, Root Directory = apps/web)
-  messages/{es,en}.json       Textos de la app
   public/                     Favicon, íconos, OG image, modelo 3D y audio
   src/
     app/[locale]/             Rutas por idioma: home, compare, ~offline y manifest
@@ -84,7 +83,7 @@ apps/web/                     App Next.js (Vercel, Root Directory = apps/web)
       episodes/               API, adapter, hooks y domain/ (compareEpisodes)
     shared/                   hooks, lib (http, query client, seo), providers y shader del portal
     store/                    Zustand: selección y experiencia 3D
-    i18n/                     Configuración de next-intl
+    i18n/                     Configuración de next-intl y textos (messages/{es,en}.json)
     proxy.ts                  Detección de idioma
     sw.ts                     Service worker (Serwist)
   test/                       Utilidades de test, MSW y tests de integración
@@ -159,7 +158,7 @@ Estrategia completa y utilidades en [`docs/testing.md`](docs/testing.md).
 - ✅ Español e inglés con switch accesible.
 - ✅ Accesibilidad WCAG 2.2 AA.
 - ✅ PWA instalable y offline.
-- ✅ OpenGraph image, favicon, `robots.txt` y sitemap.
+- ✅ OpenGraph image y favicon. La web no se indexa en buscadores (`robots.txt`, meta `noindex` y `X-Robots-Tag`).
 
 **Nice to have**
 

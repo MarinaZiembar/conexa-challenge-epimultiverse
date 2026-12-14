@@ -69,7 +69,7 @@ describe('CharacterPicker', () => {
       name: 'Personajes disponibles para el #2',
     });
     expect(
-      within(group).getByRole('radio', { name: /Character 11, .*Ya es el #1/ }),
+      within(group).getByRole('radio', { name: /Character 11, .*Ya seleccionado como #1/ }),
     ).toHaveAttribute('aria-disabled', 'true');
   });
 

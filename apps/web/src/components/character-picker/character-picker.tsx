@@ -81,7 +81,7 @@ export function CharacterPicker({ slot }: CharacterPickerProps) {
             label={`Personajes disponibles para el #${slot}`}
             selectedId={current?.id}
             disabledId={other?.id}
-            disabledReason={`Ya es el #${slot === 1 ? 2 : 1}`}
+            disabledReason={`Ya seleccionado como #${slot === 1 ? 2 : 1}`}
             onSelect={(character) => select(slot, character)}
           />
         )}

@@ -92,6 +92,12 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - `EpisodeList` / `EpisodeItem`: código (`S01E01`), nombre y fecha de emisión. Las listas largas tienen scroll interno y el contenedor recibe foco para poder recorrerlo con teclado.
 - En `/compare`, el tablero ocupa el lugar del panel selector mientras está cerrado.
 
+### Validaciones de selección
+
+- Con 0 o 1 personaje elegido no se muestra ninguna lista ni se pide `/episode`: en su lugar aparece `SelectionGuide`, con el progreso (✓ elegido / ○ pendiente), un botón para abrir el selector del slot que falta y el mensaje de lo que falta anunciado con `aria-live`.
+- Un mismo personaje no puede quedar en los dos slots: el store lo ignora y en el selector la card aparece deshabilitada con "Ya seleccionado como #n".
+- Cada slot tiene un botón para quitar el personaje; al quitarlo, el tablero vuelve a la guía.
+
 ### Estado
 
 - **Zustand** (`src/store/selection.store.ts`): personajes elegidos (`character1`, `character2`) y estado del panel selector (`activeSlot`, `isPanelOpen`). Acciones `select`, `clear`, `swap`, `open` y `close`. No permite el mismo personaje en los dos slots y, al elegir el #1, abre el panel para el #2.

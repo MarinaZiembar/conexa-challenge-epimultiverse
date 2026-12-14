@@ -28,9 +28,23 @@ Challenge técnico Front-end (Next.js + TypeScript) construido con datos de [The
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict)
 - **Tailwind CSS 4** con los tokens del diseño en `apps/web/src/app/globals.css`
 - **Unbounded** como tipografía, servida localmente con Fontsource (funciona offline)
-- **Jest + React Testing Library**, con **Babel** como transformador de los tests (Next sigue compilando con SWC)
+- **Jest + React Testing Library**, con **Babel** como transformador de los tests
 - **ESLint + Prettier**, con complejidad máxima de 10 por función
-- **Husky + lint-staged** en el pre-commit
+- **Husky + lint-staged + commitlint** en los git hooks
+
+### Babel y SWC
+
+La configuración de Babel está en `babel.config.js`, en la raíz del monorepo, y sólo la usan Jest (`babel-jest` con `rootMode: 'upward'`) y los paquetes de `packages/`. En `apps/web` no hay `.babelrc` ni `babel.config.js` a propósito: así Next sigue compilando con SWC, que es más rápido y necesario para `next/font`.
+
+### ESLint
+
+Además de las reglas de Next (`core-web-vitals` y `typescript`):
+
+- `jsx-a11y` en modo strict
+- Reglas con tipos: `no-floating-promises`, `no-misused-promises` y `consistent-type-imports`
+- `import/order` alfabético
+- `testing-library` y `jest-dom` en los archivos de test
+- `complexity` máxima de 10 y `no-console` (salvo `warn` y `error`)
 
 ## Estructura
 
@@ -54,14 +68,16 @@ components/wordmark/
   wordmark.test.tsx
 ```
 
-## Pre-commit
+## Git hooks
 
-Antes de cada commit se ejecuta, sólo sobre los archivos modificados:
+**pre-commit**: sólo sobre los archivos modificados, en este orden:
 
 1. Chequeo de tipos de TypeScript
-2. ESLint
+2. ESLint (cualquier error o warning frena el commit)
 3. Los tests relacionados con esos archivos (`jest --findRelatedTests`)
 4. Prettier
+
+**commit-msg**: commitlint valida que el mensaje siga Conventional Commits (`tipo(CCE-n): descripción`).
 
 ## Git flow
 

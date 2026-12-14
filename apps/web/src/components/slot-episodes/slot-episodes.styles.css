@@ -1,0 +1,61 @@
+.slot-episodes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 0;
+  color: var(--color-ink);
+}
+
+.slot-episodes__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+.slot-episodes__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.slot-episodes__filter {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.slot-episodes__option {
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.slot-episodes__option[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-acid-green);
+}
+
+.slot-episodes__empty {
+  padding: 2rem 1rem;
+}
+
+.slot-episodes__empty .ui-empty-state__title {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-transform: none;
+}

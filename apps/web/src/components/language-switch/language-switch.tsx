@@ -2,6 +2,7 @@
 
 import { VisuallyHidden } from '@epimultiverse/ui';
 import { useLocale, useTranslations } from 'next-intl';
+import { Fragment } from 'react';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import './language-switch.styles.css';
@@ -20,18 +21,24 @@ export function LanguageSwitch() {
 
   return (
     <div className="language-switch" role="group" aria-label={t('label')}>
-      {routing.locales.map((option) => (
-        <button
-          key={option}
-          type="button"
-          lang={option}
-          aria-pressed={option === locale}
-          className="language-switch__option"
-          onClick={() => change(option)}
-        >
-          {option.toUpperCase()}
-          <VisuallyHidden> {t(option)}</VisuallyHidden>
-        </button>
+      {routing.locales.map((option, index) => (
+        <Fragment key={option}>
+          {index > 0 && (
+            <span className="language-switch__separator" aria-hidden="true">
+              |
+            </span>
+          )}
+          <button
+            type="button"
+            lang={option}
+            aria-pressed={option === locale}
+            className="language-switch__option"
+            onClick={() => change(option)}
+          >
+            {option.toUpperCase()}
+            <VisuallyHidden> {t(option)}</VisuallyHidden>
+          </button>
+        </Fragment>
       ))}
     </div>
   );

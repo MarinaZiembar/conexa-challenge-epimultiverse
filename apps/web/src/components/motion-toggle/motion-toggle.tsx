@@ -18,7 +18,7 @@ export function MotionToggle() {
       <span className="motion-toggle__track" aria-hidden="true">
         <span className="motion-toggle__thumb" />
       </span>
-      {t('label')}
+      <span className="motion-toggle__label">{t('label')}</span>
     </button>
   );
 }

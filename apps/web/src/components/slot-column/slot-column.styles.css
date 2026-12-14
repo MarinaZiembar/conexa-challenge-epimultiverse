@@ -1,0 +1,31 @@
+.slot-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 1rem;
+  border: 1.5px solid var(--color-panel-border);
+  border-radius: 1.75rem;
+  background: var(--color-panel);
+}
+
+.slot-column__hint {
+  margin: 0;
+  padding: 0 0.5rem;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.slot-column__episodes {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slot-column[data-editing='true'] .slot-column__episodes {
+  filter: grayscale(1);
+}

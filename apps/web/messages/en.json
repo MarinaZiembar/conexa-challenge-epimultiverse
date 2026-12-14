@@ -9,7 +9,8 @@
     "retry": "Try again"
   },
   "home": {
-    "start": "Start"
+    "start": "Start",
+    "subtitle": "Compare which episodes two characters from the Rick and Morty multiverse share"
   },
   "language": {
     "label": "Language",
@@ -42,10 +43,12 @@
   },
   "picker": {
     "title": "Choose character #{slot}",
+    "changeTitle": "Change character #{slot}",
     "close": "Close picker",
     "list": "Characters available for #{slot}",
     "pagination": "Character pagination for #{slot}",
-    "alreadySelected": "Already selected as #{slot}",
+    "alreadySelected": "Already #{slot}",
+    "current": "Current",
     "count": "{count, plural, one {# character} other {# characters}}",
     "errorTitle": "We couldn't load the characters",
     "errorDescription": "Check your connection and try again."
@@ -54,30 +57,24 @@
     "title": "Character #{slot}",
     "hint": "Choose who you want to compare",
     "locked": "Available once you choose character #1",
+    "lockedButton": "Locked",
     "choose": "Choose character",
-    "choosing": "Choosing…",
+    "choosing": "Choose in the panel",
+    "editing": "Choose who replaces them. Results update once you confirm.",
     "change": "Change character #{slot}",
-    "remove": "Remove character #{slot}"
-  },
-  "guide": {
-    "title": "Choose two characters to compare",
-    "missingBoth": "Characters #1 and #2 are still missing.",
-    "missingOne": "Character #{slot} is still missing.",
-    "done": "Character #{slot}: {name}",
-    "pending": "Choose character #{slot}",
-    "doneStatus": "(done)",
-    "pendingStatus": "(pending)",
-    "choose": "Choose character #{slot}"
+    "remove": "Remove character #{slot}",
+    "tag": "#{slot}"
   },
   "episodes": {
-    "onlyTitle": "Only {name}",
-    "sharedTitle": "{first} & {second}",
-    "onlyEmpty": "{name} has no episodes without {other}",
-    "sharedEmpty": "These characters never shared an episode",
-    "count": "{count, plural, one {# episode} other {# episodes}}",
-    "announcement": "{title}: {count, plural, one {# episode} other {# episodes}}",
+    "all": "Episodes · {count}",
+    "only": "Only #{slot} · {count}",
+    "filterLabel": "Episodes of {name}",
+    "filterOnly": "Only",
+    "filterAll": "All",
+    "emptyOnly": "{name} has no episodes without {other}",
     "listLabel": "Episodes: {title}",
-    "errorTitle": "We couldn't load the episodes"
+    "errorTitle": "We couldn't load the episodes",
+    "count": "{count, plural, one {# episode} other {# episodes}}"
   },
   "a11y": {
     "skipToContent": "Skip to content"
@@ -93,8 +90,9 @@
     "offline": "You're offline. You can keep browsing what's already loaded."
   },
   "footer": {
-    "data": "Data from <api>The Rick and Morty API</api>",
-    "challenge": "Technical challenge for Client X"
+    "data": "Data: <api>The Rick and Morty API</api>",
+    "author": "Design and development: Marina Ziembar · 2026",
+    "repo": "Code on GitHub"
   },
   "manifest": {
     "shortName": "Epimultiverse"
@@ -110,5 +108,31 @@
   "update": {
     "message": "A new version of Epimultiverse is available.",
     "reload": "Reload"
+  },
+  "stepper": {
+    "label": "Steps",
+    "step1": "Character #1",
+    "step2": "Character #2",
+    "step3": "Shared episodes",
+    "done": "(done)",
+    "status": "Step {current} of 3: {name}"
+  },
+  "summary": {
+    "text": "{first} ⟷ {second}: {onlyA} only {first} · {shared} together · {onlyB} only {second}"
+  },
+  "shared": {
+    "title": "Shared episodes · {count}",
+    "pair": "{first} ∩ {second}",
+    "waitingTitle": "Shared episodes",
+    "waitingDescription": "They show up once you choose both characters.",
+    "emptyCount": "0 shared episodes",
+    "emptyTitle": "They never met",
+    "emptyDescription": "{first} and {second} don't share any episode. Try changing one of them.",
+    "change": "Change #{slot}"
+  },
+  "tabs": {
+    "label": "Episodes",
+    "character": "Character",
+    "shared": "Shared"
   }
 }

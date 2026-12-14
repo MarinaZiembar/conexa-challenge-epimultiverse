@@ -9,6 +9,7 @@ export type CharacterGridProps = {
   selectedId?: number;
   disabledId?: number;
   disabledReason?: string;
+  checkedLabel?: string;
   onSelect: (character: Character) => void;
 };
 
@@ -27,6 +28,7 @@ export function CharacterGrid({
   selectedId,
   disabledId,
   disabledReason,
+  checkedLabel,
   onSelect,
 }: CharacterGridProps) {
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
@@ -53,6 +55,7 @@ export function CharacterGrid({
           checked={character.id === selectedId}
           disabled={character.id === disabledId}
           disabledReason={disabledReason}
+          checkedLabel={checkedLabel}
           tabIndex={index === focusIndex ? 0 : -1}
           buttonRef={(element) => {
             cards.current[index] = element;

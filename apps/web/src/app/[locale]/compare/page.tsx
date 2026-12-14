@@ -31,7 +31,7 @@ export default async function ComparePage({ params }: ComparePageProps) {
     <>
       <main id={MAIN_ID} tabIndex={-1} className="flex flex-1 flex-col px-3 sm:px-6 lg:min-h-0">
         <h1 className="sr-only">{t('compareTitle')}</h1>
-        <div className="flex-1 rounded-window bg-grass p-3 sm:p-6 lg:min-h-0">
+        <div className="flex-1 rounded-window bg-grass p-4 sm:p-6 lg:min-h-0 lg:px-8">
           <CompareScreen />
         </div>
       </main>

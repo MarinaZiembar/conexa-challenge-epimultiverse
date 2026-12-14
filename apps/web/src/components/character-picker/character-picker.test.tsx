@@ -89,7 +89,7 @@ describe('CharacterPicker', () => {
       name: 'Personajes disponibles para el #2',
     });
     expect(
-      within(group).getByRole('radio', { name: /Character 11, .*Ya seleccionado como #1/ }),
+      within(group).getByRole('radio', { name: /Character 11, .*Ya es el #1/ }),
     ).toHaveAttribute('aria-disabled', 'true');
   });
 
@@ -143,5 +143,38 @@ describe('CharacterPicker', () => {
 
     act(() => onlineManager.setOnline(true));
     expect(await screen.findByRole('radio', { name: /Character 11,/ })).toBeInTheDocument();
+  });
+
+  it('keeps the focus inside the dialog and gives it back when closing', async () => {
+    const opener = document.createElement('button');
+    opener.textContent = 'Abrir';
+    document.body.append(opener);
+    opener.focus();
+
+    const { Wrapper } = createQueryWrapper();
+    const { unmount } = render(<CharacterPicker slot={1} />, { wrapper: Wrapper });
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog).toHaveFocus();
+    await screen.findByRole('radio', { name: /Character 11,/ });
+
+    await userEvent.tab({ shift: true });
+    expect(screen.getByRole('button', { name: 'Página siguiente' })).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Cerrar selector' })).toHaveFocus();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar selector' }));
+    expect(useSelectionStore.getState().isPanelOpen).toBe(false);
+    unmount();
+    expect(opener).toHaveFocus();
+    opener.remove();
+  });
+
+  it('is titled "Cambiar" when the slot already has a character', async () => {
+    act(() => useSelectionStore.getState().select(1, makeCharacter(11)));
+    act(() => useSelectionStore.getState().open(1));
+    renderPicker();
+    expect(screen.getByRole('dialog', { name: 'Cambiar personaje #1' })).toBeInTheDocument();
+    expect(await screen.findByRole('radio', { name: /Character 11, .*Actual/ })).toBeChecked();
   });
 });

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import '@fontsource-variable/unbounded';
+import { unbounded } from '../fonts';
 import { AppHeader } from '@/components/app-header';
 import { NetworkStatus } from '@/components/network-status';
 import { SkipLink } from '@/components/skip-link';
@@ -87,8 +87,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
-      <body className="flex min-h-dvh flex-col lg:h-dvh">
+    <html lang={locale} className={unbounded.variable}>
+      <body className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
         <NextIntlClientProvider>
           <AppProviders>
             <SkipLink />

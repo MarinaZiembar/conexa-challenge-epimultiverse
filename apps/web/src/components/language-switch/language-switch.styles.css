@@ -1,34 +1,34 @@
 .language-switch {
   display: inline-flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 1.5px solid var(--color-acid-green);
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1875rem;
   border-radius: 999px;
-  background: var(--color-ink);
+  background: var(--color-acid-green);
+}
+
+.language-switch__separator {
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .language-switch__option {
-  min-width: 2.75rem;
-  min-height: 2.25rem;
+  min-width: 2.5rem;
+  min-height: 2rem;
   padding: 0 0.75rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #ffffff;
+  color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   cursor: pointer;
 }
 
 .language-switch__option[aria-pressed='true'] {
-  background: var(--color-acid-green);
-  color: var(--color-ink);
-}
-
-.language-switch__option:focus-visible {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  box-shadow: var(--focus-ring);
+  background: var(--color-ink);
+  color: var(--color-acid-green);
 }

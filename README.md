@@ -16,17 +16,19 @@ Challenge técnico Front-end (Next.js + TypeScript) construido con datos de [The
 
 ## Comandos
 
-| Comando              | Qué hace                                    |
-| -------------------- | ------------------------------------------- |
-| `pnpm install`       | Instala dependencias y activa los git hooks |
-| `pnpm dev`           | Servidor de desarrollo en `localhost:3000`  |
-| `pnpm build`         | Build de producción                         |
-| `pnpm start`         | Sirve el build de producción                |
-| `pnpm lint`          | ESLint                                      |
-| `pnpm typecheck`     | Chequeo de tipos de TypeScript              |
-| `pnpm test`          | Tests con Jest + React Testing Library      |
-| `pnpm test:coverage` | Tests con reporte de cobertura              |
-| `pnpm format`        | Formatea con Prettier                       |
+| Comando              | Qué hace                                     |
+| -------------------- | -------------------------------------------- |
+| `pnpm install`       | Instala dependencias y activa los git hooks  |
+| `pnpm dev`           | Servidor de desarrollo en `localhost:3000`   |
+| `pnpm build`         | Build de producción                          |
+| `pnpm start`         | Sirve el build de producción                 |
+| `pnpm ui:dev`        | Playground del paquete de UI (Vite)          |
+| `pnpm ui:build`      | Build del paquete de UI (`packages/ui/dist`) |
+| `pnpm lint`          | ESLint en todo el monorepo                   |
+| `pnpm typecheck`     | Chequeo de tipos de cada paquete             |
+| `pnpm test`          | Tests de la app y del paquete de UI          |
+| `pnpm test:coverage` | Tests con reporte de cobertura               |
+| `pnpm format`        | Formatea con Prettier                        |
 
 ## Stack
 
@@ -60,8 +62,21 @@ apps/
     src/
       app/                Rutas, layout y estilos globales
       components/         Un componente por carpeta
-packages/                 Paquetes compartidos del monorepo
+packages/
+  ui/                     @epimultiverse/ui: componentes base (Vite library mode)
+    src/                  Un componente por carpeta
+    playground/           Vitrina de componentes para `pnpm ui:dev`
 ```
+
+ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paquete) se configuran en la raíz y se corren para todo el monorepo.
+
+### @epimultiverse/ui
+
+Componentes presentacionales reutilizables: `Button`, `Badge`, `Card`, `Skeleton`, `Spinner`, `VisuallyHidden` y `EmptyState`.
+
+- La app los importa desde el código fuente (`workspace:*` + `transpilePackages` en Next), así no hace falta compilar el paquete antes de levantar la app.
+- `pnpm ui:build` genera `dist/` con ESM, tipos (`.d.ts`) y `styles.css`, listo para publicarse si hiciera falta. El CI lo compila en cada PR.
+- Los estilos usan los tokens del diseño como variables CSS (`--color-acid-green`, `--color-ink`, …) con valores por defecto.
 
 Cada componente vive en su propia carpeta:
 
@@ -86,7 +101,7 @@ components/wordmark/
 
 ## CI y deploy
 
-- **GitHub Actions** (`.github/workflows/ci.yml`) en cada PR y push a `main` / `development`: lint → tipos → formato → tests con cobertura → build. El reporte de cobertura queda como artifact.
+- **GitHub Actions** (`.github/workflows/ci.yml`) en cada PR y push a `main` / `development`: lint → tipos → formato → tests con cobertura → build de la app → build del paquete de UI. El reporte de cobertura queda como artifact.
 - **Vercel**, con Root Directory `apps/web`: `main` se publica en producción, `development` en su propio dominio y cada PR tiene su preview.
 - `main` y `development` están protegidas: el CI tiene que pasar para poder mergear.
 

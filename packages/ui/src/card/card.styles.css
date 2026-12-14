@@ -1,0 +1,23 @@
+.ui-card {
+  padding: 1rem;
+  border: 1.5px solid transparent;
+  border-radius: 1.5rem;
+}
+
+.ui-card--ink {
+  background: var(--color-ink, #333333);
+  color: #ffffff;
+}
+
+.ui-card--glass {
+  background: rgb(255 255 255 / 0.2);
+  border-color: rgb(255 255 255 / 0.45);
+  color: var(--color-ink, #333333);
+  backdrop-filter: blur(16px);
+}
+
+.ui-card--acid {
+  background: var(--color-acid-green, #cdff65);
+  border-color: var(--color-ink, #333333);
+  color: var(--color-ink, #333333);
+}

@@ -1,0 +1,46 @@
+:root {
+  --color-acid-green: #cdff65;
+  --color-ink: #333333;
+  --color-grass: #3fb51f;
+  --color-forest: #145a1a;
+  --color-electric-blue: #013ff6;
+  --font-display: 'Unbounded Variable', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+}
+
+.playground {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.playground__section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.playground__title {
+  width: 100%;
+  margin: 0 0 0.5rem;
+  color: var(--color-acid-green);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.playground__window {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 2rem;
+  background: var(--color-grass);
+}

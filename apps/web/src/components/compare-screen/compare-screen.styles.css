@@ -1,0 +1,26 @@
+.compare-screen {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) 2fr;
+  gap: 1.5rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.compare-screen__slots {
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 1.5rem;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.compare-screen__panel {
+  min-height: 0;
+}
+
+@media (max-width: 767px) {
+  .compare-screen {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}

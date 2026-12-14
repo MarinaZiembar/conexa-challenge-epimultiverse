@@ -1,0 +1,64 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { CharacterCard } from './character-card';
+import type { Character } from '@/features/characters';
+
+const character: Character = {
+  id: 1,
+  name: 'Character 1',
+  status: 'alive',
+  species: 'Human',
+  image: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
+  episodeIds: [1],
+};
+
+describe('CharacterCard', () => {
+  it('is a radio with name, status and species in its accessible name', () => {
+    render(<CharacterCard character={character} onSelect={jest.fn()} />);
+    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Human' });
+    expect(card).not.toBeChecked();
+    expect(screen.getByText('Vivo')).toBeInTheDocument();
+    expect(screen.getByText('Human')).toBeInTheDocument();
+  });
+
+  it('shows the character image as decorative', () => {
+    render(<CharacterCard character={character} onSelect={jest.fn()} />);
+    expect(screen.getByRole('presentation', { hidden: true })).toHaveAttribute('alt', '');
+  });
+
+  it('selects the character on click', async () => {
+    const onSelect = jest.fn();
+    render(<CharacterCard character={character} onSelect={onSelect} />);
+    await userEvent.click(screen.getByRole('radio'));
+    expect(onSelect).toHaveBeenCalledWith(character);
+  });
+
+  it('selects the character with the keyboard', async () => {
+    const onSelect = jest.fn();
+    render(<CharacterCard character={character} onSelect={onSelect} />);
+    screen.getByRole('radio').focus();
+    await userEvent.keyboard('{Enter}');
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it('marks the selected character as checked', () => {
+    render(<CharacterCard character={character} checked onSelect={jest.fn()} />);
+    expect(screen.getByRole('radio')).toBeChecked();
+  });
+
+  it('does not select a disabled character and explains why', async () => {
+    const onSelect = jest.fn();
+    render(
+      <CharacterCard
+        character={character}
+        disabled
+        disabledReason="Ya es el #1"
+        onSelect={onSelect}
+      />,
+    );
+    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Human, Ya es el #1' });
+    expect(card).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(card);
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+});

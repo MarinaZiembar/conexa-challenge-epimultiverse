@@ -90,6 +90,14 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
   - `NetworkStatusProvider`: `isOnline` a partir de los eventos `online` / `offline`.
   - `AppProviders` los compone junto con TanStack Query y se usa en el layout raíz.
 
+### Selección de personajes (`/compare`)
+
+- `CompareScreen` muestra los dos slots (`CharacterSlot`) y, al lado, el panel selector (`CharacterPicker`) que se abre en el mismo lugar para el #1 y después para el #2.
+- `CharacterPicker` es un `dialog` con la lista paginada (`CharacterGrid` + `Pagination`): skeletons mientras carga, error con "Reintentar", se cierra con el botón o con Escape. El personaje elegido en el otro slot aparece deshabilitado.
+- `CharacterGrid` es un `radiogroup` con un solo elemento en el orden de tabulación; se navega con flechas, Inicio y Fin y se elige con Enter o Espacio.
+- `CharacterCard` muestra imagen, nombre, estado y especie. La selección vive en el store, así que se mantiene al cambiar de página.
+- Cada slot elegido tiene un botón de lápiz para volver a abrir el panel y cambiar el personaje.
+
 ### @epimultiverse/ui
 
 Componentes presentacionales reutilizables: `Button`, `Badge`, `Card`, `Skeleton`, `Spinner`, `VisuallyHidden` y `EmptyState`.

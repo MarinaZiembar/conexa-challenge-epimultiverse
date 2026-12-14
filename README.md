@@ -1,6 +1,11 @@
 # Epimultiverse
 
+[![CI](https://github.com/MarinaZiembar/conexa-challenge-epimultiverse/actions/workflows/ci.yml/badge.svg)](https://github.com/MarinaZiembar/conexa-challenge-epimultiverse/actions/workflows/ci.yml)
+
 Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty.
+
+- **Producción** (`main`): https://conexa-challenge-epimultiverse.vercel.app
+- **Development** (`development`): https://epimultiverse-dev.vercel.app
 
 Challenge técnico Front-end (Next.js + TypeScript) construido con datos de [The Rick and Morty API](https://rickandmortyapi.com/).
 
@@ -78,6 +83,12 @@ components/wordmark/
 4. Prettier
 
 **commit-msg**: commitlint valida que el mensaje siga Conventional Commits (`tipo(CCE-n): descripción`).
+
+## CI y deploy
+
+- **GitHub Actions** (`.github/workflows/ci.yml`) en cada PR y push a `main` / `development`: lint → tipos → formato → tests con cobertura → build. El reporte de cobertura queda como artifact.
+- **Vercel**, con Root Directory `apps/web`: `main` se publica en producción, `development` en su propio dominio y cada PR tiene su preview.
+- `main` y `development` están protegidas: el CI tiene que pasar para poder mergear.
 
 ## Git flow
 

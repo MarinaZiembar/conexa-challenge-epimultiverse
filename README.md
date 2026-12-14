@@ -104,6 +104,17 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - **Tipografía**: Unbounded self-hosted con `next/font/local` (`src/app/fonts`), `display: swap` y fallback ajustado.
 - **Métricas** (Lighthouse mobile): LCP 1,1 s y CLS 0 en `/es`; LCP 1,1 s y CLS 0,031 en `/es/compare`.
 
+### Búsqueda de personajes
+
+- El selector tiene un campo `type="search"` con label ("Buscar por nombre") y, a su derecha, un botón circular de filtro (`StatusFilter`). El botón abre un popover con Todos · Vivo · Muerto · Desconocido (`aria-expanded`, opciones con `aria-pressed`) que se cierra al elegir, al volver a tocar el botón, al hacer click afuera, al salir con Tab o con `Escape` (sin cerrar el selector). Con un status activo, el botón se pinta de verde y su nombre lo indica ("Filtrar por estado: Muerto").
+- La búsqueda por nombre arranca a partir del **tercer carácter**, con un **debounce de 300 ms** (`useDebouncedValue`). Los espacios no cuentan: el texto se recorta, así que escribir sólo espacios nunca dispara un pedido. Con 1 o 2 caracteres el campo muestra "Escribí al menos 3 caracteres para buscar." (vinculado con `aria-describedby`).
+- Pide `GET /api/character?name=…&status=…&page=N`. La query key incluye los filtros (`['characters', page, name, status]`), así cada búsqueda tiene su propia caché y también queda disponible offline si ya se hizo.
+- Cuando cambia el término efectivo o el status se vuelve a la página 1 (`useCharacterSearch`); agregar espacios o quedarse con menos de 3 caracteres no resetea la paginación. Cada selector (#1 y #2) tiene su propia búsqueda.
+- El 404 de la API sin resultados se muestra como "No encontramos personajes con ese nombre en este universo", con un botón para limpiar la búsqueda.
+- La cantidad de resultados se anuncia con `aria-live` ("12 personajes encontrados").
+- Teclado: el foco arranca en el campo al abrir el selector; `Escape` borra el texto y, con el campo vacío, cierra el selector.
+- Offline, si la búsqueda no está en caché: "Esta búsqueda todavía no está disponible sin conexión".
+
 ### Idiomas (next-intl)
 
 - Rutas `/es` (por defecto) y `/en`. `src/proxy.ts` redirige desde `/` (y desde cualquier ruta sin idioma) según la cookie `NEXT_LOCALE` o, si no hay, el idioma del navegador; sin preferencia queda en español. La cookie dura un año.

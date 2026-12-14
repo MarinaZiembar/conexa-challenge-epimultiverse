@@ -1,9 +1,10 @@
 'use client';
 
-import { Skeleton } from '@epimultiverse/ui';
+import { Button, EmptyState, Skeleton, VisuallyHidden } from '@epimultiverse/ui';
 import { useTranslations } from 'next-intl';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { CharacterGrid } from '../character-grid';
+import { CharacterSearch } from '../character-search';
 import { SUMMARY_ID } from '../comparison-summary/comparison-summary';
 import { ErrorState } from '../error-state';
 import { OfflineNotice } from '../offline-notice';
@@ -11,6 +12,7 @@ import { Pagination } from '../pagination';
 import { MAIN_ID } from '../skip-link';
 import { useCharacters } from '@/features/characters';
 import type { Character } from '@/features/characters';
+import { useCharacterSearch } from '@/shared/hooks/use-character-search';
 import { useDialogFocus } from '@/shared/hooks/use-dialog-focus';
 import { useSelectionStore, type Slot } from '@/store/selection.store';
 import './character-picker.styles.css';
@@ -34,13 +36,14 @@ function PickerSkeleton() {
   );
 }
 
-type PickerView = 'loading' | 'offline' | 'error' | 'list';
+type PickerView = 'loading' | 'offline' | 'error' | 'empty' | 'list';
 
 type QueryState = {
   isPending: boolean;
   isError: boolean;
   isPaused: boolean;
   isPlaceholderData: boolean;
+  isEmpty?: boolean;
 };
 
 export function pickerView({
@@ -48,6 +51,7 @@ export function pickerView({
   isError,
   isPaused,
   isPlaceholderData,
+  isEmpty = false,
 }: QueryState): PickerView {
   if (isPaused && (isPending || isPlaceholderData)) {
     return 'offline';
@@ -55,18 +59,24 @@ export function pickerView({
   if (isPending) {
     return 'loading';
   }
-  return isError ? 'error' : 'list';
+  if (isError) {
+    return 'error';
+  }
+  return isEmpty ? 'empty' : 'list';
 }
 
 type PickerBodyProps = {
   view: PickerView;
   slot: Slot;
   characters?: Character[];
+  isSearch: boolean;
   onRetry: () => void;
+  onClear: () => void;
 };
 
-function PickerBody({ view, slot, characters = [], onRetry }: PickerBodyProps) {
+function PickerBody({ view, slot, characters = [], isSearch, onRetry, onClear }: PickerBodyProps) {
   const t = useTranslations('picker');
+  const tSearch = useTranslations('search');
   const current = useSelectionStore((state) => (slot === 1 ? state.character1 : state.character2));
   const other = useSelectionStore((state) => (slot === 1 ? state.character2 : state.character1));
   const select = useSelectionStore((state) => state.select);
@@ -75,7 +85,21 @@ function PickerBody({ view, slot, characters = [], onRetry }: PickerBodyProps) {
     return <PickerSkeleton />;
   }
   if (view === 'offline') {
-    return <OfflineNotice />;
+    return <OfflineNotice isSearch={isSearch} />;
+  }
+  if (view === 'empty') {
+    return (
+      <EmptyState
+        icon="?"
+        title={tSearch('noResultsTitle')}
+        description={tSearch('noResultsDescription')}
+        action={
+          <Button variant="secondary" onClick={onClear}>
+            {tSearch('clear')}
+          </Button>
+        }
+      />
+    );
   }
   if (view === 'error') {
     return (
@@ -98,17 +122,23 @@ function PickerBody({ view, slot, characters = [], onRetry }: PickerBodyProps) {
 export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
   const t = useTranslations('picker');
   const titleId = useId();
+  const tSearch = useTranslations('search');
   const panel = useRef<HTMLElement>(null);
-  const [page, setPage] = useState(1);
-  const query = useCharacters({ page });
-  const { data, isFetching, refetch } = query;
-  const view = pickerView(query);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const search = useCharacterSearch();
+  const query = useCharacters(search.query);
+  const { data, isFetching, isPlaceholderData, refetch } = query;
+  const view = pickerView({ ...query, isEmpty: data?.characters.length === 0 });
+  const announcement =
+    search.hasFilters && data && !isPlaceholderData
+      ? tSearch('found', { count: data.totalCount })
+      : '';
   const close = useSelectionStore((state) => state.close);
   const isChanging = useSelectionStore((state) =>
     Boolean(slot === 1 ? state.character1 : state.character2),
   );
 
-  useDialogFocus(panel, FOCUS_FALLBACK);
+  useDialogFocus(panel, FOCUS_FALLBACK, searchInput);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -145,12 +175,24 @@ export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
         </button>
       </header>
 
+      <CharacterSearch
+        name={search.name}
+        status={search.status}
+        isTooShort={search.isTooShort}
+        inputRef={searchInput}
+        onNameChange={search.setName}
+        onStatusChange={search.setStatus}
+      />
+      <VisuallyHidden aria-live="polite">{announcement}</VisuallyHidden>
+
       <div className="character-picker__body" aria-busy={view === 'loading'}>
         <PickerBody
           view={view}
           slot={slot}
           characters={data?.characters}
+          isSearch={search.hasFilters}
           onRetry={() => void refetch()}
+          onClear={search.clear}
         />
       </div>
 
@@ -158,11 +200,11 @@ export function CharacterPicker({ slot, sheet = false }: CharacterPickerProps) {
         <footer className="character-picker__footer">
           <span className="character-picker__count">{t('count', { count: data.totalCount })}</span>
           <Pagination
-            page={page}
+            page={search.page}
             totalPages={data.totalPages}
             label={t('pagination', { slot })}
             isFetching={isFetching}
-            onPageChange={setPage}
+            onPageChange={search.setPage}
           />
         </footer>
       )}

@@ -79,6 +79,17 @@ ESLint (`eslint.config.mjs`) y Jest (`jest.config.mjs`, con un proyecto por paqu
 - `QueryClient`: `staleTime` 24 h, `gcTime` 7 días, 2 reintentos (nunca en 404) y sin refetch al volver a la pestaña. Las Devtools sólo aparecen en desarrollo.
 - Tests de red con MSW (`apps/web/test/msw`).
 
+### Estado
+
+- **Zustand** (`src/store/selection.store.ts`): personajes elegidos (`character1`, `character2`) y estado del panel selector (`activeSlot`, `isPanelOpen`). Acciones `select`, `clear`, `swap`, `open` y `close`. No permite el mismo personaje en los dos slots y, al elegir el #1, abre el panel para el #2.
+  - Persiste sólo los personajes en `localStorage` (con versión y `migrate`); se rehidrata en el cliente desde `AppProviders` para evitar diferencias con el HTML del servidor.
+  - Selectores atómicos: `useCharacter1`, `useCharacter2`, `useBothSelected`, `useActiveSlot`, `useIsPanelOpen`.
+  - Redux DevTools sólo en desarrollo.
+- **Context API** (`src/shared/providers`):
+  - `PreferencesProvider`: `reducedMotion` según `prefers-reduced-motion`, con override manual guardado en `localStorage`.
+  - `NetworkStatusProvider`: `isOnline` a partir de los eventos `online` / `offline`.
+  - `AppProviders` los compone junto con TanStack Query y se usa en el layout raíz.
+
 ### @epimultiverse/ui
 
 Componentes presentacionales reutilizables: `Button`, `Badge`, `Card`, `Skeleton`, `Spinner`, `VisuallyHidden` y `EmptyState`.

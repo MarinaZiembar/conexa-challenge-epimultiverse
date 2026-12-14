@@ -1,5 +1,6 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { render } from '../../../test/render';
 import { createQueryWrapper } from '../../../test/render-with-query';
 import { CompareScreen } from './compare-screen';
 import { useSelectionStore } from '@/store/selection.store';
@@ -50,5 +51,20 @@ describe('CompareScreen', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Cambiar personaje #1' }));
     expect(await screen.findByRole('radio', { name: /Character 11,/ })).toBeChecked();
+  });
+
+  it('lets the user choose both characters in English', async () => {
+    const { Wrapper } = createQueryWrapper();
+    render(<CompareScreen />, { wrapper: Wrapper, locale: 'en' });
+
+    await userEvent.click(
+      within(screen.getByRole('region', { name: 'Character #1' })).getByRole('button', {
+        name: 'Choose character',
+      }),
+    );
+    expect(screen.getByRole('dialog', { name: 'Choose character #1' })).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole('radio', { name: /Character 11, Alive, Human/ }));
+    expect(screen.getByRole('dialog', { name: 'Choose character #2' })).toBeInTheDocument();
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
   });
 });

@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "description": "Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty.",
+    "ogAlt": "Epimultiverse",
+    "compareTitle": "Comparar personajes"
+  },
+  "common": {
+    "appName": "Epimultiverse",
+    "retry": "Reintentar"
+  },
+  "home": {
+    "start": "Comenzar"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "character": {
+    "status": {
+      "alive": "Vivo",
+      "dead": "Muerto",
+      "unknown": "Desconocido"
+    },
+    "species": {
+      "human": "Humano",
+      "alien": "Alien",
+      "humanoid": "Humanoide",
+      "robot": "Robot",
+      "animal": "Animal",
+      "mythologicalCreature": "Criatura mitológica",
+      "cronenberg": "Cronenberg",
+      "disease": "Enfermedad",
+      "poopybutthole": "Poopybutthole",
+      "unknown": "Desconocida"
+    }
+  },
+  "pagination": {
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "status": "Página {page} de {total}"
+  },
+  "picker": {
+    "title": "Elegí el personaje #{slot}",
+    "close": "Cerrar selector",
+    "list": "Personajes disponibles para el #{slot}",
+    "pagination": "Paginación de personajes para el #{slot}",
+    "alreadySelected": "Ya seleccionado como #{slot}",
+    "count": "{count, plural, one {# personaje} other {# personajes}}",
+    "errorTitle": "No pudimos cargar los personajes",
+    "errorDescription": "Revisá tu conexión e intentá de nuevo."
+  },
+  "slot": {
+    "title": "Personaje #{slot}",
+    "hint": "Elegí a quién querés comparar",
+    "locked": "Se habilita cuando elijas el personaje #1",
+    "choose": "Elegir personaje",
+    "choosing": "Eligiendo…",
+    "change": "Cambiar personaje #{slot}",
+    "remove": "Quitar personaje #{slot}"
+  },
+  "guide": {
+    "title": "Elegí dos personajes para comparar",
+    "missingBoth": "Faltan elegir los personajes #1 y #2.",
+    "missingOne": "Falta elegir el personaje #{slot}.",
+    "done": "Personaje #{slot}: {name}",
+    "pending": "Elegí el personaje #{slot}",
+    "doneStatus": "(listo)",
+    "pendingStatus": "(pendiente)",
+    "choose": "Elegir el personaje #{slot}"
+  },
+  "episodes": {
+    "onlyTitle": "Sólo {name}",
+    "sharedTitle": "{first} y {second}",
+    "onlyEmpty": "{name} no tiene episodios sin {other}",
+    "sharedEmpty": "Estos personajes nunca coincidieron en un episodio",
+    "count": "{count, plural, one {# episodio} other {# episodios}}",
+    "announcement": "{title}: {count, plural, one {# episodio} other {# episodios}}",
+    "listLabel": "Episodios: {title}",
+    "errorTitle": "No pudimos cargar los episodios"
+  }
+}

@@ -1,6 +1,7 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { makeCharacter } from '../../../test/make-character';
+import { render } from '../../../test/render';
 import { CharacterSlot } from './character-slot';
 import { useSelectionStore } from '@/store/selection.store';
 

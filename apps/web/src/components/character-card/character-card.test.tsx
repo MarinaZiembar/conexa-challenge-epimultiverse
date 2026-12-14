@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { render } from '../../../test/render';
 import { CharacterCard } from './character-card';
 import type { Character } from '@/features/characters';
 
@@ -15,10 +16,10 @@ const character: Character = {
 describe('CharacterCard', () => {
   it('is a radio with name, status and species in its accessible name', () => {
     render(<CharacterCard character={character} onSelect={jest.fn()} />);
-    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Human' });
+    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Humano' });
     expect(card).not.toBeChecked();
     expect(screen.getByText('Vivo')).toBeInTheDocument();
-    expect(screen.getByText('Human')).toBeInTheDocument();
+    expect(screen.getByText('Humano')).toBeInTheDocument();
   });
 
   it('shows the character image as decorative', () => {
@@ -56,9 +57,23 @@ describe('CharacterCard', () => {
         onSelect={onSelect}
       />,
     );
-    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Human, Ya es el #1' });
+    const card = screen.getByRole('radio', { name: 'Character 1, Vivo, Humano, Ya es el #1' });
     expect(card).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(card);
     expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it('translates status and species to English', () => {
+    render(<CharacterCard character={character} onSelect={jest.fn()} />, { locale: 'en' });
+    expect(screen.getByRole('radio', { name: 'Character 1, Alive, Human' })).toBeInTheDocument();
+  });
+
+  it('keeps uncommon species as they come from the API', () => {
+    render(
+      <CharacterCard character={{ ...character, species: 'Gromflomite' }} onSelect={jest.fn()} />,
+    );
+    expect(
+      screen.getByRole('radio', { name: 'Character 1, Vivo, Gromflomite' }),
+    ).toBeInTheDocument();
   });
 });

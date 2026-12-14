@@ -1,4 +1,5 @@
 import { Button, EmptyState, Skeleton, VisuallyHidden } from '@epimultiverse/ui';
+import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 import { EpisodeList } from '../episode-list';
 import type { ComparisonStatus, Episode } from '@/features/episodes';
@@ -17,10 +18,6 @@ export type EpisodeSectionProps = {
 
 const SKELETONS = [1, 2, 3, 4];
 
-function countLabel(count: number) {
-  return count === 1 ? '1 episodio' : `${count} episodios`;
-}
-
 function SectionBody({
   title,
   episodes,
@@ -28,6 +25,9 @@ function SectionBody({
   emptyMessage,
   onRetry,
 }: Omit<EpisodeSectionProps, 'variant'>) {
+  const t = useTranslations('episodes');
+  const tCommon = useTranslations('common');
+
   if (status === 'loading') {
     return (
       <div className="episode-section__skeletons">
@@ -40,18 +40,19 @@ function SectionBody({
   if (status === 'error') {
     return (
       <EmptyState
-        title="No pudimos cargar los episodios"
-        action={<Button onClick={onRetry}>Reintentar</Button>}
+        title={t('errorTitle')}
+        action={<Button onClick={onRetry}>{tCommon('retry')}</Button>}
       />
     );
   }
   if (episodes.length === 0) {
     return <EmptyState title={emptyMessage} />;
   }
-  return <EpisodeList episodes={episodes} label={`Episodios: ${title}`} />;
+  return <EpisodeList episodes={episodes} label={t('listLabel', { title })} />;
 }
 
 export function EpisodeSection({ variant, ...props }: EpisodeSectionProps) {
+  const t = useTranslations('episodes');
   const titleId = useId();
   const isSuccess = props.status === 'success';
   const count = props.episodes.length;
@@ -73,7 +74,7 @@ export function EpisodeSection({ variant, ...props }: EpisodeSectionProps) {
         )}
       </header>
       <VisuallyHidden aria-live="polite">
-        {isSuccess ? `${props.title}: ${countLabel(count)}` : ''}
+        {isSuccess ? t('announcement', { title: props.title, count }) : ''}
       </VisuallyHidden>
       <SectionBody {...props} />
     </section>

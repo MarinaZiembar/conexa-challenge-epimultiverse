@@ -1,8 +1,9 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { makeCharacter } from '../../../test/make-character';
 import { server } from '../../../test/msw/server';
+import { render } from '../../../test/render';
 import { createQueryWrapper } from '../../../test/render-with-query';
 import { CharacterPicker } from './character-picker';
 import { useSelectionStore } from '@/store/selection.store';

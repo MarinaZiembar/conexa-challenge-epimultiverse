@@ -1,6 +1,7 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { makeCharacter } from '../../../test/make-character';
 import { server } from '../../../test/msw/server';
+import { render } from '../../../test/render';
 import { createQueryWrapper } from '../../../test/render-with-query';
 import { EpisodesBoard } from './episodes-board';
 import { useSelectionStore } from '@/store/selection.store';
@@ -130,5 +131,26 @@ describe('EpisodesBoard', () => {
     ).toBeInTheDocument();
     expect(await codesIn('Rick y Morty')).toEqual(['S01E01', 'S01E02']);
     expect(await codesIn('Sólo Morty')).toEqual(['S01E03']);
+  });
+
+  it('shows the guide in English', () => {
+    choose(1, rick);
+    render(<EpisodesBoard />, { wrapper: createQueryWrapper().Wrapper, locale: 'en' });
+    expect(
+      screen.getByRole('region', { name: 'Choose two characters to compare' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Character #2 is still missing.')).toBeInTheDocument();
+  });
+
+  it('shows the three sections in English', async () => {
+    chooseBoth([1, 2], [2]);
+    render(<EpisodesBoard />, { wrapper: createQueryWrapper().Wrapper, locale: 'en' });
+
+    expect(await codesIn('Only Rick')).toEqual(['S01E01']);
+    expect(await codesIn('Rick & Morty')).toEqual(['S01E02']);
+    expect(
+      await screen.findByRole('heading', { name: 'Morty has no episodes without Rick' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Rick & Morty: 1 episode')).toBeInTheDocument();
   });
 });

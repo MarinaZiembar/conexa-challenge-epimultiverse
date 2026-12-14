@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { render } from '../../../test/render';
 import { CharacterGrid } from './character-grid';
 import type { Character } from '@/features/characters';
 
@@ -74,7 +75,7 @@ describe('CharacterGrid', () => {
   it('marks the character chosen in the other slot as disabled', () => {
     setupGrid({ disabledId: 2, disabledReason: 'Ya es el #2' });
     expect(
-      screen.getByRole('radio', { name: 'Character 2, Vivo, Human, Ya es el #2' }),
+      screen.getByRole('radio', { name: 'Character 2, Vivo, Humano, Ya es el #2' }),
     ).toHaveAttribute('aria-disabled', 'true');
   });
 });

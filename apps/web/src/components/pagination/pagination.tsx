@@ -1,4 +1,5 @@
 import { Button, VisuallyHidden } from '@epimultiverse/ui';
+import { useTranslations } from 'next-intl';
 import './pagination.styles.css';
 
 export type PaginationProps = {
@@ -16,7 +17,8 @@ export function Pagination({
   isFetching = false,
   onPageChange,
 }: PaginationProps) {
-  const status = `Página ${page} de ${totalPages}`;
+  const t = useTranslations('pagination');
+  const status = t('status', { page, total: totalPages });
 
   return (
     <nav className="pagination" aria-label={label} aria-busy={isFetching}>
@@ -25,7 +27,7 @@ export function Pagination({
         size="sm"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        aria-label="Página anterior"
+        aria-label={t('previous')}
       >
         ‹
       </Button>
@@ -37,7 +39,7 @@ export function Pagination({
         size="sm"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
-        aria-label="Página siguiente"
+        aria-label={t('next')}
       >
         ›
       </Button>

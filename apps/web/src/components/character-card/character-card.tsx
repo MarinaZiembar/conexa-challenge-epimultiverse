@@ -2,7 +2,7 @@ import { Badge } from '@epimultiverse/ui';
 import Image from 'next/image';
 import type { KeyboardEvent, Ref } from 'react';
 import type { Character } from '@/features/characters';
-import { STATUS_LABELS } from '@/features/characters/status-labels';
+import { useCharacterLabels } from '@/features/characters/use-character-labels';
 import './character-card.styles.css';
 
 export type CharacterCardProps = {
@@ -26,8 +26,10 @@ export function CharacterCard({
   onSelect,
   onKeyDown,
 }: CharacterCardProps) {
-  const status = STATUS_LABELS[character.status];
-  const label = [character.name, status, character.species, disabled ? disabledReason : null]
+  const labels = useCharacterLabels();
+  const status = labels.status(character.status);
+  const species = labels.species(character.species);
+  const label = [character.name, status, species, disabled ? disabledReason : null]
     .filter(Boolean)
     .join(', ');
 
@@ -52,7 +54,7 @@ export function CharacterCard({
       </span>
       <span className="character-card__badges" aria-hidden="true">
         <Badge status={character.status}>{status}</Badge>
-        <Badge>{character.species}</Badge>
+        <Badge>{species}</Badge>
       </span>
       {disabled && disabledReason && (
         <span className="character-card__lock" aria-hidden="true">

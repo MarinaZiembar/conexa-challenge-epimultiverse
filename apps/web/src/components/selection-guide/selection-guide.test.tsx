@@ -1,7 +1,8 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { makeCharacter } from '../../../test/make-character';
-import { pendingMessage, SelectionGuide } from './selection-guide';
+import { render } from '../../../test/render';
+import { pendingSlots, SelectionGuide } from './selection-guide';
 import { useSelectionStore } from '@/store/selection.store';
 
 const choose = (slot: 1 | 2, id: number) => {
@@ -20,20 +21,20 @@ beforeEach(() => {
   act(() => useSelectionStore.getState().clear());
 });
 
-describe('pendingMessage', () => {
-  it('names every missing slot', () => {
+describe('pendingSlots', () => {
+  it('lists the slots without a character', () => {
     expect(
-      pendingMessage([
+      pendingSlots([
         { slot: 1, character: null, locked: false },
         { slot: 2, character: null, locked: true },
       ]),
-    ).toBe('Faltan elegir los personajes #1 y #2.');
+    ).toEqual([1, 2]);
     expect(
-      pendingMessage([
+      pendingSlots([
         { slot: 1, character: makeCharacter(1), locked: false },
         { slot: 2, character: null, locked: false },
       ]),
-    ).toBe('Falta elegir el personaje #2.');
+    ).toEqual([2]);
   });
 });
 

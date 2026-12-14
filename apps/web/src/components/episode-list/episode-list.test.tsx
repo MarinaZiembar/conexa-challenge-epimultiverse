@@ -1,4 +1,5 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
+import { render } from '../../../test/render';
 import { EpisodeList } from './episode-list';
 
 const episodes = [1, 2, 3].map((id) => ({
@@ -18,9 +19,9 @@ describe('EpisodeList', () => {
         .getAllByRole('listitem')
         .map((item) => item.textContent),
     ).toEqual([
-      'S01E01Episode 1December 2, 2013',
-      'S01E02Episode 2December 2, 2013',
-      'S01E03Episode 3December 2, 2013',
+      'S01E01Episode 12 de diciembre de 2013',
+      'S01E02Episode 22 de diciembre de 2013',
+      'S01E03Episode 32 de diciembre de 2013',
     ]);
   });
 });

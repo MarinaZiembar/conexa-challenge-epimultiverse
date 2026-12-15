@@ -1,27 +1,13 @@
+@reference "../../app/globals.css";
+
 .mini-slots {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem;
-  border-radius: 1.5rem;
-  background: var(--color-ink);
+  @apply flex items-center justify-between gap-4 rounded-3xl bg-ink p-3;
 }
 
 .mini-slots__symbol {
-  color: var(--color-acid-green);
-  font-size: 2rem;
-  font-weight: 300;
+  @apply text-[2rem] font-light text-acid-green;
 }
 
 .mini-slots__empty {
-  display: grid;
-  width: 5.375rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 2px dashed rgb(255 255 255 / 0.5);
-  border-radius: 1rem;
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 700;
+  @apply grid aspect-square w-21.5 place-items-center rounded-2xl border-2 border-dashed border-white/50 text-[0.875rem] font-bold text-white;
 }

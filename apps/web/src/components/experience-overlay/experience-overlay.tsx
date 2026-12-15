@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { PortalCanvas } from '../portal-canvas';
 import { usePreferences } from '@/shared/providers/preferences-provider';
 import {
@@ -37,14 +37,12 @@ function OverlayLayer({ cover, rect }: { cover: CoverState; rect: WindowRect | n
     return () => clearTimeout(timer);
   }, [cover, hideCover]);
 
-  const style = { '--overlay-clip': clip } as CSSProperties;
-
   return (
     <div
       className="experience-overlay"
       data-cover={cover}
       data-testid="experience-overlay"
-      style={style}
+      style={{ clipPath: clip }}
       aria-hidden="true"
     >
       <PortalCanvas palette="window" animate={!reducedMotion} fps={60} resolution={0.6} />

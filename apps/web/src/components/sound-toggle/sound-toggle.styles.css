@@ -1,34 +1,18 @@
+@reference "../../app/globals.css";
+
 .sound-toggle {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1.5px solid var(--color-acid-green);
-  border-radius: 50%;
-  background: var(--color-ink);
-  color: var(--color-acid-green);
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
+  @apply grid h-11 w-11 cursor-pointer place-items-center rounded-[50%] border-[1.5px] border-acid-green bg-ink text-acid-green transition-[background-color,color] duration-150 ease-[ease];
 }
 
 .sound-toggle:hover,
 .sound-toggle[aria-pressed='true'] {
-  background: var(--color-acid-green);
-  color: var(--color-ink);
+  @apply bg-acid-green text-ink;
 }
 
 .sound-toggle svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
+  @apply h-5 w-5 fill-none stroke-current stroke-2;
 }
 
 .sound-toggle__speaker {
-  fill: currentColor;
+  @apply fill-current;
 }

@@ -1,0 +1,13 @@
+@theme {
+  --color-acid-green: #cdff65;
+  --color-ink: #333333;
+  --color-grass: #3fb51f;
+  --color-forest: #145a1a;
+  --color-electric-blue: #013ff6;
+  --color-space: #06080c;
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --radius-window: 2.5rem;
+  --color-panel: rgb(255 255 255 / 0.2);
+  --color-panel-border: rgb(255 255 255 / 0.5);
+  --color-row: rgb(255 255 255 / 0.65);
+}

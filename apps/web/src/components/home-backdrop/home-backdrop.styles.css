@@ -1,60 +1,27 @@
+@reference "../../app/globals.css";
+
 .home-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-space);
+  @apply absolute inset-0 -z-1 bg-space;
 }
 
 .home-backdrop__sky {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 12% 78%, rgb(1 63 246 / 0.28), transparent 38%),
-    radial-gradient(circle at 92% 12%, rgb(63 181 31 / 0.22), transparent 34%),
-    radial-gradient(1.5px 1.5px at 8% 22%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 18% 64%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 27% 38%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 36% 86%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 44% 12%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 53% 58%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 61% 30%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 69% 74%, rgb(205 255 101 / 0.8) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 77% 44%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 84% 90%, #ffffff 50%, transparent 51%),
-    radial-gradient(2px 2px at 91% 62%, #ffffff 50%, transparent 51%),
-    radial-gradient(1px 1px at 96% 32%, #ffffff 50%, transparent 51%);
-  transition: opacity 600ms ease;
+  @apply absolute inset-0 bg-[radial-gradient(circle_at_12%_78%,rgb(1_63_246_/_0.28),transparent_38%),radial-gradient(circle_at_92%_12%,rgb(63_181_31_/_0.22),transparent_34%),radial-gradient(1.5px_1.5px_at_8%_22%,#ffffff_50%,transparent_51%),radial-gradient(1px_1px_at_18%_64%,#ffffff_50%,transparent_51%),radial-gradient(2px_2px_at_27%_38%,rgb(205_255_101_/_0.8)_50%,transparent_51%),radial-gradient(1px_1px_at_36%_86%,#ffffff_50%,transparent_51%),radial-gradient(1.5px_1.5px_at_44%_12%,#ffffff_50%,transparent_51%),radial-gradient(1px_1px_at_53%_58%,#ffffff_50%,transparent_51%),radial-gradient(2px_2px_at_61%_30%,#ffffff_50%,transparent_51%),radial-gradient(1px_1px_at_69%_74%,rgb(205_255_101_/_0.8)_50%,transparent_51%),radial-gradient(1.5px_1.5px_at_77%_44%,#ffffff_50%,transparent_51%),radial-gradient(1px_1px_at_84%_90%,#ffffff_50%,transparent_51%),radial-gradient(2px_2px_at_91%_62%,#ffffff_50%,transparent_51%),radial-gradient(1px_1px_at_96%_32%,#ffffff_50%,transparent_51%)] transition-opacity duration-600 ease-[ease];
 }
 
 .home-backdrop__scene {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 600ms ease;
+  @apply absolute inset-0 opacity-0 transition-opacity duration-600 ease-[ease];
 }
 
 .home-backdrop[data-ready='true'] .home-backdrop__scene {
-  opacity: 1;
+  @apply opacity-100;
 }
 
 html[data-experience='leaving'] .home-backdrop__scene {
-  opacity: 1;
-  transition: none;
+  @apply opacity-100 transition-none;
 }
 
 .home-backdrop__loader {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: -1.25rem 0 0 -1.25rem;
-  border: 1.5px solid rgb(205 255 101 / 0.18);
-  border-top-color: var(--color-acid-green);
-  border-radius: 50%;
-  animation:
-    home-loader-in 300ms ease 200ms both,
-    home-loader-spin 900ms linear infinite;
+  @apply absolute top-1/2 left-1/2 -mt-5 -ml-5 h-10 w-10 animate-[home-loader-in_300ms_ease_200ms_both,home-loader-spin_900ms_linear_infinite] rounded-[50%] border-[1.5px] border-acid-green/18 border-t-acid-green;
 }
 
 @keyframes home-loader-in {

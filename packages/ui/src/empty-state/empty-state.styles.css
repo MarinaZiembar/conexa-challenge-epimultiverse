@@ -1,32 +1,22 @@
+@reference "tailwindcss";
+@reference "../theme.css";
+
 .ui-empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 2rem 1.5rem;
-  text-align: center;
+  @apply flex flex-col items-center gap-3 px-6 py-8 text-center;
 }
 
 .ui-empty-state__icon {
-  margin-bottom: 0.5rem;
+  @apply mb-2;
 }
 
 .ui-empty-state__title {
-  margin: 0;
-  font-family: var(--font-display, 'Unbounded Variable', system-ui, sans-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.15;
-  text-transform: uppercase;
+  @apply m-0 font-display text-2xl leading-[1.15] font-bold uppercase;
 }
 
 .ui-empty-state__description {
-  max-width: 32ch;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply m-0 max-w-[32ch] text-sm leading-normal;
 }
 
 .ui-empty-state__action {
-  margin-top: 0.75rem;
+  @apply mt-3;
 }

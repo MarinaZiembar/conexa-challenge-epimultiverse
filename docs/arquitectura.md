@@ -110,7 +110,13 @@ Componentes presentacionales reutilizables: `Button`, `Badge`, `Card`, `Skeleton
 
 - La app los importa desde el código fuente (`workspace:*` + `transpilePackages` en Next), así no hace falta compilar el paquete antes de levantar la app.
 - `pnpm ui:build` genera `dist/` con ESM, tipos (`.d.ts`) y `styles.css`, listo para publicarse si hiciera falta. El CI lo compila en cada PR.
-- Los estilos usan los tokens del diseño como variables CSS (`--color-acid-green`, `--color-ink`, …) con valores por defecto.
+- Los tokens del diseño (`--color-acid-green`, `--color-ink`, …) viven en `src/theme.css` como `@theme` de Tailwind. La app lo importa en `globals.css`, así hay una sola fuente de verdad, y el build del paquete los compila con valores por defecto.
+
+## Estilos
+
+- Cada `.styles.css` declara sus clases con `@apply` y utilidades de Tailwind, nunca con declaraciones CSS sueltas.
+- Los archivos de la app hacen `@reference` a `globals.css`. Los del paquete de UI hacen `@reference` a `tailwindcss` y a su `theme.css`.
+- Las únicas excepciones son los `@keyframes`, donde Tailwind no permite `@apply`.
 
 Cada componente vive en su propia carpeta:
 

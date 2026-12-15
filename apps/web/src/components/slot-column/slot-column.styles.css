@@ -1,33 +1,17 @@
+@reference "../../app/globals.css";
+
 .slot-column {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-  min-height: 0;
-  padding: 1rem;
-  border: 1.5px solid var(--color-panel-border);
-  border-radius: 1.75rem;
-  background: var(--color-panel);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  @apply flex min-h-0 min-w-0 flex-col gap-4 rounded-[1.75rem] border-[1.5px] border-panel-border bg-panel p-4 backdrop-blur-[10px];
 }
 
 .slot-column__hint {
-  margin: 0;
-  padding: 0 0.5rem;
-  color: var(--color-ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.4;
+  @apply m-0 px-2 py-0 text-[0.8125rem] leading-[1.4] font-semibold text-ink;
 }
 
 .slot-column__episodes {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
+  @apply flex min-h-0 min-w-0 flex-1;
 }
 
 .slot-column[data-editing='true'] .slot-column__episodes {
-  filter: grayscale(1);
+  @apply grayscale;
 }

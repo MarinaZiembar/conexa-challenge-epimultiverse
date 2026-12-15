@@ -4,7 +4,6 @@
 
 Compará en qué episodios coinciden dos personajes del multiverso de Rick and Morty: elegí dos personajes y la app te muestra en qué episodios aparece cada uno solo y en cuáles coinciden. Usa los datos de [The Rick and Morty API](https://rickandmortyapi.com/).
 
-
 ![Epimultiverse](apps/web/public/og-image.jpg)
 
 ## Links

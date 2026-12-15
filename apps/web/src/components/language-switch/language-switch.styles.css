@@ -1,28 +1,13 @@
+@reference "../../app/globals.css";
+
 .language-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.125rem;
-  padding: 0.1875rem;
-  border-radius: 999px;
-  background: var(--color-acid-green);
+  @apply inline-flex items-center gap-0.5 rounded-full bg-acid-green p-0.75;
 }
 
 .language-switch__option {
-  min-width: 2.5rem;
-  min-height: 2rem;
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  cursor: pointer;
+  @apply min-h-8 min-w-10 cursor-pointer rounded-full border-0 bg-transparent px-3 py-0 font-display text-[0.75rem] font-bold tracking-widest text-ink;
 }
 
 .language-switch__option[aria-pressed='true'] {
-  background: var(--color-ink);
-  color: var(--color-acid-green);
+  @apply bg-ink text-acid-green;
 }

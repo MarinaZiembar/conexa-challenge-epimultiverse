@@ -1,49 +1,31 @@
+@reference "../../app/globals.css";
+
 .episode-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  @apply flex flex-col gap-4;
 }
 
 .episode-tabs__list {
-  display: flex;
-  align-self: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 999px;
-  background: var(--color-panel);
+  @apply flex gap-1 self-center rounded-full bg-panel p-1;
 }
 
 .episode-tabs__tab {
-  min-height: 2.5rem;
-  padding: 0 1.125rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
+  @apply min-h-10 cursor-pointer rounded-full border-0 bg-transparent px-4.5 py-0 font-display text-[0.75rem] font-bold tracking-widest text-ink uppercase;
 }
 
 .episode-tabs__tab[aria-selected='true'] {
-  background: var(--color-ink);
-  color: var(--color-acid-green);
+  @apply bg-ink text-acid-green;
 }
 
 .episode-tabs__panel {
-  display: flex;
-  flex-direction: column;
+  @apply flex flex-col;
 }
 
 .episode-tabs__panel > .shared-column,
 .episode-tabs__panel > .slot-episodes,
 .episode-tabs__panel > .slot-empty {
-  min-height: 20rem;
+  @apply min-h-80;
 }
 
 .episode-tabs__panel .episode-list {
-  max-height: 60dvh;
+  @apply max-h-[60dvh];
 }

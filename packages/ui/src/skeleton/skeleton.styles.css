@@ -1,18 +1,12 @@
+@reference "tailwindcss";
+@reference "../theme.css";
+
 .ui-skeleton {
-  display: block;
-  border-radius: 0.75rem;
-  background: rgb(255 255 255 / 0.12);
-  animation: ui-skeleton-pulse 1.4s ease-in-out infinite;
+  @apply block animate-[ui-skeleton-pulse_1.4s_ease-in-out_infinite] rounded-xl bg-white/12 motion-reduce:animate-none;
 }
 
 @keyframes ui-skeleton-pulse {
   50% {
     opacity: 0.5;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-skeleton {
-    animation: none;
   }
 }

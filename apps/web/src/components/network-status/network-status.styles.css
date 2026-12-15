@@ -1,16 +1,5 @@
+@reference "../../app/globals.css";
+
 .network-status[data-offline='true'] {
-  position: fixed;
-  bottom: 1rem;
-  left: 50%;
-  z-index: 40;
-  width: min(32rem, calc(100% - 2rem));
-  padding: 0.75rem 1.25rem;
-  border: 2px solid var(--color-ink);
-  border-radius: 999px;
-  background: var(--color-acid-green);
-  color: var(--color-ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-align: center;
-  transform: translateX(-50%);
+  @apply fixed bottom-4 left-1/2 z-40 w-[min(32rem,calc(100%_-_2rem))] -translate-x-1/2 rounded-full border-2 border-ink bg-acid-green px-5 py-3 text-center text-[0.8125rem] font-semibold text-ink;
 }

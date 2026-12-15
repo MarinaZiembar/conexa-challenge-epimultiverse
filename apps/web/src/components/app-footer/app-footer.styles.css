@@ -1,29 +1,17 @@
+@reference "../../app/globals.css";
+
 .app-footer {
-  display: flex;
-  align-items: center;
-  min-height: 3.5rem;
-  padding: 0.5rem 1rem;
-  color: rgb(255 255 255 / 0.85);
-  font-size: 0.75rem;
+  @apply flex min-h-14 items-center px-4 py-2 text-[0.75rem] text-white/85 sm:px-8 sm:py-2;
 }
 
 .app-footer__text {
-  margin: 0;
-  line-height: 1.6;
+  @apply m-0 leading-[1.6];
 }
 
 .app-footer__link {
-  color: inherit;
-  text-decoration-color: var(--color-acid-green);
-  text-underline-offset: 0.2em;
+  @apply text-inherit decoration-acid-green underline-offset-[0.2em];
 }
 
 .app-footer__link:hover {
-  color: var(--color-acid-green);
-}
-
-@media (min-width: 640px) {
-  .app-footer {
-    padding: 0.5rem 2rem;
-  }
+  @apply text-acid-green;
 }

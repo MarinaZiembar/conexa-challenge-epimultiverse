@@ -1,54 +1,22 @@
+@reference "../../app/globals.css";
+
 .home-hero {
-  position: relative;
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(12rem, 1fr) auto auto;
-  justify-items: center;
-  gap: clamp(1rem, 3vh, 2rem);
-  min-height: 100dvh;
-  padding: 5.5rem 1rem 2.5rem;
-  overflow: hidden;
-  isolation: isolate;
-  pointer-events: none;
+  @apply pointer-events-none relative isolate grid min-h-dvh flex-1 grid-cols-1 grid-rows-[auto_minmax(12rem,1fr)_auto_auto] justify-items-center gap-[clamp(1rem,3vh,2rem)] overflow-hidden px-4 pt-22 pb-10 lg:h-dvh lg:min-h-0 lg:pt-18;
 }
 
 .home-hero > .home-hero__cta,
 .home-hero > .home-backdrop {
-  pointer-events: auto;
+  @apply pointer-events-auto;
 }
 
 .wordmark.home-hero__title {
-  width: 100%;
-  font-size: min(calc((100vw - 2rem) / 11.2), 9.5rem);
-  line-height: 0.9;
-  text-align: center;
+  @apply w-full text-center text-[length:min(calc((100vw_-_2rem)_/_11.2),9.5rem)] leading-[0.9];
 }
 
 .home-hero__stage {
-  display: grid;
-  place-items: center;
-  width: min(100%, 37.5rem);
-  aspect-ratio: 600 / 330;
-  align-self: center;
+  @apply grid aspect-[600/330] w-[min(100%,37.5rem)] place-items-center self-center;
 }
 
 .home-hero__subtitle {
-  max-width: 48rem;
-  margin: 0;
-  color: #ffffff;
-  width: 100%;
-  font-size: clamp(0.75rem, 1.6vw, 1.125rem);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1.5;
-  text-align: center;
-}
-
-@media (min-width: 1024px) {
-  .home-hero {
-    min-height: 0;
-    height: 100dvh;
-    padding-top: 4.5rem;
-  }
+  @apply m-0 w-full max-w-3xl text-center text-[clamp(0.75rem,1.6vw,1.125rem)] leading-normal font-medium tracking-[0.02em] text-white;
 }

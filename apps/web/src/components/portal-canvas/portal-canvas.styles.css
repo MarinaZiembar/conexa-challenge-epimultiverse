@@ -1,20 +1,13 @@
+@reference "../../app/globals.css";
+
 .portal-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(circle at 30% 30%, #7fd85f 0, transparent 45%),
-    radial-gradient(circle at 70% 75%, #cdff65 0, transparent 35%), #3fb51f;
+  @apply block h-full w-full bg-grass bg-[radial-gradient(circle_at_30%_30%,#7fd85f_0,transparent_45%),radial-gradient(circle_at_70%_75%,#cdff65_0,transparent_35%)];
 }
 
 .portal-canvas[data-palette='window'] {
-  background:
-    radial-gradient(circle at 25% 20%, #6ccc48 0, transparent 50%),
-    radial-gradient(circle at 80% 85%, #8fd96a 0, transparent 40%), #3fb51f;
+  @apply bg-grass bg-[radial-gradient(circle_at_25%_20%,#6ccc48_0,transparent_50%),radial-gradient(circle_at_80%_85%,#8fd96a_0,transparent_40%)];
 }
 
 .portal-canvas[data-palette='portal'] {
-  background:
-    radial-gradient(circle at 35% 40%, #7fd85f 0, transparent 40%),
-    radial-gradient(circle at 70% 70%, #c9c39a 0, transparent 30%), #145a1a;
+  @apply bg-forest bg-[radial-gradient(circle_at_35%_40%,#7fd85f_0,transparent_40%),radial-gradient(circle_at_70%_70%,#c9c39a_0,transparent_30%)];
 }

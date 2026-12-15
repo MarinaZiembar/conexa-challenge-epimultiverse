@@ -1,18 +1,6 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-acid-green: #cdff65;
-  --color-ink: #333333;
-  --color-grass: #3fb51f;
-  --color-forest: #145a1a;
-  --color-electric-blue: #013ff6;
-  --color-space: #06080c;
-  --font-display: var(--font-unbounded), system-ui, sans-serif;
-  --radius-window: 2.5rem;
-  --color-panel: rgb(255 255 255 / 0.2);
-  --color-panel-border: rgb(255 255 255 / 0.5);
-  --color-row: rgb(255 255 255 / 0.65);
-}
+@import '@epimultiverse/ui/theme.css';
 
 html,
 body {
@@ -57,22 +45,22 @@ html[data-experience='leaving'] body {
 }
 
 .experience-fade {
-  transition: opacity 400ms ease;
+  @apply transition-opacity duration-400 ease-[ease];
 }
 
 html[data-experience='entering'] .experience-fade,
 html[data-experience='leaving'] .experience-fade {
-  opacity: 0;
+  @apply opacity-0;
 }
 
 .app-header,
 .app-footer {
-  transition: opacity 500ms ease;
+  @apply transition-opacity duration-500 ease-[ease];
 }
 
 html[data-experience='entering'] .app-header,
 html[data-experience='entering'] .app-footer {
-  opacity: 0;
+  @apply opacity-0;
 }
 
 ::view-transition-old(root),

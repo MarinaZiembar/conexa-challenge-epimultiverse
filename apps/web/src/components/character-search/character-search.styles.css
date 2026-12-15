@@ -1,97 +1,53 @@
+@reference "../../app/globals.css";
+
 .character-search {
-  display: grid;
-  gap: 0.5rem;
+  @apply grid gap-2;
 }
 
 .character-search__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @apply sr-only;
 }
 
 .character-search__row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  @apply flex items-center gap-2;
 }
 
 .character-search__field {
-  position: relative;
-  flex: 1;
-  min-width: 0;
+  @apply relative min-w-0 flex-1;
 }
 
 .character-search__icon {
-  position: absolute;
-  top: 50%;
-  left: 1rem;
-  width: 1.0625rem;
-  height: 1.0625rem;
-  fill: none;
-  stroke: rgb(255 255 255 / 0.85);
-  stroke-linecap: round;
-  stroke-width: 2.25;
-  transform: translateY(-50%);
-  pointer-events: none;
+  @apply pointer-events-none absolute top-1/2 left-4 h-4.25 w-4.25 -translate-y-1/2 fill-none stroke-white/85 stroke-[2.25];
 }
 
 .character-search__clear {
-  position: absolute;
-  top: 50%;
-  right: 0.375rem;
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.12);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  cursor: pointer;
-  transform: translateY(-50%);
+  @apply absolute top-1/2 right-1.5 grid h-8 w-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border-0 bg-white/12 font-display text-[0.75rem] text-white;
 }
 
 .character-search__clear:hover {
-  background: rgb(255 255 255 / 0.22);
+  @apply bg-white/22;
 }
 
 .character-search__input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0 2.75rem;
-  appearance: none;
-  border: 1.5px solid rgb(255 255 255 / 0.6);
-  border-radius: 999px;
-  background: transparent;
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
+  @apply min-h-11 w-full appearance-none rounded-full border-[1.5px] border-white/60 bg-transparent px-11 py-0 font-display text-[0.8125rem] text-white;
 }
 
 .character-search__input::placeholder {
-  color: rgb(255 255 255 / 0.75);
+  @apply text-white/75;
 }
 
 .character-search__input:hover {
-  border-color: var(--color-acid-green);
+  @apply border-acid-green;
 }
 
 .character-search__input::-webkit-search-cancel-button {
-  display: none;
-  appearance: none;
+  @apply hidden appearance-none;
 }
 
 .character-search__hint {
-  margin: -0.25rem 0 0 1.25rem;
-  color: var(--color-acid-green);
-  font-size: 0.75rem;
+  @apply -mt-1 mr-0 mb-0 ml-5 text-[0.75rem] text-acid-green;
 }
 
 .character-search__hint:empty {
-  display: none;
+  @apply hidden;
 }

@@ -1,3 +1,5 @@
+@reference "../../app/globals.css";
+
 .home-scene {
-  touch-action: none;
+  @apply touch-none;
 }

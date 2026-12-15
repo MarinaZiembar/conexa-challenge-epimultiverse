@@ -44,6 +44,7 @@ export function CharacterSearch({
         <div className="character-search__field">
           <svg
             className="character-search__icon"
+            strokeLinecap="round"
             viewBox="0 0 24 24"
             aria-hidden="true"
             focusable="false"

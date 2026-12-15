@@ -1,29 +1,17 @@
+@reference "../../app/globals.css";
+
 .pagination {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.125rem;
-  border: 1.5px solid rgb(255 255 255 / 0.6);
-  border-radius: 999px;
-  color: #ffffff;
+  @apply inline-flex items-center gap-1 rounded-full border-[1.5px] border-white/60 p-0.5 text-white;
 }
 
 .pagination[aria-busy='true'] {
-  opacity: 0.7;
+  @apply opacity-70;
 }
 
 .pagination__status {
-  min-width: 3.5rem;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-align: center;
+  @apply min-w-14 text-center font-display text-[0.75rem] font-bold tracking-[0.08em];
 }
 
 .pagination .ui-button {
-  width: 2rem;
-  min-height: 2rem;
-  padding: 0;
-  font-size: 0.875rem;
+  @apply min-h-8 w-8 p-0 text-[0.875rem];
 }

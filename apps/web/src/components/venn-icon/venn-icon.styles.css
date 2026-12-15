@@ -1,7 +1,5 @@
+@reference "../../app/globals.css";
+
 .venn-icon {
-  width: 7.5rem;
-  height: 5rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
+  @apply h-20 w-30 fill-none stroke-current stroke-3;
 }

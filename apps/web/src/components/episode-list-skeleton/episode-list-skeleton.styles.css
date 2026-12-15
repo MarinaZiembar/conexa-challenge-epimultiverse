@@ -1,4 +1,5 @@
+@reference "../../app/globals.css";
+
 .episode-list-skeleton {
-  display: grid;
-  gap: 0.5rem;
+  @apply grid gap-2;
 }

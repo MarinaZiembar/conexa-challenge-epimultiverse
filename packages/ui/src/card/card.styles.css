@@ -1,23 +1,18 @@
+@reference "tailwindcss";
+@reference "../theme.css";
+
 .ui-card {
-  padding: 1rem;
-  border: 1.5px solid transparent;
-  border-radius: 1.5rem;
+  @apply rounded-3xl border-[1.5px] border-transparent p-4;
 }
 
 .ui-card--ink {
-  background: var(--color-ink, #333333);
-  color: #ffffff;
+  @apply bg-ink text-white;
 }
 
 .ui-card--glass {
-  background: rgb(255 255 255 / 0.2);
-  border-color: rgb(255 255 255 / 0.45);
-  color: var(--color-ink, #333333);
-  backdrop-filter: blur(16px);
+  @apply border-white/45 bg-white/20 text-ink backdrop-blur-lg;
 }
 
 .ui-card--acid {
-  background: var(--color-acid-green, #cdff65);
-  border-color: var(--color-ink, #333333);
-  color: var(--color-ink, #333333);
+  @apply border-ink bg-acid-green text-ink;
 }

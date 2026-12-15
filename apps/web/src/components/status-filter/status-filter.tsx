@@ -81,7 +81,7 @@ export function StatusFilter({ status, onChange }: StatusFilterProps) {
         data-active={status !== undefined}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 24 24" strokeLinecap="round" aria-hidden="true" focusable="false">
           <path d="M4 6h16M7 12h10M10 18h4" />
         </svg>
       </button>

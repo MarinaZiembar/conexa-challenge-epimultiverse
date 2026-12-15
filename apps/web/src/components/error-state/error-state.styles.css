@@ -1,6 +1,5 @@
+@reference "../../app/globals.css";
+
 .error-state {
-  display: grid;
-  place-items: center;
-  min-height: 10rem;
-  text-align: center;
+  @apply grid min-h-40 place-items-center text-center;
 }

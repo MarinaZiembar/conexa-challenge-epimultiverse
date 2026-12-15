@@ -1,10 +1,5 @@
+@reference "../../app/globals.css";
+
 .wordmark {
-  margin: 0;
-  color: var(--color-acid-green);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 9.5vw, 12rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.88;
-  text-transform: uppercase;
+  @apply m-0 font-display text-[clamp(2rem,9.5vw,12rem)] leading-[0.88] font-bold tracking-[-0.04em] text-acid-green uppercase;
 }

@@ -1,41 +1,21 @@
+@reference "../../app/globals.css";
+
 .slot-empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  min-height: 16rem;
-  padding: 1.5rem;
-  color: var(--color-ink);
-  text-align: center;
+  @apply flex min-h-64 flex-1 flex-col items-center justify-center gap-4 p-6 text-center text-ink;
 }
 
 .slot-empty[data-locked='true'] .slot-empty__circle {
-  opacity: 0.45;
+  @apply opacity-45;
 }
 
 .slot-empty__circle {
-  display: grid;
-  width: 7rem;
-  height: 7rem;
-  place-items: center;
-  border: 2px dashed currentColor;
-  border-radius: 50%;
-  font-size: 2rem;
-  font-weight: 300;
+  @apply grid h-28 w-28 place-items-center rounded-[50%] border-2 border-dashed border-current text-[2rem] font-light;
 }
 
 .slot-empty__title {
-  margin: 0;
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  font-weight: 700;
-  text-transform: uppercase;
+  @apply m-0 text-[clamp(1.125rem,1.6vw,1.375rem)] font-bold uppercase;
 }
 
 .slot-empty__hint {
-  max-width: 24ch;
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.4;
+  @apply m-0 max-w-[24ch] text-sm leading-[1.4];
 }

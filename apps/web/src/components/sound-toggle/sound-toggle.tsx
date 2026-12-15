@@ -41,7 +41,13 @@ export function SoundToggle() {
       aria-pressed={isOn}
       onClick={toggle}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <svg
+        viewBox="0 0 24 24"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
         <path className="sound-toggle__speaker" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
         {isOn ? (
           <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
